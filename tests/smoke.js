@@ -97,7 +97,7 @@ function find(node, sel, all) {
 const STATIC_IDS = ["headerDate","todayDate","progressTrack","progressBar","progressText","moduleList",
   "statStreak","statTotal","statWeek","statBest","heatmap","themeToggle","resetBtn","toast",
   "vocabNew","vocabReview","vocabTotal","vocabMastered","vocabHint","flashcard",
-  "fcWord","fcPos","fcWord2","fcMeaning","fcExample","fcButtons","fcDone","fcMore",
+  "fcWord","fcFrontMeaning","fcPos","fcWord2","fcMeaning","fcExample","fcButtons","fcDone","fcMore",
   "rateBad","rateMid","rateGood","readingList","readingView","readingQuiz",
   "rdTitle","rdLevel","rdText","rdBack","rdStartQuiz","qzTitle","qzBack","qzQuestions","qzSubmit",
   "shadowProgress","ttsWarning","sentenceList","journalPrompt","journalNewPrompt",
@@ -139,6 +139,12 @@ function makeEnv(initStore) {
     t.className = "tab";
     els["tab-" + v] = t;
   });
+  ["learn","en2zh","zh2en"].forEach(m => {
+    const b = elNode("button", {});
+    b.setAttribute("data-mode", m);
+    b.className = "mode-btn";
+    els["mode-btn-" + m] = b;
+  });
   const sandbox = {
     document, localStorage, window: {}, console, navigator: { mediaDevices: null },
     setInterval() { return 0; }, setTimeout(fn) { fn(); return 0; }, clearTimeout() {}, clearInterval() {},
@@ -178,6 +184,16 @@ assert("今日页渲染 4 个模块", els.moduleList._children.length === 4);
 /* 背单词：学 15 个新词 */
 els["tab-vocab"].click();
 assert("单词卡显示第一个新词", els.fcWord.textContent === "ability");
+assert("学习模式正面显示中文", /\S/.test(els.fcFrontMeaning.textContent));
+els["mode-btn-en2zh"].click();
+assert("英→中模式正面无中文", els.fcFrontMeaning.textContent === "");
+assert("英→中模式正面是英文", els.fcWord.textContent === "ability");
+els["mode-btn-zh2en"].click();
+assert("中→英模式正面是中文", els.fcWord.textContent !== "ability");
+els["mode-btn-learn"].click();
+assert("切回学习模式正面有中文", /\S/.test(els.fcFrontMeaning.textContent));
+let s0m = JSON.parse(env1.store[KEY]);
+assert("模式选择已保存", s0m.settings && s0m.settings.cardMode === "learn");
 for (let i = 0; i < 15; i++) { els.flashcard.click(); els.rateGood.click(); }
 let s = JSON.parse(env1.store[KEY]);
 assert("今日新词数 = 15", s.vocabDaily[today] && s.vocabDaily[today].n === 15);
