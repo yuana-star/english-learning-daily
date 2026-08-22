@@ -1,0 +1,74 @@
+[
+  {
+    "id": "routine",
+    "level": "L1",
+    "title": "My Morning Routine",
+    "text": "I get up at six thirty every morning. First, I wash my face and brush my teeth. Then I have breakfast with my family. I usually eat an egg and drink a glass of milk. After breakfast, I put on my school uniform and take my bag. I walk to school with my best friend. It takes about fifteen minutes. We talk and laugh on the way. The first class starts at eight o'clock. I like the morning because I feel fresh and happy.",
+    "questions": [
+      {"q": "What time does the writer get up?", "options": ["At six o'clock", "At six thirty", "At seven o'clock"], "answer": 1},
+      {"q": "What does the writer usually eat for breakfast?", "options": ["Rice and fish", "An egg and milk", "Bread and coffee"], "answer": 1},
+      {"q": "How does the writer go to school?", "options": ["By bus", "By bike", "On foot"], "answer": 2},
+      {"q": "How long does it take to walk to school?", "options": ["About five minutes", "About fifteen minutes", "About half an hour"], "answer": 1}
+    ]
+  },
+  {
+    "id": "garden",
+    "level": "L1",
+    "title": "A Small Garden",
+    "text": "My grandmother has a small garden behind her house. She grows vegetables and flowers there. In spring, the garden is full of color. Red roses and yellow tulips bloom along the wall. In summer, we pick tomatoes and cucumbers for dinner. They taste much better than the ones from the store. Every morning, grandmother waters the plants and talks to them. She says plants grow better when you are kind to them. The garden is not big, but it makes everyone happy. I help her in the garden every weekend.",
+    "questions": [
+      {"q": "Where is the garden?", "options": ["In front of the house", "Behind the house", "Beside the river"], "answer": 1},
+      {"q": "What do they pick in summer?", "options": ["Tomatoes and cucumbers", "Apples and pears", "Roses and tulips"], "answer": 0},
+      {"q": "What does grandmother do every morning?", "options": ["Picks flowers", "Waters the plants", "Cooks dinner"], "answer": 1},
+      {"q": "When does the writer help in the garden?", "options": ["Every morning", "Every summer", "Every weekend"], "answer": 2}
+    ]
+  },
+  {
+    "id": "movies",
+    "level": "L2",
+    "title": "Learning English by Watching Movies",
+    "text": "Many people think the best way to learn English is to study grammar books. But a growing number of learners have found a more enjoyable way: watching movies. When you watch a movie in English, you hear real conversations. People speak fast, use everyday words, and show emotions with their voices. This is very different from the slow, clear English in textbooks. At first, you may not understand everything. That is normal and okay. You can start with subtitles in your own language, then change to English subtitles, and finally watch without any subtitles. Each step trains your ears a little more. It is also important to choose movies you already know or enjoy. If you love the story, you will not give up. Watching movies will not replace grammar study, but it will make your English sound more natural.",
+    "questions": [
+      {"q": "What does the article say about movie English?", "options": ["It is slow and clear", "It is real and fast", "It is like textbooks"], "answer": 1},
+      {"q": "What should you do at the beginning?", "options": ["Watch without subtitles", "Use subtitles in your own language", "Stop watching movies"], "answer": 1},
+      {"q": "Why should you choose movies you enjoy?", "options": ["Because they are shorter", "Because you will not give up", "Because they have subtitles"], "answer": 1},
+      {"q": "What is the main idea of the article?", "options": ["Movies can replace grammar study", "Movies help make English sound natural", "Movies are too difficult for learners"], "answer": 1}
+    ]
+  },
+  {
+    "id": "beach",
+    "level": "L2",
+    "title": "A Day at the Beach",
+    "text": "Last summer, my family went to the beach for a day. We left home early in the morning, when the air was still cool. After two hours in the car, we finally saw the blue sea. My little brother ran to the water as soon as we arrived. The sand was warm under our feet. My father set up a big umbrella, and my mother spread a blanket for our picnic. We swam, built sandcastles, and collected shells. At noon, we ate sandwiches and drank cold juice. In the afternoon, the tide came in, and the water covered our sandcastle. We laughed and built a new one higher up the beach. Before we left, we watched the sunset. The sky turned orange and pink. It was a simple day, but I still remember it clearly. Sometimes the best days are the ones without a plan.",
+    "questions": [
+      {"q": "When did the family leave home?", "options": ["Early in the morning", "At noon", "In the afternoon"], "answer": 0},
+      {"q": "What did the little brother do as soon as they arrived?", "options": ["Built a sandcastle", "Ran to the water", "Ate sandwiches"], "answer": 1},
+      {"q": "What happened to the first sandcastle?", "options": ["The wind blew it down", "The tide covered it", "The brother broke it"], "answer": 1},
+      {"q": "What is the writer's feeling about the day?", "options": ["It was boring", "It was a happy memory", "It was a difficult day"], "answer": 1}
+    ]
+  },
+  {
+    "id": "sleep",
+    "level": "L3",
+    "title": "Why Do We Sleep?",
+    "text": "We spend about one third of our lives sleeping, yet scientists are still discovering why sleep is so important. One reason is memory. During deep sleep, the brain organizes what we learned during the day, moving important information into long-term memory. That is why students who sleep well often remember more than those who stay up all night. Another reason is health. Lack of sleep weakens the immune system, making us more likely to catch colds. It also affects our mood and judgment. People who sleep too little are often impatient and make poor decisions. In the long run, chronic sleep loss is linked to serious problems like heart disease. Experts suggest that adults need seven to nine hours of sleep each night. Unfortunately, many people see sleep as wasted time. They cut it short to work or play. But in fact, sleep is an investment. A good night's rest helps you work faster, think clearly, and live better the next day.",
+    "questions": [
+      {"q": "What does the brain do during deep sleep?", "options": ["It stops working", "It organizes what we learned", "It forgets old information"], "answer": 1},
+      {"q": "What happens when people sleep too little?", "options": ["They become more patient", "They catch colds more easily", "Their memory improves"], "answer": 1},
+      {"q": "How much sleep do adults need?", "options": ["Five to six hours", "Seven to nine hours", "Nine to eleven hours"], "answer": 1},
+      {"q": "What does the writer think of sleep?", "options": ["Sleep is wasted time", "Sleep is an investment", "Sleep is only for children"], "answer": 1}
+    ]
+  },
+  {
+    "id": "internet",
+    "level": "L3",
+    "title": "How the Internet Changed Our Lives",
+    "text": "Thirty years ago, if you wanted to talk to a friend in another city, you had to write a letter or make an expensive phone call. Today, you can send a message in a second, for free. The internet has changed almost everything about daily life. We shop online without leaving home, and goods arrive at our door in days. We work with people on the other side of the world as if they were sitting next to us. We learn new skills through free videos and online courses. Information that once took days to find in a library is now available with one search. However, the internet also brings problems. People spend too much time looking at screens, and some forget how to talk face to face. False news spreads quickly, and it is not always easy to know what is true. The internet is a powerful tool, but like any tool, it depends on how we use it. If we use it with care and balance, it can open a world of possibilities.",
+    "questions": [
+      {"q": "Thirty years ago, calling a friend in another city was...", "options": ["Cheap and easy", "Expensive", "Impossible"], "answer": 1},
+      {"q": "Which is NOT mentioned as a change the internet brought?", "options": ["Shopping online", "Working with people far away", "Growing food at home"], "answer": 2},
+      {"q": "What problem does the internet bring?", "options": ["People forget face-to-face talk", "People read more books", "Goods arrive too fast"], "answer": 0},
+      {"q": "What is the writer's attitude toward the internet?", "options": ["It should be banned", "It is good if used with care", "It has more problems than benefits"], "answer": 1}
+    ]
+  }
+]

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="auto">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="研究驱动的英语学习站：背单词、分级阅读、跟读录音、英文日记，进度自动保存在本地。">
+<title>每日英语 · 学习站</title>
+<style>
+/*__CSS__*/
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="site-header">
+    <div class="wrap">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">📚</span>
+        <div>
+          <h1>每日英语 · 学习站</h1>
+          <p id="headerDate" class="muted"></p>
+        </div>
+      </div>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="切换深色/浅色模式" title="切换深色/浅色模式">🌙</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- ======== 今日 ======== -->
+    <section class="view" id="view-today" aria-label="今日">
+      <div class="card today-card">
+        <div class="date-row">
+          <h2>📌 今日学习进度</h2>
+          <span id="todayDate" class="muted"></span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0" id="progressTrack">
+          <div id="progressBar"></div>
+        </div>
+        <p id="progressText" class="muted"></p>
+        <div id="moduleList" class="module-list"></div>
+      </div>
+
+      <div class="stats" aria-label="学习统计">
+        <div class="stat"><b id="statStreak">0</b><span>连续天数</span></div>
+        <div class="stat"><b id="statTotal">0</b><span>累计学习</span></div>
+        <div class="stat"><b id="statWeek">0</b><span>本周完成</span></div>
+        <div class="stat"><b id="statBest">0</b><span>最佳连续</span></div>
+      </div>
+
+      <div class="card heatmap-card" aria-labelledby="hmTitle">
+        <h2 id="hmTitle">🗓️ 打卡日历（最近 7 周）</h2>
+        <div class="hm-labels" aria-hidden="true"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
+        <div id="heatmap" class="heatmap"></div>
+        <p class="hint muted">绿色 = 当天完成全部四项学习任务。</p>
+      </div>
+
+      <div class="card guide" aria-labelledby="guideTitle">
+        <h2 id="guideTitle">📖 为什么是这四项（研究依据）</h2>
+        <ul>
+          <li><b>背单词（间隔重复）</b>：间隔重复是词汇记忆实证效果最强的技术。</li>
+          <li><b>阅读（可理解输入）</b>：语言靠大量读得懂的材料习得（Krashen 输入假说）。</li>
+          <li><b>跟读（影子跟读）</b>：同步模仿同时练听辨、发音和语流。</li>
+          <li><b>写作（输出）</b>：必须动笔输出，否则永远"能懂不能说"（Swain 输出假说）。</li>
+        </ul>
+        <div class="summary"><b>一句话：</b>每天四件事各做一遍，坚持 12 个月。方法没有秘密，秘密在持续时间。</div>
+      </div>
+
+      <button class="ghost" id="resetBtn" type="button">🗑️ 重置全部学习进度</button>
+    </section>
+
+    <!-- ======== 单词 ======== -->
+    <section class="view" id="view-vocab" aria-label="背单词" hidden>
+      <div class="card">
+        <h2>📚 背单词</h2>
+        <div class="vocab-stats">
+          <div class="stat-mini"><b id="vocabNew">0</b><span>今日新词</span></div>
+          <div class="stat-mini"><b id="vocabReview">0</b><span>待复习</span></div>
+          <div class="stat-mini"><b id="vocabTotal">0</b><span>已学单词</span></div>
+          <div class="stat-mini"><b id="vocabMastered">0</b><span>已掌握</span></div>
+        </div>
+        <p id="vocabHint" class="muted"></p>
+      </div>
+      <div class="card flashcard-card" aria-live="polite">
+        <div id="flashcard" class="flashcard" role="button" tabindex="0" aria-label="点击翻面">
+          <div class="fc-inner">
+            <div class="fc-front">
+              <div id="fcWord" class="fc-word"></div>
+              <div id="fcPos" class="fc-pos"></div>
+            </div>
+            <div class="fc-back">
+              <div id="fcWord2" class="fc-word"></div>
+              <div id="fcMeaning" class="fc-meaning"></div>
+              <div id="fcExample" class="fc-example"></div>
+            </div>
+          </div>
+        </div>
+        <div class="fc-buttons" id="fcButtons" hidden>
+          <button class="rate-btn bad" id="rateBad" type="button">❌ 不认识</button>
+          <button class="rate-btn mid" id="rateMid" type="button">🤔 模糊</button>
+          <button class="rate-btn good" id="rateGood" type="button">✅ 认识</button>
+        </div>
+        <div id="fcDone" class="fc-done" hidden>
+          <p>🎉 今日任务完成！</p>
+          <button class="btn" id="fcMore" type="button">再学一轮新词</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== 阅读 ======== -->
+    <section class="view" id="view-reading" aria-label="阅读" hidden>
+      <div id="readingList" class="reading-list"></div>
+      <div id="readingView" hidden>
+        <div class="card">
+          <div class="date-row">
+            <h2 id="rdTitle"></h2>
+            <button class="link-btn" id="rdBack" type="button">← 返回列表</button>
+          </div>
+          <p id="rdLevel" class="badge-line"></p>
+          <div id="rdText" class="rd-text"></div>
+          <button class="btn" id="rdStartQuiz" type="button">开始答题 📝</button>
+        </div>
+      </div>
+      <div id="readingQuiz" hidden>
+        <div class="card">
+          <div class="date-row">
+            <h2 id="qzTitle"></h2>
+            <button class="link-btn" id="qzBack" type="button">← 返回</button>
+          </div>
+          <div id="qzQuestions"></div>
+          <button class="btn" id="qzSubmit" type="button">提交答案</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== 跟读 ======== -->
+    <section class="view" id="view-shadow" aria-label="跟读" hidden>
+      <div class="card">
+        <h2>🎙️ 听力 + 跟读</h2>
+        <p class="muted">点击 ▶ 听原音（浏览器合成语音）→ 跟读录音 → 回放对比 → 自评。每天完成 <b id="shadowTarget">5</b> 句即完成任务。</p>
+        <p id="shadowProgress" class="muted"></p>
+        <div id="ttsWarning" class="warn-box" hidden></div>
+      </div>
+      <div id="sentenceList" class="sentence-list"></div>
+    </section>
+
+    <!-- ======== 写作 ======== -->
+    <section class="view" id="view-writing" aria-label="写作" hidden>
+      <div class="card">
+        <h2>✍️ 英文日记</h2>
+        <div class="date-row">
+          <p id="journalPrompt" class="prompt-box"></p>
+          <button class="link-btn" id="journalNewPrompt" type="button">换一个话题</button>
+        </div>
+        <textarea id="journalInput" class="journal-input" placeholder="用英文写下你的想法……目标 50 词以上，自动保存。" spellcheck="false"></textarea>
+        <p id="journalCount" class="muted"></p>
+        <p id="journalStatus" class="muted"></p>
+      </div>
+      <div class="card">
+        <h2>📜 历史日记</h2>
+        <div id="journalHistory" class="journal-history"></div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="tabbar" aria-label="主导航">
+    <button class="tab active" data-view="today" type="button"><span>🏠</span>今日</button>
+    <button class="tab" data-view="vocab" type="button"><span>📚</span>单词</button>
+    <button class="tab" data-view="reading" type="button"><span>📖</span>阅读</button>
+    <button class="tab" data-view="shadow" type="button"><span>🎙️</span>跟读</button>
+    <button class="tab" data-view="writing" type="button"><span>✍️</span>写作</button>
+  </nav>
+</div>
+
+<!-- 查词弹窗 -->
+<div id="wordModal" class="modal" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-label="单词释义">
+    <div id="wmWord" class="wm-word"></div>
+    <div id="wmMeaning" class="wm-meaning"></div>
+    <div id="wmExample" class="wm-example"></div>
+    <button class="btn" id="wmClose" type="button">知道了</button>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+window.__DATA__ = /*__DATA__*/;
+</script>
+<script>
+/*__JS__*/
+</script>
+</body>
+</html>

@@ -4,335 +4,507 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="研究驱动的每日英语学习打卡站：每天 65 分钟，学一项勾一项，进度自动保存在本地。">
-<title>每日英语 · 学习打卡站</title>
+<meta name="description" content="研究驱动的英语学习站：背单词、分级阅读、跟读录音、英文日记，进度自动保存在本地。">
+<title>每日英语 · 学习站</title>
 <style>
-  :root {
-    --bg: #f6f8f4;
-    --card: #ffffff;
-    --text: #1f2a1e;
-    --muted: #6b7a68;
-    --accent: #2f8f4e;
-    --accent-soft: #e3f3e7;
-    --accent-strong: #1f6b38;
-    --warn: #b3541e;
-    --border: #dde5da;
-    --shadow: 0 1px 3px rgba(31, 42, 30, .08), 0 4px 14px rgba(31, 42, 30, .06);
-    --radius: 14px;
-    --done: #2f8f4e;
-    --today-ring: #b3541e;
-    --grid-gap: 6px;
-  }
-  [data-theme="dark"] {
-    --bg: #141a13;
-    --card: #1e271d;
-    --text: #e8efe6;
-    --muted: #93a58f;
-    --accent: #4fc374;
-    --accent-soft: #1d3324;
-    --accent-strong: #6fd98f;
-    --border: #2c3a2a;
-    --shadow: 0 1px 3px rgba(0,0,0,.4), 0 4px 14px rgba(0,0,0,.3);
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
-      "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.6;
-    transition: background .3s, color .3s;
-  }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 16px; }
+:root {
+  --bg: #f6f8f4;
+  --card: #ffffff;
+  --text: #1f2a1e;
+  --muted: #6b7a68;
+  --accent: #2f8f4e;
+  --accent-soft: #e3f3e7;
+  --accent-strong: #1f6b38;
+  --warn: #b3541e;
+  --danger: #c0392b;
+  --border: #dde5da;
+  --shadow: 0 1px 3px rgba(31, 42, 30, .08), 0 4px 14px rgba(31, 42, 30, .06);
+  --radius: 14px;
+  --grid-gap: 6px;
+  --tabbar-h: 58px;
+}
+[data-theme="dark"] {
+  --bg: #141a13;
+  --card: #1e271d;
+  --text: #e8efe6;
+  --muted: #93a58f;
+  --accent: #4fc374;
+  --accent-soft: #1d3324;
+  --accent-strong: #6fd98f;
+  --border: #2c3a2a;
+  --shadow: 0 1px 3px rgba(0,0,0,.4), 0 4px 14px rgba(0,0,0,.3);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  transition: background .3s, color .3s;
+  padding-bottom: calc(var(--tabbar-h) + 20px);
+}
+.wrap { max-width: 1080px; margin: 0 auto; padding: 16px; }
 
-  /* ===== Header ===== */
-  .site-header { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--border); }
-  .site-header .wrap { display: flex; align-items: center; justify-content: space-between; padding-top: 10px; padding-bottom: 10px; }
-  .brand { display: flex; align-items: center; gap: 10px; }
-  .logo { font-size: 1.8rem; line-height: 1; }
-  .brand h1 { font-size: 1.15rem; line-height: 1.2; }
-  .brand p { font-size: .78rem; color: var(--muted); }
-  .icon-btn {
-    background: var(--card); color: var(--text); border: 1px solid var(--border);
-    border-radius: 10px; width: 40px; height: 40px; font-size: 1.1rem; cursor: pointer;
-    box-shadow: var(--shadow); transition: transform .15s;
-  }
-  .icon-btn:hover { transform: translateY(-1px); }
-  .icon-btn:active { transform: scale(.95); }
+/* ===== Header ===== */
+.site-header { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--border); }
+.site-header .wrap { display: flex; align-items: center; justify-content: space-between; padding-top: 10px; padding-bottom: 10px; }
+.brand { display: flex; align-items: center; gap: 10px; }
+.logo { font-size: 1.8rem; line-height: 1; }
+.brand h1 { font-size: 1.15rem; line-height: 1.2; }
+.brand p { font-size: .78rem; }
+.icon-btn {
+  background: var(--card); color: var(--text); border: 1px solid var(--border);
+  border-radius: 10px; width: 40px; height: 40px; font-size: 1.1rem; cursor: pointer;
+  box-shadow: var(--shadow); transition: transform .15s;
+}
+.icon-btn:hover { transform: translateY(-1px); }
+.icon-btn:active { transform: scale(.95); }
 
-  /* ===== Cards & sections ===== */
-  .card {
-    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
-    box-shadow: var(--shadow); padding: 18px; margin-top: 16px;
-  }
-  h2 { font-size: 1.02rem; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
-  .muted { color: var(--muted); font-size: .85rem; }
+/* ===== Cards ===== */
+.card {
+  background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: 18px; margin-top: 16px;
+}
+h2 { font-size: 1.02rem; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+.muted { color: var(--muted); font-size: .85rem; }
+.date-row { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px; }
+.btn {
+  display: inline-block; padding: 10px 18px; font-size: .92rem; font-weight: 600;
+  background: linear-gradient(90deg, var(--accent), #2fa96a); color: #fff;
+  border: none; border-radius: 10px; cursor: pointer; box-shadow: var(--shadow);
+  transition: opacity .2s, transform .15s;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+.link-btn { background: none; border: none; color: var(--accent-strong); cursor: pointer; font-size: .85rem; text-decoration: underline; }
+.ghost {
+  display: block; margin: 20px auto 0; padding: 8px 16px; font-size: .82rem;
+  background: transparent; color: var(--muted); border: 1px solid var(--border);
+  border-radius: 10px; cursor: pointer; transition: color .2s, border-color .2s;
+}
+.ghost:hover { color: var(--warn); border-color: var(--warn); }
+.warn-box {
+  margin-top: 10px; padding: 10px 12px; border-radius: 10px; font-size: .85rem;
+  background: #fdf0e4; color: var(--warn); border: 1px solid #f0d5b8;
+}
+[data-theme="dark"] .warn-box { background: #33241699; border-color: #5a3d1e; }
 
-  /* ===== Today card ===== */
-  .date-row { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px; }
-  #todayDate { color: var(--muted); font-size: .85rem; }
-  .progress-track { height: 10px; background: var(--border); border-radius: 99px; overflow: hidden; margin: 12px 0 4px; }
-  #progressBar { height: 100%; width: 0; background: linear-gradient(90deg, var(--accent), #6fd98f); border-radius: 99px; transition: width .35s ease; }
-  #progressText { font-size: .85rem; color: var(--muted); margin-bottom: 12px; }
+/* ===== 今日 ===== */
+.progress-track { height: 10px; background: var(--border); border-radius: 99px; overflow: hidden; margin: 12px 0 4px; }
+#progressBar { height: 100%; width: 0; background: linear-gradient(90deg, var(--accent), #6fd98f); border-radius: 99px; transition: width .35s ease; }
+#progressText { font-size: .85rem; color: var(--muted); margin-bottom: 12px; }
+.module-list { display: flex; flex-direction: column; gap: 10px; }
+.module-item {
+  display: flex; align-items: center; gap: 12px; padding: 12px 14px;
+  border: 1px solid var(--border); border-radius: 12px; background: var(--bg);
+  cursor: pointer; transition: border-color .2s, transform .15s;
+}
+.module-item:hover { border-color: var(--accent); transform: translateX(2px); }
+.module-item .mi-icon { font-size: 1.5rem; }
+.module-item .mi-body { flex: 1; }
+.module-item .mi-title { font-weight: 600; font-size: .95rem; }
+.module-item .mi-desc { font-size: .8rem; color: var(--muted); }
+.module-item .mi-status { font-size: 1.3rem; }
+.module-item.done { border-color: var(--accent); background: var(--accent-soft); }
 
-  .task-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
-  .task {
-    display: flex; gap: 12px; align-items: flex-start;
-    border: 1px solid var(--border); border-radius: 12px; padding: 12px;
-    background: var(--bg); cursor: pointer; transition: border-color .2s, background .2s;
-  }
-  .task:hover { border-color: var(--accent); }
-  .task input[type="checkbox"] {
-    appearance: none; -webkit-appearance: none; flex: none;
-    width: 22px; height: 22px; margin-top: 2px; border-radius: 7px;
-    border: 2px solid var(--muted); cursor: pointer; position: relative;
-    transition: background .2s, border-color .2s;
-  }
-  .task input[type="checkbox"]:checked { background: var(--accent); border-color: var(--accent); }
-  .task input[type="checkbox"]:checked::after {
-    content: "✓"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-    color: #fff; font-size: 14px; font-weight: 700;
-  }
-  .task input[type="checkbox"]:focus-visible { outline: 3px solid var(--accent-strong); outline-offset: 2px; }
-  .task-icon { font-size: 1.4rem; line-height: 1.3; }
-  .task-body { flex: 1; min-width: 0; }
-  .task-title { font-weight: 600; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .badge { font-size: .72rem; background: var(--accent-soft); color: var(--accent-strong); padding: 2px 8px; border-radius: 99px; font-weight: 500; }
-  .task-desc { font-size: .9rem; color: var(--text); }
-  .task-why { font-size: .8rem; color: var(--muted); margin-top: 2px; }
-  .task.done { border-color: var(--accent); background: var(--accent-soft); }
-  .task.done .task-title { text-decoration: line-through; text-decoration-color: var(--accent); }
-  .task.weekly { border-style: dashed; }
+/* ===== Stats ===== */
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 16px; }
+.stat {
+  background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: 14px 8px; text-align: center;
+}
+.stat b { display: block; font-size: 1.5rem; color: var(--accent-strong); line-height: 1.2; }
+.stat span { font-size: .75rem; color: var(--muted); }
 
-  .finish-zone { margin-top: 16px; }
-  #finishBtn {
-    width: 100%; padding: 14px; font-size: 1rem; font-weight: 600;
-    background: linear-gradient(90deg, var(--accent), #2fa96a); color: #fff;
-    border: none; border-radius: 12px; cursor: pointer; box-shadow: var(--shadow);
-    transition: opacity .2s, transform .15s;
-  }
-  #finishBtn:disabled { opacity: .45; cursor: not-allowed; transform: none; }
-  #finishBtn:not(:disabled):hover { transform: translateY(-1px); }
-  #finishMsg { margin-top: 10px; text-align: center; font-weight: 600; color: var(--accent-strong); min-height: 1.5em; }
+/* ===== Heatmap ===== */
+.heatmap { display: grid; grid-template-columns: repeat(7, 1fr); gap: var(--grid-gap); margin-top: 4px; }
+.hm-cell { aspect-ratio: 1; border-radius: 4px; background: var(--border); position: relative; transition: transform .15s; }
+.hm-cell:hover { transform: scale(1.18); z-index: 2; }
+.hm-cell.done { background: var(--accent); }
+.hm-cell.future { background: transparent; }
+.hm-cell.today { outline: 2px solid var(--warn); outline-offset: 1px; }
+.hm-labels { display: grid; grid-template-columns: repeat(7, 1fr); gap: var(--grid-gap); margin-top: 8px; }
+.hm-labels span { font-size: .68rem; color: var(--muted); text-align: center; }
+.heatmap-card .hint { margin-top: 10px; }
 
-  /* ===== Stats ===== */
-  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-  .stat {
-    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
-    box-shadow: var(--shadow); padding: 14px 8px; text-align: center;
-  }
-  .stat b { display: block; font-size: 1.5rem; color: var(--accent-strong); line-height: 1.2; }
-  .stat span { font-size: .75rem; color: var(--muted); }
+/* ===== Guide ===== */
+.guide ul { padding-left: 20px; margin: 6px 0; }
+.guide li { margin: 5px 0; font-size: .9rem; }
+.summary {
+  background: var(--accent-soft); border-left: 4px solid var(--accent);
+  padding: 12px 14px; border-radius: 8px; font-size: .92rem; margin-top: 14px;
+}
+.summary b { color: var(--accent-strong); }
 
-  /* ===== Heatmap ===== */
-  .heatmap { display: grid; grid-template-columns: repeat(7, 1fr); gap: var(--grid-gap); margin-top: 4px; }
-  .hm-cell {
-    aspect-ratio: 1; border-radius: 4px; background: var(--border); position: relative;
-    transition: transform .15s;
-  }
-  .hm-cell:hover { transform: scale(1.18); z-index: 2; }
-  .hm-cell.done { background: var(--accent); }
-  .hm-cell.future { background: transparent; }
-  .hm-cell.today { outline: 2px solid var(--today-ring); outline-offset: 1px; }
-  .hm-labels { display: grid; grid-template-columns: repeat(7, 1fr); gap: var(--grid-gap); margin-top: 8px; }
-  .hm-labels span { font-size: .68rem; color: var(--muted); text-align: center; }
-  .heatmap-card .hint { margin-top: 10px; }
+/* ===== 单词 ===== */
+.vocab-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
+.stat-mini { text-align: center; padding: 8px 4px; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; }
+.stat-mini b { display: block; font-size: 1.2rem; color: var(--accent-strong); }
+.stat-mini span { font-size: .7rem; color: var(--muted); }
+#vocabHint { margin-top: 10px; }
+.flashcard-card { text-align: center; }
+.flashcard {
+  perspective: 1000px; cursor: pointer; user-select: none; margin: 6px auto 0; max-width: 460px;
+}
+.fc-inner {
+  position: relative; min-height: 230px; transform-style: preserve-3d;
+  transition: transform .45s cubic-bezier(.4,.2,.2,1);
+}
+.flashcard.flipped .fc-inner { transform: rotateY(180deg); }
+.fc-front, .fc-back {
+  position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  border: 1px solid var(--border); border-radius: 16px; background: var(--card);
+  box-shadow: var(--shadow); padding: 20px;
+}
+.fc-back { transform: rotateY(180deg); background: var(--accent-soft); }
+.fc-word { font-size: 2.1rem; font-weight: 700; letter-spacing: .5px; }
+.fc-pos { color: var(--muted); font-size: .85rem; }
+.fc-meaning { font-size: 1.25rem; font-weight: 600; color: var(--accent-strong); }
+.fc-example { font-size: .95rem; color: var(--text); font-style: italic; max-width: 90%; }
+.fc-buttons { display: flex; gap: 10px; margin-top: 16px; justify-content: center; flex-wrap: wrap; }
+.rate-btn { flex: 1; max-width: 150px; padding: 12px 8px; border: none; border-radius: 12px; font-size: .95rem; font-weight: 600; cursor: pointer; color: #fff; box-shadow: var(--shadow); transition: transform .15s; }
+.rate-btn:hover { transform: translateY(-2px); }
+.rate-btn.bad { background: var(--danger); }
+.rate-btn.mid { background: #d99000; }
+.rate-btn.good { background: var(--accent); }
+.fc-done { margin-top: 16px; }
+.fc-done p { font-size: 1.1rem; font-weight: 600; color: var(--accent-strong); }
 
-  /* ===== Guide ===== */
-  .guide h3 { font-size: .95rem; margin: 14px 0 6px; display: flex; align-items: center; gap: 6px; }
-  .guide ul, .guide ol { padding-left: 20px; margin: 6px 0; }
-  .guide li { margin: 4px 0; font-size: .9rem; }
-  .guide table { width: 100%; border-collapse: collapse; font-size: .85rem; margin: 8px 0; }
-  .guide th, .guide td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
-  .guide th { background: var(--accent-soft); color: var(--accent-strong); white-space: nowrap; }
-  .pitfall { color: var(--warn); }
-  .summary {
-    background: var(--accent-soft); border-left: 4px solid var(--accent);
-    padding: 12px 14px; border-radius: 8px; font-size: .92rem; margin-top: 14px;
-  }
-  .summary b { color: var(--accent-strong); }
+/* ===== 阅读 ===== */
+.reading-list { display: flex; flex-direction: column; gap: 12px; }
+.reading-item {
+  display: flex; gap: 12px; align-items: flex-start; padding: 14px;
+  border: 1px solid var(--border); border-radius: 12px; background: var(--card);
+  cursor: pointer; box-shadow: var(--shadow); transition: border-color .2s, transform .15s;
+}
+.reading-item:hover { border-color: var(--accent); transform: translateY(-1px); }
+.reading-item .ri-level {
+  flex: none; font-size: .7rem; font-weight: 700; padding: 3px 8px; border-radius: 99px;
+  background: var(--accent-soft); color: var(--accent-strong);
+}
+.reading-item .ri-body { flex: 1; }
+.reading-item .ri-title { font-weight: 600; }
+.reading-item .ri-meta { font-size: .78rem; color: var(--muted); }
+.reading-item .ri-status { font-size: 1.2rem; }
+.badge-line { margin-bottom: 8px; }
+.rd-text { font-size: 1rem; line-height: 1.9; }
+.rd-text span.word { cursor: pointer; border-bottom: 1px dotted var(--accent); transition: background .15s; }
+.rd-text span.word:hover, .rd-text span.word:active { background: var(--accent-soft); }
+.rd-text p { margin: 12px 0; }
+#rdStartQuiz { margin-top: 16px; width: 100%; }
+.qz-item { margin-bottom: 18px; padding: 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg); }
+.qz-item .qz-q { font-weight: 600; margin-bottom: 8px; font-size: .93rem; }
+.qz-item label { display: flex; gap: 8px; align-items: flex-start; padding: 6px 8px; border-radius: 8px; cursor: pointer; font-size: .9rem; }
+.qz-item label:hover { background: var(--accent-soft); }
+.qz-item label input { margin-top: 4px; accent-color: var(--accent); }
+.qz-item .qz-feedback { font-size: .85rem; margin-top: 6px; font-weight: 600; }
+.qz-item .qz-feedback.correct { color: var(--accent-strong); }
+.qz-item .qz-feedback.wrong { color: var(--danger); }
 
-  /* ===== Toast ===== */
-  #toast {
-    position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(120px);
-    background: var(--accent-strong); color: #fff; padding: 12px 22px; border-radius: 99px;
-    font-size: .92rem; font-weight: 600; box-shadow: 0 6px 20px rgba(0,0,0,.25);
-    opacity: 0; transition: transform .35s cubic-bezier(.2,.9,.3,1.3), opacity .3s; z-index: 99;
-    max-width: 90vw; text-align: center;
-  }
-  #toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+/* ===== 跟读 ===== */
+.sentence-list { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+.sentence-item {
+  display: flex; gap: 10px; align-items: center; padding: 12px 14px;
+  border: 1px solid var(--border); border-radius: 12px; background: var(--card); box-shadow: var(--shadow);
+}
+.sentence-item .si-text { flex: 1; min-width: 0; }
+.sentence-item .si-en { font-size: .95rem; }
+.sentence-item .si-cn { font-size: .78rem; color: var(--muted); }
+.sentence-item .si-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.sentence-item.done { border-color: var(--accent); background: var(--accent-soft); }
+.mini-btn {
+  border: 1px solid var(--border); background: var(--bg); color: var(--text);
+  border-radius: 8px; padding: 6px 10px; font-size: .8rem; cursor: pointer; transition: transform .1s;
+}
+.mini-btn:hover { transform: translateY(-1px); border-color: var(--accent); }
+.mini-btn:disabled { opacity: .4; cursor: not-allowed; }
+.rate-row { display: flex; gap: 6px; }
 
-  .ghost {
-    display: block; margin: 20px auto 0; padding: 8px 16px; font-size: .82rem;
-    background: transparent; color: var(--muted); border: 1px solid var(--border);
-    border-radius: 10px; cursor: pointer; transition: color .2s, border-color .2s;
-  }
-  .ghost:hover { color: var(--warn); border-color: var(--warn); }
+/* ===== 写作 ===== */
+.prompt-box {
+  flex: 1; min-width: 200px; padding: 10px 12px; border-radius: 10px; font-size: .9rem;
+  background: var(--accent-soft); color: var(--text); border: 1px solid var(--border);
+}
+.journal-input {
+  width: 100%; min-height: 240px; margin-top: 12px; padding: 14px; font-size: 1rem; line-height: 1.8;
+  border: 1px solid var(--border); border-radius: 12px; background: var(--bg); color: var(--text);
+  resize: vertical; font-family: inherit;
+}
+.journal-input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+#journalCount, #journalStatus { margin-top: 8px; }
+.journal-history { display: flex; flex-direction: column; gap: 8px; }
+.jh-item {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); cursor: pointer;
+}
+.jh-item:hover { border-color: var(--accent); }
+.jh-item .jh-date { font-size: .8rem; color: var(--muted); flex: none; }
+.jh-item .jh-preview { flex: 1; font-size: .85rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.jh-item .jh-count { font-size: .75rem; color: var(--muted); flex: none; }
+.jh-empty { color: var(--muted); font-size: .85rem; text-align: center; padding: 16px 0; }
 
-  footer { text-align: center; color: var(--muted); font-size: .75rem; padding: 24px 16px 32px; }
-  footer a { color: var(--muted); }
+/* ===== Modal ===== */
+.modal {
+  position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center;
+  background: rgba(0,0,0,.45); padding: 20px;
+}
+.modal-box {
+  background: var(--card); border-radius: 16px; padding: 22px; max-width: 400px; width: 100%;
+  box-shadow: var(--shadow); text-align: center;
+}
+.wm-word { font-size: 1.8rem; font-weight: 700; }
+.wm-meaning { font-size: 1.1rem; color: var(--accent-strong); margin-top: 6px; }
+.wm-example { font-size: .9rem; font-style: italic; margin-top: 10px; color: var(--text); }
+.modal-box .btn { margin-top: 16px; width: 100%; }
 
-  /* ===== Desktop layout ===== */
-  @media (min-width: 760px) {
-    .grid-2 { display: grid; grid-template-columns: 1.15fr .85fr; gap: 0 20px; align-items: start; }
-    .grid-2 .card { margin-top: 16px; }
-    .stats { grid-template-columns: repeat(4, 1fr); }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    * { transition: none !important; animation: none !important; }
-  }
+/* ===== Toast ===== */
+#toast {
+  position: fixed; left: 50%; bottom: calc(var(--tabbar-h) + 20px); transform: translateX(-50%) translateY(120px);
+  background: var(--accent-strong); color: #fff; padding: 12px 22px; border-radius: 99px;
+  font-size: .92rem; font-weight: 600; box-shadow: 0 6px 20px rgba(0,0,0,.25);
+  opacity: 0; transition: transform .35s cubic-bezier(.2,.9,.3,1.3), opacity .3s; z-index: 99;
+  max-width: 90vw; text-align: center;
+}
+#toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+/* ===== Tab bar ===== */
+.tabbar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+  display: flex; background: var(--card); border-top: 1px solid var(--border);
+  padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); box-shadow: 0 -2px 10px rgba(0,0,0,.06);
+}
+.tab {
+  flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px;
+  background: none; border: none; color: var(--muted); font-size: .68rem; cursor: pointer;
+  padding: 4px 0; border-radius: 10px; transition: color .2s;
+}
+.tab span { font-size: 1.25rem; line-height: 1.2; }
+.tab.active { color: var(--accent-strong); font-weight: 600; }
+
+/* ===== Desktop ===== */
+@media (min-width: 760px) {
+  .stats { grid-template-columns: repeat(4, 1fr); }
+  .flashcard { margin: 6px auto 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+
 </style>
 </head>
 <body>
-
-<header class="site-header">
-  <div class="wrap">
-    <div class="brand">
-      <span class="logo" aria-hidden="true">🗣️</span>
-      <div>
-        <h1>每日英语 · 学习打卡站</h1>
-        <p>研究驱动 · 每天约 65 分钟 · 进度保存在本机</p>
+<div id="app">
+  <header class="site-header">
+    <div class="wrap">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">📚</span>
+        <div>
+          <h1>每日英语 · 学习站</h1>
+          <p id="headerDate" class="muted"></p>
+        </div>
       </div>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="切换深色/浅色模式" title="切换深色/浅色模式">🌙</button>
     </div>
-    <button class="icon-btn" id="themeToggle" type="button" aria-label="切换深色/浅色模式" title="切换深色/浅色模式">🌙</button>
+  </header>
+
+  <main class="wrap">
+    <!-- ======== 今日 ======== -->
+    <section class="view" id="view-today" aria-label="今日">
+      <div class="card today-card">
+        <div class="date-row">
+          <h2>📌 今日学习进度</h2>
+          <span id="todayDate" class="muted"></span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0" id="progressTrack">
+          <div id="progressBar"></div>
+        </div>
+        <p id="progressText" class="muted"></p>
+        <div id="moduleList" class="module-list"></div>
+      </div>
+
+      <div class="stats" aria-label="学习统计">
+        <div class="stat"><b id="statStreak">0</b><span>连续天数</span></div>
+        <div class="stat"><b id="statTotal">0</b><span>累计学习</span></div>
+        <div class="stat"><b id="statWeek">0</b><span>本周完成</span></div>
+        <div class="stat"><b id="statBest">0</b><span>最佳连续</span></div>
+      </div>
+
+      <div class="card heatmap-card" aria-labelledby="hmTitle">
+        <h2 id="hmTitle">🗓️ 打卡日历（最近 7 周）</h2>
+        <div class="hm-labels" aria-hidden="true"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
+        <div id="heatmap" class="heatmap"></div>
+        <p class="hint muted">绿色 = 当天完成全部四项学习任务。</p>
+      </div>
+
+      <div class="card guide" aria-labelledby="guideTitle">
+        <h2 id="guideTitle">📖 为什么是这四项（研究依据）</h2>
+        <ul>
+          <li><b>背单词（间隔重复）</b>：间隔重复是词汇记忆实证效果最强的技术。</li>
+          <li><b>阅读（可理解输入）</b>：语言靠大量读得懂的材料习得（Krashen 输入假说）。</li>
+          <li><b>跟读（影子跟读）</b>：同步模仿同时练听辨、发音和语流。</li>
+          <li><b>写作（输出）</b>：必须动笔输出，否则永远"能懂不能说"（Swain 输出假说）。</li>
+        </ul>
+        <div class="summary"><b>一句话：</b>每天四件事各做一遍，坚持 12 个月。方法没有秘密，秘密在持续时间。</div>
+      </div>
+
+      <button class="ghost" id="resetBtn" type="button">🗑️ 重置全部学习进度</button>
+    </section>
+
+    <!-- ======== 单词 ======== -->
+    <section class="view" id="view-vocab" aria-label="背单词" hidden>
+      <div class="card">
+        <h2>📚 背单词</h2>
+        <div class="vocab-stats">
+          <div class="stat-mini"><b id="vocabNew">0</b><span>今日新词</span></div>
+          <div class="stat-mini"><b id="vocabReview">0</b><span>待复习</span></div>
+          <div class="stat-mini"><b id="vocabTotal">0</b><span>已学单词</span></div>
+          <div class="stat-mini"><b id="vocabMastered">0</b><span>已掌握</span></div>
+        </div>
+        <p id="vocabHint" class="muted"></p>
+      </div>
+      <div class="card flashcard-card" aria-live="polite">
+        <div id="flashcard" class="flashcard" role="button" tabindex="0" aria-label="点击翻面">
+          <div class="fc-inner">
+            <div class="fc-front">
+              <div id="fcWord" class="fc-word"></div>
+              <div id="fcPos" class="fc-pos"></div>
+            </div>
+            <div class="fc-back">
+              <div id="fcWord2" class="fc-word"></div>
+              <div id="fcMeaning" class="fc-meaning"></div>
+              <div id="fcExample" class="fc-example"></div>
+            </div>
+          </div>
+        </div>
+        <div class="fc-buttons" id="fcButtons" hidden>
+          <button class="rate-btn bad" id="rateBad" type="button">❌ 不认识</button>
+          <button class="rate-btn mid" id="rateMid" type="button">🤔 模糊</button>
+          <button class="rate-btn good" id="rateGood" type="button">✅ 认识</button>
+        </div>
+        <div id="fcDone" class="fc-done" hidden>
+          <p>🎉 今日任务完成！</p>
+          <button class="btn" id="fcMore" type="button">再学一轮新词</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== 阅读 ======== -->
+    <section class="view" id="view-reading" aria-label="阅读" hidden>
+      <div id="readingList" class="reading-list"></div>
+      <div id="readingView" hidden>
+        <div class="card">
+          <div class="date-row">
+            <h2 id="rdTitle"></h2>
+            <button class="link-btn" id="rdBack" type="button">← 返回列表</button>
+          </div>
+          <p id="rdLevel" class="badge-line"></p>
+          <div id="rdText" class="rd-text"></div>
+          <button class="btn" id="rdStartQuiz" type="button">开始答题 📝</button>
+        </div>
+      </div>
+      <div id="readingQuiz" hidden>
+        <div class="card">
+          <div class="date-row">
+            <h2 id="qzTitle"></h2>
+            <button class="link-btn" id="qzBack" type="button">← 返回</button>
+          </div>
+          <div id="qzQuestions"></div>
+          <button class="btn" id="qzSubmit" type="button">提交答案</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== 跟读 ======== -->
+    <section class="view" id="view-shadow" aria-label="跟读" hidden>
+      <div class="card">
+        <h2>🎙️ 听力 + 跟读</h2>
+        <p class="muted">点击 ▶ 听原音（浏览器合成语音）→ 跟读录音 → 回放对比 → 自评。每天完成 <b id="shadowTarget">5</b> 句即完成任务。</p>
+        <p id="shadowProgress" class="muted"></p>
+        <div id="ttsWarning" class="warn-box" hidden></div>
+      </div>
+      <div id="sentenceList" class="sentence-list"></div>
+    </section>
+
+    <!-- ======== 写作 ======== -->
+    <section class="view" id="view-writing" aria-label="写作" hidden>
+      <div class="card">
+        <h2>✍️ 英文日记</h2>
+        <div class="date-row">
+          <p id="journalPrompt" class="prompt-box"></p>
+          <button class="link-btn" id="journalNewPrompt" type="button">换一个话题</button>
+        </div>
+        <textarea id="journalInput" class="journal-input" placeholder="用英文写下你的想法……目标 50 词以上，自动保存。" spellcheck="false"></textarea>
+        <p id="journalCount" class="muted"></p>
+        <p id="journalStatus" class="muted"></p>
+      </div>
+      <div class="card">
+        <h2>📜 历史日记</h2>
+        <div id="journalHistory" class="journal-history"></div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="tabbar" aria-label="主导航">
+    <button class="tab active" data-view="today" type="button"><span>🏠</span>今日</button>
+    <button class="tab" data-view="vocab" type="button"><span>📚</span>单词</button>
+    <button class="tab" data-view="reading" type="button"><span>📖</span>阅读</button>
+    <button class="tab" data-view="shadow" type="button"><span>🎙️</span>跟读</button>
+    <button class="tab" data-view="writing" type="button"><span>✍️</span>写作</button>
+  </nav>
+</div>
+
+<!-- 查词弹窗 -->
+<div id="wordModal" class="modal" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-label="单词释义">
+    <div id="wmWord" class="wm-word"></div>
+    <div id="wmMeaning" class="wm-meaning"></div>
+    <div id="wmExample" class="wm-example"></div>
+    <button class="btn" id="wmClose" type="button">知道了</button>
   </div>
-</header>
-
-<main class="wrap">
-  <!-- 今日任务 -->
-  <section class="card" aria-labelledby="todayTitle">
-    <div class="date-row">
-      <h2 id="todayTitle">📌 今天要做什么</h2>
-      <span id="todayDate" class="muted"></span>
-    </div>
-    <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0" id="progressTrack">
-      <div id="progressBar"></div>
-    </div>
-    <p id="progressText" class="muted">完成一项，勾一项；四项全完成即可打卡。</p>
-
-    <ul id="taskList" class="task-list" aria-label="今日任务清单"></ul>
-
-    <div class="finish-zone">
-      <button id="finishBtn" type="button" disabled>✅ 标记今日学习完成</button>
-      <p id="finishMsg" aria-live="polite"></p>
-    </div>
-  </section>
-
-  <!-- 统计 -->
-  <section class="stats" aria-label="学习统计">
-    <div class="stat"><b id="statStreak">0</b><span>连续天数</span></div>
-    <div class="stat"><b id="statTotal">0</b><span>累计学习</span></div>
-    <div class="stat"><b id="statWeek">0</b><span>本周完成</span></div>
-    <div class="stat"><b id="statBest">0</b><span>最佳连续</span></div>
-  </section>
-
-  <!-- 打卡日历 -->
-  <section class="card heatmap-card" aria-labelledby="hmTitle">
-    <h2 id="hmTitle">🗓️ 打卡日历（最近 7 周）</h2>
-    <div class="hm-labels" aria-hidden="true">
-      <span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span>
-    </div>
-    <div id="heatmap" class="heatmap"></div>
-    <p class="hint muted">绿色格子 = 当天完成全部任务。点击格子可查看日期与状态。</p>
-  </section>
-
-  <!-- 学习指南 -->
-  <section class="card guide" aria-labelledby="guideTitle">
-    <h2 id="guideTitle">📖 为什么这样做（调研依据）</h2>
-
-    <h3>🧠 每天四项任务对应四大研究结论</h3>
-    <ul>
-      <li><b>Anki 间隔重复记词</b>：间隔重复是词汇记忆实证效果最强的技术，比孤立背单词书有效得多（间隔重复研究、Anki 词汇研究）。</li>
-      <li><b>可理解输入</b>：语言靠"大量听得懂、读得懂的材料"习得（Krashen 输入假说），而不是靠背语法规则。</li>
-      <li><b>影子跟读</b>：同步模仿音频，同时练听辨、发音和语流，是口语训练研究中最常用的技术。</li>
-      <li><b>输出（说/写）</b>：输入不够——必须逼自己开口和动笔（Swain 输出假说），否则永远"能懂不能说"。</li>
-    </ul>
-    <p class="muted">每周 1–2 次真人交互（语伴/口语课）：互动中的"协商意义"最促进习得（Long 交互假说）。</p>
-
-    <h3>📊 关键数字（研究数据）</h3>
-    <table>
-      <tr><th>指标</th><th>数据</th><th>说明</th></tr>
-      <tr><td>阅读词汇量</td><td>8000–9000 词族</td><td>覆盖书面文本 98%（Nation 2006）</td></tr>
-      <tr><td>口语/听力词汇量</td><td>6000–7000 词族</td><td>覆盖口语语料 98%（van Zeeland &amp; Schmitt）</td></tr>
-      <tr><td>熟练所需时间</td><td>约 2200–4000 小时</td><td>FSI 数据；中文母语者通常取上限</td></tr>
-      <tr><td>高频起步词</td><td>NGSL 前 2000 词</td><td>Anki 牌组首选，先解决 80% 日常</td></tr>
-    </table>
-
-    <h3>🚫 避坑清单</h3>
-    <ol>
-      <li class="pitfall">只输入不输出 → 永远"能懂不能说"。</li>
-      <li class="pitfall">孤立背单词 → 脱离语境的词记不住、不会用。</li>
-      <li class="pitfall">材料太难 → 超过理解上限的输入不构成"可理解输入"。</li>
-      <li class="pitfall">追求"30 天速成" → 违反 2200 小时的基本事实，警惕割韭菜课程。</li>
-      <li class="pitfall">过度依赖翻译/语法分析 → 用母语中介处理英语，阻碍语感形成。</li>
-    </ol>
-
-    <div class="summary">
-      <b>一句话总结：</b>每天 20 分钟记词 + 30 分钟可理解输入 + 10 分钟影子跟读 + 5 分钟输出，
-      坚持 12 个月。方法没有秘密，秘密在"正确方法的持续时间"。
-    </div>
-  </section>
-
-  <button class="ghost" id="resetBtn" type="button">🗑️ 重置全部学习进度</button>
-</main>
-
-<footer>
-  <p>数据仅保存在你的浏览器本地（localStorage），不上传任何服务器。</p>
-  <p>内容基于公开学术研究整理，非医疗/教育机构建议。</p>
-</footer>
+</div>
 
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>
+window.__DATA__ = {"vocab":[{"w":"ability","p":"n","m":"能力","e":"She has the ability to learn fast."},{"w":"able","p":"adj","m":"能够的，有能力的","e":"I will be able to help you tomorrow."},{"w":"accept","p":"v","m":"接受","e":"Please accept my apology."},{"w":"accident","p":"n","m":"事故，意外","e":"He had an accident on his way to work."},{"w":"achieve","p":"v","m":"实现，达成","e":"You can achieve anything if you try hard."},{"w":"across","p":"prep","m":"穿过，横过","e":"She walked across the street."},{"w":"act","p":"v","m":"行动，做","e":"We must act now to save the environment."},{"w":"action","p":"n","m":"行动，行为","e":"Actions speak louder than words."},{"w":"active","p":"adj","m":"积极的，活跃的","e":"He is very active in sports."},{"w":"activity","p":"n","m":"活动","e":"What is your favorite activity?"},{"w":"actually","p":"adv","m":"实际上","e":"I actually like the movie."},{"w":"add","p":"v","m":"添加，增加","e":"Please add some sugar to my coffee."},{"w":"address","p":"n","m":"地址","e":"Please write your address here."},{"w":"admit","p":"v","m":"承认","e":"He admitted that he was wrong."},{"w":"adult","p":"n","m":"成年人","e":"Adults need about eight hours of sleep."},{"w":"advance","p":"v/n","m":"前进，进步","e":"Technology continues to advance every year."},{"w":"advantage","p":"n","m":"优势，好处","e":"Speaking English is a big advantage at work."},{"w":"advice","p":"n","m":"建议","e":"My teacher gave me some good advice."},{"w":"afford","p":"v","m":"负担得起","e":"I can't afford a new car."},{"w":"afraid","p":"adj","m":"害怕的","e":"Don't be afraid to make mistakes."},{"w":"afternoon","p":"n","m":"下午","e":"Let's meet on Friday afternoon."},{"w":"again","p":"adv","m":"再次","e":"Can you say that again?"},{"w":"against","p":"prep","m":"反对，靠着","e":"He is against the plan."},{"w":"age","p":"n","m":"年龄","e":"What is the age of this building?"},{"w":"ago","p":"adv","m":"以前","e":"I met her two years ago."},{"w":"agree","p":"v","m":"同意","e":"I agree with your idea."},{"w":"air","p":"n","m":"空气","e":"The air is fresh in the mountains."},{"w":"allow","p":"v","m":"允许","e":"My parents allow me to go out on weekends."},{"w":"almost","p":"adv","m":"几乎","e":"I almost missed the bus."},{"w":"alone","p":"adj/adv","m":"独自的","e":"She lives alone in the city."},{"w":"along","p":"prep","m":"沿着","e":"We walked along the river."},{"w":"already","p":"adv","m":"已经","e":"I have already finished my homework."},{"w":"although","p":"conj","m":"虽然","e":"Although it was late, he kept working."},{"w":"always","p":"adv","m":"总是","e":"She always smiles at everyone."},{"w":"amazing","p":"adj","m":"令人惊奇的","e":"The view from the top is amazing."},{"w":"among","p":"prep","m":"在……之中","e":"He is popular among his classmates."},{"w":"amount","p":"n","m":"数量，总额","e":"A large amount of money was spent."},{"w":"animal","p":"n","m":"动物","e":"The panda is my favorite animal."},{"w":"answer","p":"v/n","m":"回答，答案","e":"Please answer my question."},{"w":"anyone","p":"pron","m":"任何人","e":"Is anyone here?"},{"w":"anything","p":"pron","m":"任何事物","e":"I don't want anything to eat."},{"w":"appear","p":"v","m":"出现，似乎","e":"The stars appear at night."},{"w":"apply","p":"v","m":"申请，应用","e":"She applied for a new job."},{"w":"approach","p":"v/n","m":"接近；方法","e":"A new approach to learning English."},{"w":"area","p":"n","m":"区域，地区","e":"This area is very quiet."},{"w":"argue","p":"v","m":"争论","e":"Don't argue with your parents."},{"w":"arm","p":"n","m":"手臂","e":"He broke his arm in the game."},{"w":"army","p":"n","m":"军队","e":"The army protects the country."},{"w":"around","p":"prep/adv","m":"在周围，大约","e":"There are many shops around here."},{"w":"arrive","p":"v","m":"到达","e":"We arrived at the station on time."},{"w":"art","p":"n","m":"艺术","e":"She studies art at university."},{"w":"article","p":"n","m":"文章，物品","e":"I read an article about space."},{"w":"ask","p":"v","m":"问，请求","e":"May I ask you a question?"},{"w":"attack","p":"v/n","m":"攻击","e":"The army attacked at night."},{"w":"attention","p":"n","m":"注意，关注","e":"Please pay attention to the teacher."},{"w":"attract","p":"v","m":"吸引","e":"The new park attracts many visitors."},{"w":"avoid","p":"v","m":"避免","e":"Try to avoid mistakes in your writing."},{"w":"baby","p":"n","m":"婴儿","e":"The baby is sleeping."},{"w":"back","p":"n/adv","m":"背部；回来","e":"I will come back soon."},{"w":"bad","p":"adj","m":"坏的","e":"The weather is bad today."},{"w":"bag","p":"n","m":"包，袋子","e":"My bag is full of books."},{"w":"balance","p":"n/v","m":"平衡","e":"Keep a balance between work and rest."},{"w":"ball","p":"n","m":"球","e":"The ball is under the table."},{"w":"bank","p":"n","m":"银行；河岸","e":"I need to go to the bank."},{"w":"base","p":"n/v","m":"基础；以……为基础","e":"The movie is based on a true story."},{"w":"basic","p":"adj","m":"基本的","e":"I know some basic English words."},{"w":"battle","p":"n","m":"战斗，斗争","e":"They won the battle."},{"w":"bear","p":"v","m":"忍受；承担","e":"I can't bear the noise anymore."},{"w":"beat","p":"v","m":"打败；跳动","e":"Our team beat theirs in the final."},{"w":"beautiful","p":"adj","m":"美丽的","e":"What a beautiful garden!"},{"w":"become","p":"v","m":"变成，成为","e":"He wants to become a doctor."},{"w":"bed","p":"n","m":"床","e":"I go to bed at ten."},{"w":"before","p":"prep/conj","m":"在……之前","e":"Wash your hands before dinner."},{"w":"begin","p":"v","m":"开始","e":"The class begins at eight."},{"w":"behavior","p":"n","m":"行为","e":"His behavior at school is good."},{"w":"behind","p":"prep","m":"在……后面","e":"The cat is behind the door."},{"w":"believe","p":"v","m":"相信","e":"I believe you can do it."},{"w":"benefit","p":"n/v","m":"好处；受益","e":"Exercise has many benefits for health."},{"w":"best","p":"adj/adv","m":"最好的","e":"This is the best movie I have seen."},{"w":"better","p":"adj/adv","m":"更好的","e":"I feel better than yesterday."},{"w":"between","p":"prep","m":"在……之间","e":"The bank is between the school and the park."},{"w":"big","p":"adj","m":"大的","e":"They live in a big house."},{"w":"bill","p":"n","m":"账单；法案","e":"Please pay the bill at the counter."},{"w":"bird","p":"n","m":"鸟","e":"A bird is singing in the tree."},{"w":"bit","p":"n","m":"一点","e":"I am a bit tired today."},{"w":"black","p":"adj/n","m":"黑色","e":"She wore a black dress."},{"w":"blood","p":"n","m":"血","e":"The doctor checked his blood pressure."},{"w":"blow","p":"v","m":"吹","e":"The wind is blowing hard."},{"w":"blue","p":"adj/n","m":"蓝色","e":"The sky is blue today."},{"w":"board","p":"n","m":"木板，董事会","e":"The teacher wrote on the board."},{"w":"boat","p":"n","m":"小船","e":"They crossed the river by boat."},{"w":"body","p":"n","m":"身体","e":"Exercise is good for your body."},{"w":"book","p":"n/v","m":"书；预订","e":"I booked a room online."},{"w":"born","p":"adj","m":"出生的","e":"She was born in 2000."},{"w":"both","p":"det/pron","m":"两者都","e":"Both of my parents are teachers."},{"w":"bottle","p":"n","m":"瓶子","e":"There is water in the bottle."},{"w":"bottom","p":"n","m":"底部","e":"The keys are at the bottom of the bag."},{"w":"box","p":"n","m":"盒子","e":"The gift is in the box."},{"w":"boy","p":"n","m":"男孩","e":"The boy is playing football."},{"w":"brain","p":"n","m":"大脑","e":"Sleep helps your brain rest."},{"w":"break","p":"v/n","m":"打破；休息","e":"Let's take a short break."},{"w":"breakfast","p":"n","m":"早餐","e":"I have breakfast at seven."},{"w":"bring","p":"v","m":"带来","e":"Please bring your book tomorrow."},{"w":"brother","p":"n","m":"兄弟","e":"My brother is two years older than me."},{"w":"brown","p":"adj/n","m":"棕色","e":"He has brown hair."},{"w":"build","p":"v","m":"建造","e":"They are building a new school."},{"w":"building","p":"n","m":"建筑物","e":"That building is very tall."},{"w":"burn","p":"v","m":"燃烧，烫伤","e":"Paper burns easily."},{"w":"business","p":"n","m":"生意，商业","e":"He runs a small business."},{"w":"busy","p":"adj","m":"忙的","e":"I am busy with my work."},{"w":"buy","p":"v","m":"买","e":"I want to buy a new phone."},{"w":"call","p":"v/n","m":"打电话；称呼","e":"Call me when you arrive."},{"w":"calm","p":"adj","m":"平静的","e":"Stay calm in an emergency."},{"w":"camera","p":"n","m":"相机","e":"She took a photo with her camera."},{"w":"campaign","p":"n","m":"运动，活动","e":"They started a campaign to help animals."},{"w":"can","p":"v","m":"能，可以","e":"Can you swim?"},{"w":"care","p":"v/n","m":"关心；照顾","e":"Take care of yourself."},{"w":"career","p":"n","m":"职业，生涯","e":"She has a successful career."},{"w":"careful","p":"adj","m":"小心的","e":"Be careful when you cross the road."},{"w":"carry","p":"v","m":"携带，搬运","e":"Can you carry this box for me?"},{"w":"case","p":"n","m":"情况；箱子","e":"In this case, we should wait."},{"w":"catch","p":"v","m":"抓住，赶上","e":"I need to catch the train at five."},{"w":"cause","p":"v/n","m":"引起；原因","e":"What caused the accident?"},{"w":"center","p":"n","m":"中心","e":"There is a shopping center nearby."},{"w":"certain","p":"adj","m":"确定的","e":"I am certain he will come."},{"w":"challenge","p":"n/v","m":"挑战","e":"Learning a language is a challenge."},{"w":"chance","p":"n","m":"机会","e":"Give me a chance to explain."},{"w":"change","p":"v/n","m":"改变","e":"It's time to change your plan."},{"w":"character","p":"n","m":"性格；角色","e":"She has a strong character."},{"w":"charge","p":"v/n","m":"收费；充电","e":"How much do you charge for the service?"},{"w":"cheap","p":"adj","m":"便宜的","e":"This shirt is really cheap."},{"w":"check","p":"v/n","m":"检查","e":"Please check your answers."},{"w":"cheese","p":"n","m":"奶酪","e":"I like cheese on my pizza."},{"w":"chicken","p":"n","m":"鸡，鸡肉","e":"We had chicken for dinner."},{"w":"chief","p":"adj/n","m":"主要的；首领","e":"He is the chief of the team."},{"w":"child","p":"n","m":"孩子","e":"Every child needs love."},{"w":"choice","p":"n","m":"选择","e":"You have a choice to make."},{"w":"choose","p":"v","m":"选择","e":"Choose the answer you think is right."},{"w":"church","p":"n","m":"教堂","e":"The church is very old."},{"w":"circle","p":"n","m":"圆圈","e":"Draw a circle on the paper."},{"w":"city","p":"n","m":"城市","e":"Shanghai is a big city."},{"w":"class","p":"n","m":"班级；课","e":"We have English class on Monday."},{"w":"clean","p":"adj/v","m":"干净的；打扫","e":"Please clean your room."},{"w":"clear","p":"adj/v","m":"清楚的；清除","e":"The sky is clear tonight."},{"w":"clever","p":"adj","m":"聪明的","e":"The clever boy solved the problem."},{"w":"climb","p":"v","m":"爬，攀登","e":"They climbed the mountain in two days."},{"w":"close","p":"v/adj","m":"关闭；近的","e":"Close the window, please."},{"w":"clothes","p":"n","m":"衣服","e":"I need to buy some new clothes."},{"w":"cloud","p":"n","m":"云","e":"The clouds are moving fast."},{"w":"coach","p":"n","m":"教练","e":"Our coach trains us every day."},{"w":"coast","p":"n","m":"海岸","e":"We spent the holiday on the coast."},{"w":"coffee","p":"n","m":"咖啡","e":"Would you like a cup of coffee?"},{"w":"cold","p":"adj/n","m":"冷的；感冒","e":"I caught a cold last week."},{"w":"collect","p":"v","m":"收集","e":"He collects old coins."},{"w":"college","p":"n","m":"大学","e":"She is studying at a college in Beijing."},{"w":"color","p":"n","m":"颜色","e":"What color do you like?"},{"w":"come","p":"v","m":"来","e":"Come here and look at this."},{"w":"comfortable","p":"adj","m":"舒适的","e":"This sofa is very comfortable."},{"w":"common","p":"adj","m":"常见的，共同的","e":"This is a common mistake."},{"w":"communicate","p":"v","m":"交流，沟通","e":"We communicate by email."},{"w":"community","p":"n","m":"社区","e":"Our community has a new library."},{"w":"company","p":"n","m":"公司；陪伴","e":"She works for a big company."},{"w":"compare","p":"v","m":"比较","e":"Compare the two pictures."},{"w":"complete","p":"v/adj","m":"完成；完整的","e":"Please complete the form."},{"w":"condition","p":"n","m":"条件，状况","e":"The car is in good condition."},{"w":"connect","p":"v","m":"连接","e":"The bridge connects the two cities."},{"w":"consider","p":"v","m":"考虑","e":"Please consider my suggestion."},{"w":"contain","p":"v","m":"包含","e":"This box contains old photos."},{"w":"continue","p":"v","m":"继续","e":"Please continue your story."},{"w":"control","p":"v/n","m":"控制","e":"He lost control of the car."},{"w":"conversation","p":"n","m":"对话，谈话","e":"We had a long conversation."},{"w":"cook","p":"v/n","m":"烹饪；厨师","e":"My father cooks dinner every night."},{"w":"cool","p":"adj","m":"凉爽的；酷的","e":"The weather is cool in autumn."},{"w":"copy","p":"v/n","m":"复制；副本","e":"Copy this file to my computer."},{"w":"corner","p":"n","m":"角落","e":"The store is on the corner."},{"w":"correct","p":"adj/v","m":"正确的；改正","e":"Your answer is correct."},{"w":"cost","p":"v/n","m":"花费","e":"How much does the ticket cost?"},{"w":"country","p":"n","m":"国家；乡村","e":"China is a large country."},{"w":"couple","p":"n","m":"一对；几个","e":"I'll be there in a couple of minutes."},{"w":"courage","p":"n","m":"勇气","e":"It takes courage to speak in public."},{"w":"course","p":"n","m":"课程；当然","e":"I am taking an English course."},{"w":"cover","p":"v/n","m":"覆盖；封面","e":"Snow covered the ground."},{"w":"create","p":"v","m":"创造","e":"Good artists create something new."},{"w":"crime","p":"n","m":"犯罪","e":"The police are fighting crime."},{"w":"cross","p":"v","m":"穿过","e":"Look both ways before you cross the road."},{"w":"crowd","p":"n","m":"人群","e":"There was a big crowd at the concert."},{"w":"cry","p":"v","m":"哭，喊","e":"The baby is crying."},{"w":"culture","p":"n","m":"文化","e":"I love learning about other cultures."},{"w":"cup","p":"n","m":"杯子","e":"She drank a cup of tea."},{"w":"cure","p":"v/n","m":"治愈；疗法","e":"Doctors are looking for a cure."},{"w":"curious","p":"adj","m":"好奇的","e":"The cat is curious about everything."},{"w":"customer","p":"n","m":"顾客","e":"The customer asked for a receipt."},{"w":"cut","p":"v","m":"切，割","e":"Cut the cake into eight pieces."},{"w":"daily","p":"adj/adv","m":"每天的","e":"Reading is a daily habit for me."},{"w":"dance","p":"v/n","m":"跳舞；舞蹈","e":"She loves to dance."},{"w":"danger","p":"n","m":"危险","e":"The sign warns of danger."},{"w":"dangerous","p":"adj","m":"危险的","e":"Swimming here is dangerous."},{"w":"dark","p":"adj/n","m":"黑暗的","e":"It gets dark early in winter."},{"w":"date","p":"n","m":"日期；约会","e":"What is the date today?"},{"w":"daughter","p":"n","m":"女儿","e":"Their daughter is a nurse."},{"w":"day","p":"n","m":"天，白天","e":"Have a nice day!"},{"w":"dead","p":"adj","m":"死的","e":"The flower is dead."},{"w":"deal","p":"v/n","m":"处理；交易","e":"Let's make a deal."},{"w":"dear","p":"adj","m":"亲爱的；昂贵的","e":"Dear John, how are you?"},{"w":"death","p":"n","m":"死亡","e":"The book tells the story of his death."},{"w":"decide","p":"v","m":"决定","e":"I decided to learn English."},{"w":"decision","p":"n","m":"决定","e":"It was a difficult decision."},{"w":"deep","p":"adj","m":"深的","e":"The river is very deep here."},{"w":"defeat","p":"v/n","m":"击败；失败","e":"They defeated the other team."},{"w":"defend","p":"v","m":"防御，保卫","e":"Soldiers defend their country."},{"w":"degree","p":"n","m":"学位；程度","e":"She has a degree in law."},{"w":"deliver","p":"v","m":"递送","e":"The mail is delivered every morning."},{"w":"demand","p":"v/n","m":"要求；需求","e":"There is a high demand for engineers."},{"w":"depend","p":"v","m":"依靠","e":"Children depend on their parents."},{"w":"describe","p":"v","m":"描述","e":"Can you describe the man you saw?"},{"w":"design","p":"v/n","m":"设计","e":"She designs beautiful clothes."},{"w":"desire","p":"n/v","m":"渴望，欲望","e":"He has a strong desire to succeed."},{"w":"desk","p":"n","m":"书桌","e":"My desk is next to the window."},{"w":"destroy","p":"v","m":"摧毁","e":"The fire destroyed the old house."},{"w":"detail","p":"n","m":"细节","e":"Please tell me all the details."},{"w":"develop","p":"v","m":"发展，开发","e":"The city has developed quickly."},{"w":"die","p":"v","m":"死","e":"The plant will die without water."},{"w":"difference","p":"n","m":"差异","e":"What is the difference between these two?"},{"w":"different","p":"adj","m":"不同的","e":"We come from different countries."},{"w":"difficult","p":"adj","m":"困难的","e":"The exam was very difficult."},{"w":"dinner","p":"n","m":"晚餐","e":"We have dinner at seven."},{"w":"direct","p":"adj/v","m":"直接的；指导","e":"Take the direct train to Beijing."},{"w":"direction","p":"n","m":"方向","e":"We went in the wrong direction."},{"w":"dirty","p":"adj","m":"脏的","e":"Your shoes are dirty."},{"w":"discover","p":"v","m":"发现","e":"Scientists discovered a new planet."},{"w":"discuss","p":"v","m":"讨论","e":"Let's discuss the plan tomorrow."},{"w":"disease","p":"n","m":"疾病","e":"Exercise can prevent disease."},{"w":"distance","p":"n","m":"距离","e":"The distance between the two cities is 300 km."},{"w":"divide","p":"v","m":"分开，划分","e":"Divide the cake among the children."},{"w":"doctor","p":"n","m":"医生","e":"You should see a doctor."},{"w":"dog","p":"n","m":"狗","e":"The dog is barking."},{"w":"door","p":"n","m":"门","e":"Please close the door."},{"w":"double","p":"adj/v","m":"双倍的","e":"The price has doubled this year."},{"w":"doubt","p":"v/n","m":"怀疑","e":"I doubt that he will come."},{"w":"down","p":"adv/prep","m":"向下","e":"Please sit down."},{"w":"draw","p":"v","m":"画；拉","e":"She can draw very well."},{"w":"dream","p":"n/v","m":"梦；梦想","e":"I had a strange dream last night."},{"w":"dress","p":"n/v","m":"连衣裙；穿衣","e":"She dressed quickly and left."},{"w":"drink","p":"v/n","m":"喝；饮料","e":"Drink more water every day."},{"w":"drive","p":"v","m":"驾驶","e":"My mother drives me to school."},{"w":"drop","p":"v/n","m":"掉落；滴","e":"Be careful not to drop the glass."},{"w":"dry","p":"adj/v","m":"干的；弄干","e":"The clothes are dry now."},{"w":"during","p":"prep","m":"在……期间","e":"Please don't talk during the lesson."},{"w":"duty","p":"n","m":"责任，义务","e":"It is my duty to help you."},{"w":"each","p":"det/pron","m":"每个","e":"Each student has a book."},{"w":"early","p":"adj/adv","m":"早的","e":"I get up early every day."},{"w":"earn","p":"v","m":"赚，挣得","e":"She earns a good salary."},{"w":"earth","p":"n","m":"地球；土壤","e":"The earth goes around the sun."},{"w":"east","p":"n/adj","m":"东方","e":"The sun rises in the east."},{"w":"easy","p":"adj","m":"容易的","e":"This question is easy."},{"w":"eat","p":"v","m":"吃","e":"We eat lunch at noon."},{"w":"edge","p":"n","m":"边缘","e":"Don't stand at the edge of the cliff."},{"w":"education","p":"n","m":"教育","e":"Education is important for everyone."},{"w":"effect","p":"n","m":"影响，效果","e":"The medicine had a good effect."},{"w":"effort","p":"n","m":"努力","e":"Learning takes time and effort."},{"w":"egg","p":"n","m":"鸡蛋","e":"I eat an egg for breakfast."},{"w":"eight","p":"num","m":"八","e":"There are eight people in the room."},{"w":"either","p":"det/adv","m":"两者之一；也","e":"You can take either bus."},{"w":"electric","p":"adj","m":"电的","e":"This is an electric car."},{"w":"else","p":"adv","m":"其他，别的","e":"Is there anything else?"},{"w":"employ","p":"v","m":"雇用","e":"The company employs 500 people."},{"w":"empty","p":"adj","m":"空的","e":"The bottle is empty."},{"w":"encourage","p":"v","m":"鼓励","e":"My teacher encouraged me to speak more."},{"w":"end","p":"n/v","m":"结束；末端","e":"The meeting ended at five."},{"w":"enemy","p":"n","m":"敌人","e":"They treated each other like enemies."},{"w":"energy","p":"n","m":"能量，精力","e":"Exercise gives you more energy."},{"w":"engine","p":"n","m":"引擎，发动机","e":"The engine needs oil."},{"w":"enjoy","p":"v","m":"享受，喜欢","e":"I enjoy reading at night."},{"w":"enough","p":"adj/adv","m":"足够的","e":"We have enough food for everyone."},{"w":"enter","p":"v","m":"进入","e":"Please enter the room quietly."},{"w":"environment","p":"n","m":"环境","e":"We must protect the environment."},{"w":"especially","p":"adv","m":"尤其，特别","e":"I love fruit, especially apples."},{"w":"even","p":"adv","m":"甚至","e":"Even a child can do this."},{"w":"evening","p":"n","m":"晚上","e":"We watch TV in the evening."},{"w":"event","p":"n","m":"事件，活动","e":"The sports event starts tomorrow."},{"w":"ever","p":"adv","m":"曾经","e":"Have you ever been to Japan?"},{"w":"every","p":"det","m":"每一个","e":"Every student passed the test."},{"w":"everyone","p":"pron","m":"每个人","e":"Everyone likes her."},{"w":"everything","p":"pron","m":"一切","e":"Everything is ready."},{"w":"exact","p":"adj","m":"精确的","e":"Tell me the exact time."},{"w":"example","p":"n","m":"例子","e":"Can you give me an example?"},{"w":"excellent","p":"adj","m":"优秀的","e":"She did an excellent job."},{"w":"except","p":"prep","m":"除了","e":"Everyone came except Tom."},{"w":"exchange","p":"v/n","m":"交换","e":"We exchanged phone numbers."},{"w":"excite","p":"v","m":"使兴奋","e":"The news excited everyone."},{"w":"excuse","p":"n/v","m":"借口；原谅","e":"Excuse me, where is the station?"},{"w":"exercise","p":"n/v","m":"锻炼；练习","e":"I exercise three times a week."},{"w":"expect","p":"v","m":"期待，预期","e":"I expect a letter from her."},{"w":"expensive","p":"adj","m":"昂贵的","e":"This watch is too expensive."},{"w":"experience","p":"n/v","m":"经验；经历","e":"She has five years of teaching experience."},{"w":"explain","p":"v","m":"解释","e":"Can you explain this word?"},{"w":"express","p":"v","m":"表达","e":"She expressed her thanks to us."},{"w":"eye","p":"n","m":"眼睛","e":"Close your eyes and relax."},{"w":"face","p":"n/v","m":"脸；面对","e":"We must face the problem."},{"w":"fact","p":"n","m":"事实","e":"In fact, I have never been there."},{"w":"factory","p":"n","m":"工厂","e":"My uncle works in a factory."},{"w":"fail","p":"v","m":"失败","e":"Don't be afraid to fail."},{"w":"fair","p":"adj","m":"公平的","e":"The test was fair to everyone."},{"w":"fall","p":"v","m":"落下，跌倒","e":"Leaves fall in autumn."},{"w":"false","p":"adj","m":"错误的，假的","e":"The answer is false."},{"w":"family","p":"n","m":"家庭","e":"My family has four people."},{"w":"famous","p":"adj","m":"著名的","e":"Beijing is famous for its history."},{"w":"far","p":"adj/adv","m":"远的","e":"How far is the station?"},{"w":"farm","p":"n","m":"农场","e":"They live on a small farm."},{"w":"fast","p":"adj/adv","m":"快的","e":"He runs very fast."},{"w":"fat","p":"adj/n","m":"胖的；脂肪","e":"This food is high in fat."},{"w":"father","p":"n","m":"父亲","e":"My father is a teacher."},{"w":"fear","p":"n/v","m":"害怕，恐惧","e":"She has a fear of heights."},{"w":"feed","p":"v","m":"喂养","e":"Please feed the cat every morning."},{"w":"feel","p":"v","m":"感觉","e":"I feel happy today."},{"w":"feeling","p":"n","m":"感觉，情感","e":"I have a good feeling about this."},{"w":"few","p":"det/adj","m":"少数的","e":"Few people know the truth."},{"w":"field","p":"n","m":"田野；领域","e":"The cows are in the field."},{"w":"fight","p":"v/n","m":"战斗，打架","e":"The two boys fought over a toy."},{"w":"fill","p":"v","m":"填满","e":"Please fill the glass with water."},{"w":"film","p":"n","m":"电影；胶卷","e":"We watched a great film last night."},{"w":"final","p":"adj","m":"最后的","e":"This is my final answer."},{"w":"find","p":"v","m":"找到","e":"I can't find my keys."},{"w":"fine","p":"adj","m":"好的，健康的","e":"I am fine, thank you."},{"w":"finger","p":"n","m":"手指","e":"She wears a ring on her finger."},{"w":"finish","p":"v","m":"完成","e":"I finished my homework at nine."},{"w":"fire","p":"n","m":"火","e":"The fire is warm."},{"w":"firm","p":"n/adj","m":"公司；坚定的","e":"He works for a law firm."},{"w":"first","p":"adj/adv","m":"第一","e":"She was the first to arrive."},{"w":"fish","p":"n/v","m":"鱼；钓鱼","e":"We went fishing by the lake."},{"w":"fit","p":"v/adj","m":"适合；健康的","e":"Exercise keeps you fit."},{"w":"five","p":"num","m":"五","e":"I have five fingers on each hand."},{"w":"fix","p":"v","m":"修理；固定","e":"Can you fix my bike?"},{"w":"flag","p":"n","m":"旗帜","e":"The flag is red and yellow."},{"w":"flat","p":"adj/n","m":"平的；公寓","e":"They live in a small flat."},{"w":"floor","p":"n","m":"地板；楼层","e":"The office is on the fifth floor."},{"w":"flower","p":"n","m":"花","e":"The flowers bloom in spring."},{"w":"fly","p":"v","m":"飞","e":"Birds fly in the sky."},{"w":"follow","p":"v","m":"跟随；遵循","e":"Please follow the rules."},{"w":"food","p":"n","m":"食物","e":"The food here is delicious."},{"w":"foot","p":"n","m":"脚；英尺","e":"I hurt my foot playing football."},{"w":"force","p":"v/n","m":"强迫；力量","e":"Don't force him to go."},{"w":"foreign","p":"adj","m":"外国的","e":"She can speak two foreign languages."},{"w":"forget","p":"v","m":"忘记","e":"Don't forget your umbrella."},{"w":"form","p":"n/v","m":"形式；形成","e":"Please fill in this form."},{"w":"forward","p":"adv","m":"向前","e":"Take a step forward."},{"w":"four","p":"num","m":"四","e":"There are four seasons in a year."},{"w":"free","p":"adj","m":"自由的；免费的","e":"The museum is free on Mondays."},{"w":"fresh","p":"adj","m":"新鲜的","e":"I like fresh fruit."},{"w":"friend","p":"n","m":"朋友","e":"She is my best friend."},{"w":"friendly","p":"adj","m":"友好的","e":"The people here are very friendly."},{"w":"front","p":"n/adj","m":"前面","e":"Please sit in the front row."},{"w":"fruit","p":"n","m":"水果","e":"Fruit is good for your health."},{"w":"full","p":"adj","m":"满的","e":"The bus is full of people."},{"w":"fun","p":"n/adj","m":"乐趣；有趣的","e":"We had a lot of fun at the party."},{"w":"future","p":"n","m":"未来","e":"Nobody knows the future."},{"w":"gain","p":"v","m":"获得","e":"She gained a lot of experience."},{"w":"game","p":"n","m":"游戏，比赛","e":"The game starts at eight."},{"w":"garden","p":"n","m":"花园","e":"There are roses in the garden."},{"w":"gas","p":"n","m":"气体；汽油","e":"The car is out of gas."},{"w":"gate","p":"n","m":"大门","e":"Please wait at the gate."},{"w":"gather","p":"v","m":"聚集","e":"A crowd gathered around the singer."},{"w":"general","p":"adj","m":"一般的，总的","e":"The general idea is clear."},{"w":"gentle","p":"adj","m":"温柔的","e":"She has a gentle voice."},{"w":"get","p":"v","m":"得到，变得","e":"I got a letter from my friend."},{"w":"gift","p":"n","m":"礼物；天赋","e":"She has a gift for music."},{"w":"girl","p":"n","m":"女孩","e":"The girl is reading a book."},{"w":"give","p":"v","m":"给","e":"Please give me some water."},{"w":"glad","p":"adj","m":"高兴的","e":"I am glad to see you."},{"w":"glass","p":"n","m":"玻璃；杯子","e":"He drinks a glass of milk every day."},{"w":"global","p":"adj","m":"全球的","e":"Climate change is a global problem."},{"w":"go","p":"v","m":"去","e":"Let's go to the park."},{"w":"goal","p":"n","m":"目标","e":"My goal is to speak English well."},{"w":"god","p":"n","m":"神","e":"They thanked god for the harvest."},{"w":"gold","p":"n/adj","m":"金子；金色的","e":"She won a gold medal."},{"w":"good","p":"adj","m":"好的","e":"This is a good book."},{"w":"government","p":"n","m":"政府","e":"The government built a new hospital."},{"w":"grade","p":"n","m":"年级；成绩","e":"She got a good grade in math."},{"w":"grandfather","p":"n","m":"祖父","e":"My grandfather tells great stories."},{"w":"grass","p":"n","m":"草","e":"The grass is green in spring."},{"w":"great","p":"adj","m":"伟大的，很好的","e":"We had a great time."},{"w":"green","p":"adj/n","m":"绿色","e":"The trees are green."},{"w":"ground","p":"n","m":"地面","e":"The ball fell to the ground."},{"w":"group","p":"n","m":"小组，群体","e":"We worked in groups of four."},{"w":"grow","p":"v","m":"生长，种植","e":"Rice grows in the south."},{"w":"guess","p":"v/n","m":"猜","e":"Guess what I have in my hand."},{"w":"guest","p":"n","m":"客人","e":"We have guests for dinner tonight."},{"w":"guide","p":"n/v","m":"向导；指导","e":"The guide showed us around the city."},{"w":"gun","p":"n","m":"枪","e":"The police found a gun."},{"w":"habit","p":"n","m":"习惯","e":"Reading is a good habit."},{"w":"hair","p":"n","m":"头发","e":"She has long black hair."},{"w":"half","p":"n/adj","m":"一半","e":"Half of the students are girls."},{"w":"hand","p":"n/v","m":"手；交给","e":"Please hand me the book."},{"w":"handle","p":"v","m":"处理","e":"She knows how to handle problems."},{"w":"hang","p":"v","m":"悬挂","e":"Hang your coat on the hook."},{"w":"happen","p":"v","m":"发生","e":"What happened last night?"},{"w":"happy","p":"adj","m":"快乐的","e":"The children look happy."},{"w":"hard","p":"adj/adv","m":"困难的；努力地","e":"She works very hard."},{"w":"harm","p":"v/n","m":"伤害","e":"Smoking harms your health."},{"w":"hate","p":"v","m":"讨厌","e":"I hate getting up early."},{"w":"have","p":"v","m":"有","e":"I have two brothers."},{"w":"head","p":"n","m":"头；领导","e":"She shook her head."},{"w":"health","p":"n","m":"健康","e":"Health is more important than money."},{"w":"hear","p":"v","m":"听见","e":"Can you hear me?"},{"w":"heart","p":"n","m":"心脏；心","e":"She has a kind heart."},{"w":"heat","p":"n/v","m":"热；加热","e":"Heat the water before you add tea."},{"w":"heavy","p":"adj","m":"重的","e":"The box is too heavy to carry."},{"w":"height","p":"n","m":"高度","e":"What is the height of this tower?"},{"w":"help","p":"v/n","m":"帮助","e":"Can you help me with this?"},{"w":"here","p":"adv","m":"这里","e":"Please come here."},{"w":"hero","p":"n","m":"英雄","e":"The firefighter is a hero."},{"w":"hide","p":"v","m":"隐藏","e":"The cat hid under the bed."},{"w":"high","p":"adj/adv","m":"高的","e":"The mountain is very high."},{"w":"hill","p":"n","m":"小山","e":"We climbed the hill."},{"w":"history","p":"n","m":"历史","e":"I like reading history books."},{"w":"hit","p":"v","m":"打，击","e":"The ball hit the window."},{"w":"hold","p":"v","m":"握住；举办","e":"Hold my hand, please."},{"w":"hole","p":"n","m":"洞","e":"There is a hole in my sock."},{"w":"holiday","p":"n","m":"假日","e":"We are going to Hainan for the holiday."},{"w":"home","p":"n/adv","m":"家","e":"I stayed at home yesterday."},{"w":"honest","p":"adj","m":"诚实的","e":"He is an honest boy."},{"w":"hope","p":"v/n","m":"希望","e":"I hope to see you soon."},{"w":"horse","p":"n","m":"马","e":"The horse runs fast."},{"w":"hospital","p":"n","m":"医院","e":"She works at the hospital."},{"w":"hot","p":"adj","m":"热的","e":"It is hot in summer."},{"w":"hotel","p":"n","m":"旅馆","e":"We stayed at a hotel near the beach."},{"w":"hour","p":"n","m":"小时","e":"I study English for an hour every day."},{"w":"house","p":"n","m":"房子","e":"They bought a new house."},{"w":"how","p":"adv","m":"如何","e":"How do you go to school?"},{"w":"human","p":"n/adj","m":"人类","e":"Every human needs water."},{"w":"hundred","p":"num","m":"百","e":"There are a hundred students here."},{"w":"hungry","p":"adj","m":"饥饿的","e":"I am hungry after the game."},{"w":"hurry","p":"v/n","m":"匆忙","e":"Hurry up, or we will be late."},{"w":"hurt","p":"v","m":"受伤；疼痛","e":"My leg hurts."},{"w":"husband","p":"n","m":"丈夫","e":"Her husband is a doctor."},{"w":"ice","p":"n","m":"冰","e":"The ice is melting."},{"w":"idea","p":"n","m":"主意，想法","e":"That's a good idea!"},{"w":"if","p":"conj","m":"如果","e":"If it rains, we will stay home."},{"w":"ill","p":"adj","m":"生病的","e":"She is ill and stays in bed."},{"w":"image","p":"n","m":"图像，形象","e":"The image is not clear."},{"w":"imagine","p":"v","m":"想象","e":"Imagine you are on a beach."},{"w":"immediately","p":"adv","m":"立即","e":"Please come here immediately."},{"w":"important","p":"adj","m":"重要的","e":"It is important to sleep well."},{"w":"improve","p":"v","m":"改善，提高","e":"I want to improve my speaking."},{"w":"include","p":"v","m":"包括","e":"The price includes breakfast."},{"w":"increase","p":"v/n","m":"增加","e":"Prices are increasing fast."},{"w":"industry","p":"n","m":"工业，行业","e":"The car industry is growing."},{"w":"information","p":"n","m":"信息","e":"I need more information."},{"w":"inside","p":"prep/adv","m":"在里面","e":"The keys are inside the car."},{"w":"instead","p":"adv","m":"代替，反而","e":"Let's walk instead of driving."},{"w":"interest","p":"n/v","m":"兴趣；使感兴趣","e":"I have an interest in music."},{"w":"interesting","p":"adj","m":"有趣的","e":"This is an interesting story."},{"w":"international","p":"adj","m":"国际的","e":"English is an international language."},{"w":"interview","p":"n/v","m":"面试，采访","e":"She has a job interview tomorrow."},{"w":"introduce","p":"v","m":"介绍","e":"Let me introduce my friend."},{"w":"invent","p":"v","m":"发明","e":"Who invented the telephone?"},{"w":"invite","p":"v","m":"邀请","e":"They invited us to dinner."},{"w":"island","p":"n","m":"岛","e":"They live on a small island."},{"w":"job","p":"n","m":"工作","e":"She found a new job."},{"w":"join","p":"v","m":"加入","e":"Would you like to join us?"},{"w":"journey","p":"n","m":"旅程","e":"The journey took three hours."},{"w":"joy","p":"n","m":"快乐","e":"The children jumped with joy."},{"w":"judge","p":"v/n","m":"判断；法官","e":"Don't judge a book by its cover."},{"w":"jump","p":"v","m":"跳","e":"The dog jumped over the wall."},{"w":"just","p":"adv","m":"仅仅；刚刚","e":"I just arrived."},{"w":"keep","p":"v","m":"保持；保存","e":"Keep quiet in the library."},{"w":"key","p":"n/adj","m":"钥匙；关键的","e":"Where are my keys?"},{"w":"kick","p":"v","m":"踢","e":"He kicked the ball into the goal."},{"w":"kill","p":"v","m":"杀死","e":"The cold weather killed the plants."},{"w":"kind","p":"adj/n","m":"善良的；种类","e":"She is kind to everyone."},{"w":"king","p":"n","m":"国王","e":"The king lived in a castle."},{"w":"kiss","p":"v/n","m":"亲吻","e":"She kissed the baby on the head."},{"w":"kitchen","p":"n","m":"厨房","e":"Mom is cooking in the kitchen."},{"w":"knife","p":"n","m":"刀","e":"Be careful with the knife."},{"w":"knock","p":"v","m":"敲","e":"Please knock before you enter."},{"w":"know","p":"v","m":"知道","e":"I know the answer."},{"w":"knowledge","p":"n","m":"知识","e":"Knowledge is power."},{"w":"lake","p":"n","m":"湖","e":"We swam in the lake."},{"w":"land","p":"n/v","m":"陆地；降落","e":"The plane landed safely."},{"w":"language","p":"n","m":"语言","e":"How many languages can you speak?"},{"w":"large","p":"adj","m":"大的","e":"They have a large family."},{"w":"last","p":"adj/adv","m":"最后的；上一个","e":"I saw her last week."},{"w":"late","p":"adj/adv","m":"迟的","e":"Don't be late for class."},{"w":"laugh","p":"v/n","m":"笑","e":"The joke made everyone laugh."},{"w":"law","p":"n","m":"法律","e":"Everyone must obey the law."},{"w":"lay","p":"v","m":"放置；下蛋","e":"Please lay the book on the table."},{"w":"lazy","p":"adj","m":"懒惰的","e":"He is too lazy to exercise."},{"w":"lead","p":"v","m":"带领，领导","e":"She will lead the team."},{"w":"learn","p":"v","m":"学习","e":"We learn English at school."},{"w":"leave","p":"v","m":"离开；留下","e":"The train leaves at nine."},{"w":"left","p":"adj/n","m":"左边的","e":"Turn left at the corner."},{"w":"leg","p":"n","m":"腿","e":"The table has four legs."},{"w":"lend","p":"v","m":"借出","e":"Can you lend me some money?"},{"w":"less","p":"det/adv","m":"更少的","e":"Try to eat less sugar."},{"w":"lesson","p":"n","m":"课","e":"The lesson starts at nine."},{"w":"let","p":"v","m":"让","e":"Let me help you."},{"w":"letter","p":"n","m":"信；字母","e":"I wrote a letter to my friend."},{"w":"level","p":"n","m":"水平，等级","e":"My English level is improving."},{"w":"library","p":"n","m":"图书馆","e":"I study in the library."},{"w":"lie","p":"v","m":"躺；说谎","e":"Don't lie to your parents."},{"w":"life","p":"n","m":"生活，生命","e":"Life in the city is busy."},{"w":"lift","p":"v","m":"举起","e":"Can you lift this box?"},{"w":"light","p":"n/adj","m":"光；轻的","e":"This bag is very light."},{"w":"like","p":"v/prep","m":"喜欢；像","e":"I like green tea."},{"w":"line","p":"n","m":"线；队伍","e":"Please stand in line."},{"w":"listen","p":"v","m":"听","e":"Listen to the teacher carefully."},{"w":"little","p":"adj","m":"小的；少的","e":"The little girl is sleeping."},{"w":"live","p":"v","m":"居住；生活","e":"I live in Beijing."},{"w":"local","p":"adj","m":"当地的","e":"We tried the local food."},{"w":"long","p":"adj","m":"长的","e":"The river is very long."},{"w":"look","p":"v","m":"看","e":"Look at the blackboard."},{"w":"lose","p":"v","m":"失去；输","e":"Don't lose your keys."},{"w":"lot","p":"n","m":"许多","e":"We have a lot of time."},{"w":"loud","p":"adj","m":"大声的","e":"The music is too loud."},{"w":"love","p":"v/n","m":"爱","e":"I love my family."},{"w":"low","p":"adj","m":"低的","e":"The price is low this week."},{"w":"luck","p":"n","m":"运气","e":"Good luck with your exam!"},{"w":"lunch","p":"n","m":"午餐","e":"We have lunch at twelve."},{"w":"machine","p":"n","m":"机器","e":"The machine is easy to use."},{"w":"magazine","p":"n","m":"杂志","e":"She reads a fashion magazine."},{"w":"main","p":"adj","m":"主要的","e":"The main problem is time."},{"w":"make","p":"v","m":"制作，使得","e":"Let's make a plan."},{"w":"man","p":"n","m":"男人","e":"The man is waiting for the bus."},{"w":"manage","p":"v","m":"管理；设法","e":"She manages the store."},{"w":"many","p":"det","m":"许多","e":"Many people like coffee."},{"w":"map","p":"n","m":"地图","e":"Look at the map to find the way."},{"w":"market","p":"n","m":"市场","e":"We buy vegetables at the market."},{"w":"marry","p":"v","m":"结婚","e":"They married in 2015."},{"w":"match","p":"n/v","m":"比赛；匹配","e":"The red shoes match your dress."},{"w":"matter","p":"n/v","m":"事情；要紧","e":"What's the matter with you?"},{"w":"meal","p":"n","m":"一餐","e":"We have three meals a day."},{"w":"mean","p":"v","m":"意思是","e":"What does this word mean?"},{"w":"measure","p":"v","m":"测量","e":"Measure the length of the table."},{"w":"meat","p":"n","m":"肉","e":"I don't eat much meat."},{"w":"medicine","p":"n","m":"药；医学","e":"Take this medicine twice a day."},{"w":"meet","p":"v","m":"遇见，会面","e":"Nice to meet you."},{"w":"meeting","p":"n","m":"会议","e":"The meeting starts at two."},{"w":"member","p":"n","m":"成员","e":"She is a member of the club."},{"w":"memory","p":"n","m":"记忆","e":"I have a good memory for names."},{"w":"mention","p":"v","m":"提到","e":"He mentioned your name."},{"w":"message","p":"n","m":"消息","e":"Please leave a message."},{"w":"metal","p":"n","m":"金属","e":"The bridge is made of metal."},{"w":"middle","p":"n/adj","m":"中间","e":"There is a tree in the middle of the yard."},{"w":"might","p":"v","m":"可能","e":"It might rain tonight."},{"w":"milk","p":"n","m":"牛奶","e":"I drink milk every morning."},{"w":"mind","p":"n/v","m":"头脑；介意","e":"Would you mind closing the window?"},{"w":"minute","p":"n","m":"分钟","e":"Wait a minute, please."},{"w":"miss","p":"v","m":"想念；错过","e":"I missed the early bus."},{"w":"mistake","p":"n","m":"错误","e":"Don't be afraid of making mistakes."},{"w":"mix","p":"v","m":"混合","e":"Mix the eggs and the flour."},{"w":"modern","p":"adj","m":"现代的","e":"This is a modern building."},{"w":"moment","p":"n","m":"时刻","e":"Just a moment, please."},{"w":"money","p":"n","m":"钱","e":"I don't have much money."},{"w":"month","p":"n","m":"月份","e":"July is my favorite month."},{"w":"moon","p":"n","m":"月亮","e":"The moon is bright tonight."},{"w":"more","p":"det/adv","m":"更多的","e":"I need more time."},{"w":"morning","p":"n","m":"早晨","e":"I run every morning."},{"w":"mother","p":"n","m":"母亲","e":"My mother is a nurse."},{"w":"mountain","p":"n","m":"山","e":"The mountain is covered with snow."},{"w":"mouth","p":"n","m":"嘴","e":"Open your mouth, please."},{"w":"move","p":"v","m":"移动，搬家","e":"They moved to a new city."},{"w":"movie","p":"n","m":"电影","e":"Let's watch a movie tonight."},{"w":"much","p":"det/adv","m":"许多","e":"Thank you very much."},{"w":"music","p":"n","m":"音乐","e":"I listen to music every day."},{"w":"must","p":"v","m":"必须","e":"You must finish your homework."},{"w":"name","p":"n/v","m":"名字","e":"What is your name?"},{"w":"nation","p":"n","m":"国家，民族","e":"The whole nation watched the game."},{"w":"natural","p":"adj","m":"自然的","e":"This is a natural disaster."},{"w":"nature","p":"n","m":"自然","e":"We should protect nature."},{"w":"near","p":"prep/adj","m":"靠近","e":"The school is near my home."},{"w":"necessary","p":"adj","m":"必要的","e":"Sleep is necessary for health."},{"w":"need","p":"v/n","m":"需要","e":"I need your help."},{"w":"neighbor","p":"n","m":"邻居","e":"Our neighbor is very friendly."},{"w":"never","p":"adv","m":"从不","e":"I never eat breakfast."},{"w":"new","p":"adj","m":"新的","e":"I bought a new phone."},{"w":"news","p":"n","m":"新闻","e":"Did you watch the news?"},{"w":"next","p":"adj","m":"下一个","e":"See you next week."},{"w":"nice","p":"adj","m":"好的，友好的","e":"Have a nice day!"},{"w":"night","p":"n","m":"夜晚","e":"I can't sleep at night."},{"w":"nine","p":"num","m":"九","e":"The class has nine students."},{"w":"noise","p":"n","m":"噪音","e":"The noise kept me awake."},{"w":"north","p":"n/adj","m":"北方","e":"Beijing is in the north of China."},{"w":"nose","p":"n","m":"鼻子","e":"The dog has a black nose."},{"w":"note","p":"n/v","m":"笔记；注意","e":"Please take notes in class."},{"w":"nothing","p":"pron","m":"没有什么","e":"There is nothing in the box."},{"w":"notice","p":"v/n","m":"注意到；通知","e":"I noticed a mistake in the report."},{"w":"now","p":"adv","m":"现在","e":"Let's start now."},{"w":"number","p":"n","m":"数字，号码","e":"What is your phone number?"},{"w":"nurse","p":"n","m":"护士","e":"The nurse is very kind."},{"w":"ocean","p":"n","m":"海洋","e":"The ocean is deep and wide."},{"w":"offer","p":"v/n","m":"提供","e":"They offered me a job."},{"w":"office","p":"n","m":"办公室","e":"She is at the office now."},{"w":"often","p":"adv","m":"经常","e":"I often go to the gym."},{"w":"oil","p":"n","m":"油","e":"The machine needs oil."},{"w":"old","p":"adj","m":"老的，旧的","e":"This is an old building."},{"w":"once","p":"adv","m":"一次；曾经","e":"I go swimming once a week."},{"w":"one","p":"num/pron","m":"一","e":"One of the students is absent."},{"w":"only","p":"adv/adj","m":"仅仅，唯一的","e":"She is the only girl in the team."},{"w":"open","p":"v/adj","m":"打开；开放的","e":"Open your books, please."},{"w":"opinion","p":"n","m":"意见，看法","e":"In my opinion, this plan is good."},{"w":"opportunity","p":"n","m":"机会","e":"This is a great opportunity for you."},{"w":"opposite","p":"prep/adj","m":"在对面；相反的","e":"The bank is opposite the station."},{"w":"or","p":"conj","m":"或者","e":"Would you like tea or coffee?"},{"w":"order","p":"n/v","m":"顺序；命令；点餐","e":"I'd like to order a pizza."},{"w":"ordinary","p":"adj","m":"普通的","e":"It was an ordinary day."},{"w":"organize","p":"v","m":"组织","e":"She organized the party."},{"w":"other","p":"det/pron","m":"其他的","e":"Where are the other students?"},{"w":"outside","p":"prep/adv","m":"在外面","e":"The children are playing outside."},{"w":"over","p":"prep/adv","m":"在……上方；结束","e":"The game is over."},{"w":"own","p":"adj/v","m":"自己的；拥有","e":"I have my own room."},{"w":"page","p":"n","m":"页","e":"Open the book to page ten."},{"w":"pain","p":"n","m":"疼痛","e":"I feel a pain in my back."},{"w":"paint","p":"v/n","m":"油漆；画画","e":"She painted the wall white."},{"w":"paper","p":"n","m":"纸；论文","e":"Please write on the paper."},{"w":"parent","p":"n","m":"父母","e":"My parents are teachers."},{"w":"park","p":"n/v","m":"公园；停车","e":"Where can I park my car?"},{"w":"part","p":"n","m":"部分","e":"This is part of the plan."},{"w":"particular","p":"adj","m":"特定的，特别的","e":"Do you have a particular color in mind?"},{"w":"party","p":"n","m":"聚会；政党","e":"We had a birthday party."},{"w":"pass","p":"v","m":"通过；传递","e":"Please pass me the salt."},{"w":"past","p":"n/prep","m":"过去；经过","e":"It's half past three."},{"w":"patient","p":"n/adj","m":"病人；耐心的","e":"Please be patient with the children."},{"w":"pay","p":"v","m":"支付","e":"I paid for the tickets online."},{"w":"peace","p":"n","m":"和平","e":"Everyone wants peace."},{"w":"people","p":"n","m":"人们","e":"Many people like traveling."},{"w":"perfect","p":"adj","m":"完美的","e":"Practice makes perfect."},{"w":"perform","p":"v","m":"表演；执行","e":"The band performed last night."},{"w":"perhaps","p":"adv","m":"也许","e":"Perhaps it will rain tomorrow."},{"w":"person","p":"n","m":"人","e":"She is a kind person."},{"w":"phone","p":"n/v","m":"电话","e":"I talked to her on the phone."},{"w":"photo","p":"n","m":"照片","e":"Let's take a photo together."},{"w":"pick","p":"v","m":"挑选；捡起","e":"Pick up your toys, please."},{"w":"picture","p":"n","m":"图片","e":"The picture is beautiful."},{"w":"piece","p":"n","m":"片，块","e":"Can I have a piece of cake?"},{"w":"place","p":"n/v","m":"地方；放置","e":"This is a quiet place."},{"w":"plan","p":"n/v","m":"计划","e":"What is your plan for the weekend?"},{"w":"plant","p":"n/v","m":"植物；种植","e":"We planted flowers in the garden."},{"w":"play","p":"v/n","m":"玩；播放","e":"The children are playing in the yard."},{"w":"please","p":"adv/v","m":"请；使高兴","e":"Please sit down."},{"w":"pleasure","p":"n","m":"愉快","e":"It's a pleasure to meet you."},{"w":"point","p":"n/v","m":"要点；指向","e":"He pointed at the map."},{"w":"police","p":"n","m":"警察","e":"Call the police for help."},{"w":"policy","p":"n","m":"政策","e":"The new policy starts next month."},{"w":"polite","p":"adj","m":"有礼貌的","e":"Be polite to your teachers."},{"w":"poor","p":"adj","m":"贫穷的；可怜的","e":"They are too poor to buy food."},{"w":"popular","p":"adj","m":"受欢迎的","e":"This song is very popular."},{"w":"position","p":"n","m":"位置，职位","e":"He applied for the position of manager."},{"w":"possible","p":"adj","m":"可能的","e":"Is it possible to finish today?"},{"w":"power","p":"n","m":"力量；权力","e":"Knowledge is power."},{"w":"practice","p":"n/v","m":"练习","e":"Practice speaking English every day."},{"w":"prepare","p":"v","m":"准备","e":"I need to prepare for the exam."},{"w":"present","p":"n/adj","m":"礼物；现在的","e":"She gave me a birthday present."},{"w":"press","p":"v/n","m":"按，压；新闻界","e":"Press the button to start."},{"w":"pretty","p":"adj/adv","m":"漂亮的；相当","e":"The garden looks pretty in spring."},{"w":"prevent","p":"v","m":"防止","e":"Washing hands prevents disease."},{"w":"price","p":"n","m":"价格","e":"The price of rice went up."},{"w":"print","p":"v","m":"打印","e":"Please print this document."},{"w":"probably","p":"adv","m":"可能，大概","e":"He will probably be late."},{"w":"problem","p":"n","m":"问题","e":"We have a problem to solve."},{"w":"produce","p":"v","m":"生产","e":"This factory produces cars."},{"w":"program","p":"n","m":"节目；程序","e":"I watch a cooking program on TV."},{"w":"progress","p":"n","m":"进步","e":"You are making good progress."},{"w":"promise","p":"v/n","m":"承诺","e":"Promise me you will be careful."},{"w":"protect","p":"v","m":"保护","e":"We should protect the environment."},{"w":"proud","p":"adj","m":"自豪的","e":"Her parents are proud of her."},{"w":"prove","p":"v","m":"证明","e":"The test proved that he was right."},{"w":"provide","p":"v","m":"提供","e":"The hotel provides free breakfast."},{"w":"public","p":"adj/n","m":"公共的；公众","e":"The park is open to the public."},{"w":"pull","p":"v","m":"拉","e":"Pull the door, don't push it."},{"w":"purpose","p":"n","m":"目的","e":"What is the purpose of this meeting?"},{"w":"push","p":"v","m":"推","e":"Push the button to open the gate."},{"w":"put","p":"v","m":"放","e":"Put the book on the shelf."},{"w":"quality","p":"n","m":"质量，品质","e":"The quality of this product is good."},{"w":"quarter","p":"n","m":"四分之一；一刻钟","e":"It's a quarter past nine."},{"w":"question","p":"n/v","m":"问题；询问","e":"Can I ask you a question?"},{"w":"quick","p":"adj","m":"快的","e":"She gave a quick answer."},{"w":"quiet","p":"adj","m":"安静的","e":"Please be quiet in the library."},{"w":"quite","p":"adv","m":"相当","e":"The movie is quite good."},{"w":"race","p":"n/v","m":"比赛；赛跑","e":"He won the race."},{"w":"rain","p":"n/v","m":"雨；下雨","e":"It's going to rain tonight."},{"w":"raise","p":"v","m":"举起；提高","e":"Raise your hand if you know the answer."},{"w":"range","p":"n","m":"范围","e":"The price range is from 10 to 100 yuan."},{"w":"rapid","p":"adj","m":"迅速的","e":"The city is growing at a rapid pace."},{"w":"reach","p":"v","m":"到达；伸手够到","e":"We reached the top of the hill."},{"w":"read","p":"v","m":"读","e":"I read a book every week."},{"w":"ready","p":"adj","m":"准备好的","e":"Are you ready to start?"},{"w":"real","p":"adj","m":"真实的","e":"Is this a real diamond?"},{"w":"realize","p":"v","m":"意识到","e":"I realized I made a mistake."},{"w":"reason","p":"n","m":"原因","e":"Give me one good reason."},{"w":"receive","p":"v","m":"收到","e":"I received your letter."},{"w":"recent","p":"adj","m":"最近的","e":"Have you seen the recent news?"},{"w":"record","p":"n/v","m":"记录；录音","e":"She broke the world record."},{"w":"red","p":"adj/n","m":"红色","e":"She wore a red coat."},{"w":"reduce","p":"v","m":"减少","e":"We should reduce plastic waste."},{"w":"refuse","p":"v","m":"拒绝","e":"He refused to answer."},{"w":"regard","p":"v","m":"认为，看待","e":"I regard him as my best friend."},{"w":"region","p":"n","m":"地区","e":"This region is famous for tea."},{"w":"remember","p":"v","m":"记得","e":"Remember to lock the door."},{"w":"repeat","p":"v","m":"重复","e":"Could you repeat that, please?"},{"w":"report","p":"n/v","m":"报告；报道","e":"She wrote a report about the project."},{"w":"require","p":"v","m":"需要，要求","e":"This job requires patience."},{"w":"research","p":"n/v","m":"研究","e":"He is doing research on sleep."},{"w":"respect","p":"v/n","m":"尊重","e":"We should respect our teachers."},{"w":"rest","p":"n/v","m":"休息","e":"You need a good rest."},{"w":"result","p":"n","m":"结果","e":"The result of the game was 2:1."},{"w":"return","p":"v","m":"返回；归还","e":"Return the book to the library."},{"w":"rich","p":"adj","m":"富有的；丰富的","e":"The soil here is rich."},{"w":"ride","p":"v/n","m":"骑；乘坐","e":"I ride my bike to work."},{"w":"right","p":"adj/n","m":"正确的；右边","e":"Your answer is right."},{"w":"ring","p":"n/v","m":"戒指；铃响","e":"The phone is ringing."},{"w":"rise","p":"v","m":"上升","e":"The sun rises in the east."},{"w":"river","p":"n","m":"河流","e":"The river flows to the sea."},{"w":"road","p":"n","m":"道路","e":"The road is busy in the morning."},{"w":"rock","p":"n","m":"岩石","e":"The boat hit a rock."},{"w":"role","p":"n","m":"角色，作用","e":"She played the main role in the film."},{"w":"room","p":"n","m":"房间；空间","e":"There is no room in the car."},{"w":"round","p":"adj/prep","m":"圆的；围绕","e":"The earth is round."},{"w":"rule","p":"n/v","m":"规则；统治","e":"Please follow the school rules."},{"w":"run","p":"v","m":"跑；经营","e":"He runs a small shop."},{"w":"safe","p":"adj","m":"安全的","e":"Keep your password safe."},{"w":"sail","p":"v/n","m":"航行","e":"They sailed across the ocean."},{"w":"salt","p":"n","m":"盐","e":"Add a little salt to the soup."},{"w":"same","p":"adj/pron","m":"相同的","e":"We go to the same school."},{"w":"save","p":"v","m":"拯救；节省","e":"Save water, please."},{"w":"say","p":"v","m":"说","e":"What did you say?"},{"w":"school","p":"n","m":"学校","e":"The school has a big library."},{"w":"science","p":"n","m":"科学","e":"She loves science."},{"w":"sea","p":"n","m":"海","e":"The sea is calm today."},{"w":"season","p":"n","m":"季节","e":"Autumn is my favorite season."},{"w":"seat","p":"n","m":"座位","e":"Please take a seat."},{"w":"second","p":"num/n","m":"第二；秒","e":"Wait a second, please."},{"w":"secret","p":"n/adj","m":"秘密","e":"Can you keep a secret?"},{"w":"see","p":"v","m":"看见","e":"I can see the sea from here."},{"w":"seem","p":"v","m":"似乎","e":"You seem tired today."},{"w":"sell","p":"v","m":"卖","e":"They sell fresh fruit here."},{"w":"send","p":"v","m":"发送","e":"I sent her an email."},{"w":"sense","p":"n","m":"感觉，意义","e":"It makes sense to save money."},{"w":"sentence","p":"n","m":"句子","e":"Please make a sentence with this word."},{"w":"separate","p":"v/adj","m":"分开的","e":"Please separate the white clothes."},{"w":"serious","p":"adj","m":"严肃的；严重的","e":"This is a serious problem."},{"w":"serve","p":"v","m":"服务；供应","e":"They serve lunch at noon."},{"w":"service","p":"n","m":"服务","e":"The service at this hotel is great."},{"w":"seven","p":"num","m":"七","e":"There are seven days in a week."},{"w":"several","p":"det","m":"几个","e":"I have several questions."},{"w":"shake","p":"v","m":"摇动","e":"Shake the bottle before drinking."},{"w":"shall","p":"v","m":"将要（用于提议）","e":"Shall we go now?"},{"w":"shape","p":"n","m":"形状","e":"The cloud has the shape of a horse."},{"w":"share","p":"v","m":"分享","e":"Share your ideas with us."},{"w":"sharp","p":"adj","m":"锋利的","e":"The knife is very sharp."},{"w":"she","p":"pron","m":"她","e":"She is my sister."},{"w":"ship","p":"n","m":"船","e":"The ship left the port at noon."},{"w":"shirt","p":"n","m":"衬衫","e":"This shirt is too small."},{"w":"shoe","p":"n","m":"鞋","e":"My shoes are new."},{"w":"shop","p":"n/v","m":"商店；购物","e":"I shop online every week."},{"w":"short","p":"adj","m":"短的","e":"The meeting was very short."},{"w":"should","p":"v","m":"应该","e":"You should drink more water."},{"w":"shoulder","p":"n","m":"肩膀","e":"He carried the bag on his shoulder."},{"w":"show","p":"v/n","m":"展示；节目","e":"Show me your ticket, please."},{"w":"shut","p":"v","m":"关闭","e":"Shut the door quietly."},{"w":"sick","p":"adj","m":"生病的","e":"She is sick and can't come."},{"w":"side","p":"n","m":"边，侧面","e":"The school is on the other side of the road."},{"w":"sign","p":"n/v","m":"标志；签名","e":"Please sign your name here."},{"w":"silent","p":"adj","m":"沉默的","e":"The room was silent."},{"w":"simple","p":"adj","m":"简单的","e":"The question is simple."},{"w":"since","p":"prep/conj","m":"自从","e":"I have lived here since 2018."},{"w":"sing","p":"v","m":"唱歌","e":"She sings very well."},{"w":"single","p":"adj","m":"单一的；单身的","e":"She is single and happy."},{"w":"sister","p":"n","m":"姐妹","e":"My sister is a doctor."},{"w":"sit","p":"v","m":"坐","e":"Please sit down."},{"w":"situation","p":"n","m":"情况，形势","e":"The situation is getting better."},{"w":"six","p":"num","m":"六","e":"I get up at six."},{"w":"size","p":"n","m":"尺寸，大小","e":"What size do you wear?"},{"w":"skill","p":"n","m":"技能","e":"Speaking is an important skill."},{"w":"skin","p":"n","m":"皮肤","e":"Her skin is soft."},{"w":"sky","p":"n","m":"天空","e":"The sky is full of stars."},{"w":"sleep","p":"v/n","m":"睡觉","e":"I sleep eight hours every night."},{"w":"slow","p":"adj","m":"慢的","e":"The bus is very slow."},{"w":"small","p":"adj","m":"小的","e":"They live in a small town."},{"w":"smell","p":"v/n","m":"闻；气味","e":"The flowers smell sweet."},{"w":"smile","p":"v/n","m":"微笑","e":"She smiled at me."},{"w":"smoke","p":"n/v","m":"烟；吸烟","e":"No smoking in the building."},{"w":"snow","p":"n/v","m":"雪；下雪","e":"It snowed all night."},{"w":"social","p":"adj","m":"社会的；社交的","e":"Social media is popular."},{"w":"soft","p":"adj","m":"柔软的","e":"The bed is soft."},{"w":"soil","p":"n","m":"土壤","e":"The soil is good for growing rice."},{"w":"soldier","p":"n","m":"士兵","e":"The soldiers marched down the street."},{"w":"solve","p":"v","m":"解决","e":"We need to solve this problem."},{"w":"some","p":"det","m":"一些","e":"I have some questions."},{"w":"someone","p":"pron","m":"某人","e":"Someone is knocking at the door."},{"w":"something","p":"pron","m":"某事，某物","e":"I have something to tell you."},{"w":"sometimes","p":"adv","m":"有时","e":"Sometimes I walk to work."},{"w":"son","p":"n","m":"儿子","e":"Their son is a student."},{"w":"song","p":"n","m":"歌曲","e":"This is my favorite song."},{"w":"soon","p":"adv","m":"很快","e":"See you soon."},{"w":"sorry","p":"adj","m":"抱歉的","e":"I am sorry for being late."},{"w":"sort","p":"n/v","m":"种类；整理","e":"What sort of music do you like?"},{"w":"sound","p":"n/v","m":"声音；听起来","e":"That sounds great!"},{"w":"south","p":"n/adj","m":"南方","e":"Guangzhou is in the south of China."},{"w":"space","p":"n","m":"空间；太空","e":"There isn't enough space here."},{"w":"speak","p":"v","m":"说话","e":"Please speak more slowly."},{"w":"special","p":"adj","m":"特别的","e":"Today is a special day."},{"w":"speed","p":"n","m":"速度","e":"The car is moving at high speed."},{"w":"spend","p":"v","m":"花费（钱/时间）","e":"I spend an hour on English every day."},{"w":"spirit","p":"n","m":"精神","e":"Team spirit is important."},{"w":"spring","p":"n","m":"春天；泉水","e":"Flowers bloom in spring."},{"w":"stand","p":"v","m":"站立","e":"Please stand up."},{"w":"standard","p":"n/adj","m":"标准","e":"The work meets our standards."},{"w":"star","p":"n","m":"星星；明星","e":"The stars are shining."},{"w":"start","p":"v/n","m":"开始","e":"The show starts at eight."},{"w":"state","p":"n","m":"状态；国家","e":"He is in a happy state."},{"w":"station","p":"n","m":"车站","e":"The train station is far from here."},{"w":"stay","p":"v","m":"停留","e":"Stay here and wait for me."},{"w":"step","p":"n/v","m":"步骤；迈步","e":"The first step is the hardest."},{"w":"still","p":"adv","m":"仍然","e":"He is still sleeping."},{"w":"stone","p":"n","m":"石头","e":"The wall is made of stone."},{"w":"stop","p":"v/n","m":"停止；车站","e":"The bus stops at the corner."},{"w":"store","p":"n/v","m":"商店；储存","e":"The store opens at nine."},{"w":"storm","p":"n","m":"暴风雨","e":"The storm damaged many houses."},{"w":"story","p":"n","m":"故事","e":"Grandpa told us a story."},{"w":"straight","p":"adj/adv","m":"直的；直接","e":"Go straight and turn right."},{"w":"strange","p":"adj","m":"奇怪的","e":"I heard a strange noise."},{"w":"strategy","p":"n","m":"策略","e":"We need a new strategy."},{"w":"street","p":"n","m":"街道","e":"The street is crowded at night."},{"w":"strength","p":"n","m":"力量；优点","e":"Her strength is patience."},{"w":"stress","p":"n/v","m":"压力","e":"Too much stress is bad for health."},{"w":"strict","p":"adj","m":"严格的","e":"Our teacher is strict but fair."},{"w":"strong","p":"adj","m":"强壮的，坚固的","e":"The bridge is very strong."},{"w":"structure","p":"n","m":"结构","e":"The structure of the building is old."},{"w":"student","p":"n","m":"学生","e":"The students are in the classroom."},{"w":"study","p":"v/n","m":"学习；研究","e":"I study English every evening."},{"w":"subject","p":"n","m":"科目；主题","e":"Math is my favorite subject."},{"w":"success","p":"n","m":"成功","e":"Hard work brings success."},{"w":"sudden","p":"adj","m":"突然的","e":"There was a sudden change in the weather."},{"w":"suffer","p":"v","m":"受苦，遭受","e":"Many people suffer from stress."},{"w":"sugar","p":"n","m":"糖","e":"I don't put sugar in my tea."},{"w":"suggest","p":"v","m":"建议","e":"I suggest you see a doctor."},{"w":"summer","p":"n","m":"夏天","e":"We go swimming in summer."},{"w":"sun","p":"n","m":"太阳","e":"The sun is very hot today."},{"w":"support","p":"v/n","m":"支持","e":"My family supports my decision."},{"w":"sure","p":"adj","m":"确定的","e":"Are you sure about that?"},{"w":"surprise","p":"n/v","m":"惊喜；使惊讶","e":"The gift was a big surprise."},{"w":"swim","p":"v","m":"游泳","e":"Can you swim in the sea?"},{"w":"system","p":"n","m":"系统","e":"The new system is easy to use."},{"w":"table","p":"n","m":"桌子；表格","e":"The book is on the table."},{"w":"take","p":"v","m":"拿；花费","e":"It takes an hour to get there."},{"w":"talk","p":"v/n","m":"谈话","e":"Let's talk about your plan."},{"w":"tall","p":"adj","m":"高的","e":"The boy is tall for his age."},{"w":"task","p":"n","m":"任务","e":"Finish the task before five."},{"w":"taste","p":"v/n","m":"尝；味道","e":"The soup tastes great."},{"w":"teach","p":"v","m":"教","e":"She teaches English at a school."},{"w":"team","p":"n","m":"团队","e":"Our team won the match."},{"w":"tear","p":"n/v","m":"眼泪；撕破","e":"Tears ran down her face."},{"w":"tell","p":"v","m":"告诉","e":"Tell me the truth."},{"w":"temperature","p":"n","m":"温度","e":"The temperature is 30 degrees today."},{"w":"ten","p":"num","m":"十","e":"I have ten fingers."},{"w":"term","p":"n","m":"学期；术语","e":"The new term starts in September."},{"w":"test","p":"n/v","m":"测试","e":"We have an English test tomorrow."},{"w":"thank","p":"v","m":"感谢","e":"Thank you for your help."},{"w":"that","p":"pron/det","m":"那个","e":"That book is mine."},{"w":"theater","p":"n","m":"剧院","e":"We watched a play at the theater."},{"w":"then","p":"adv","m":"然后","e":"I ate dinner, then watched TV."},{"w":"there","p":"adv","m":"那里","e":"There is a park near my home."},{"w":"thick","p":"adj","m":"厚的","e":"The book is very thick."},{"w":"thin","p":"adj","m":"薄的；瘦的","e":"The ice is too thin to walk on."},{"w":"thing","p":"n","m":"事情，东西","e":"I have many things to do."},{"w":"think","p":"v","m":"思考，认为","e":"I think you are right."},{"w":"third","p":"num","m":"第三","e":"This is the third time I called."},{"w":"though","p":"conj","m":"虽然","e":"Though it rained, we went out."},{"w":"thought","p":"n","m":"想法","e":"She shared her thoughts with us."},{"w":"thousand","p":"num","m":"千","e":"The book costs two thousand yuan."},{"w":"three","p":"num","m":"三","e":"I have three brothers."},{"w":"through","p":"prep","m":"穿过，通过","e":"The train goes through the tunnel."},{"w":"throw","p":"v","m":"扔","e":"Throw the ball to me."},{"w":"ticket","p":"n","m":"票","e":"I bought two tickets for the movie."},{"w":"time","p":"n","m":"时间","e":"What time is it now?"},{"w":"tired","p":"adj","m":"累的","e":"I am tired after work."},{"w":"today","p":"adv/n","m":"今天","e":"Today is Monday."},{"w":"together","p":"adv","m":"一起","e":"Let's study together."},{"w":"tomorrow","p":"adv/n","m":"明天","e":"See you tomorrow."},{"w":"tonight","p":"adv/n","m":"今晚","e":"We are having dinner out tonight."},{"w":"tool","p":"n","m":"工具","e":"The hammer is a useful tool."},{"w":"top","p":"n/adj","m":"顶部；最好的","e":"We reached the top of the mountain."},{"w":"total","p":"n/adj","m":"总数；总的","e":"The total cost is 500 yuan."},{"w":"touch","p":"v/n","m":"触摸","e":"Don't touch the paintings."},{"w":"toward","p":"prep","m":"朝向","e":"She walked toward the door."},{"w":"town","p":"n","m":"城镇","e":"The town is quiet at night."},{"w":"trade","p":"n/v","m":"贸易；交易","e":"The two countries have a good trade relationship."},{"w":"train","p":"n/v","m":"火车；训练","e":"The train arrives at nine."},{"w":"travel","p":"v/n","m":"旅行","e":"I love to travel in summer."},{"w":"treat","p":"v/n","m":"对待；治疗","e":"Treat others with respect."},{"w":"tree","p":"n","m":"树","e":"The tree is full of birds."},{"w":"trip","p":"n","m":"旅行","e":"We took a trip to the mountains."},{"w":"trouble","p":"n","m":"麻烦","e":"Sorry for the trouble."},{"w":"true","p":"adj","m":"真实的","e":"The story is true."},{"w":"trust","p":"v/n","m":"信任","e":"I trust her completely."},{"w":"truth","p":"n","m":"真相","e":"Tell me the truth."},{"w":"try","p":"v","m":"尝试","e":"Try again and you will succeed."},{"w":"turn","p":"v/n","m":"转动；轮流","e":"Turn left at the corner."},{"w":"twice","p":"adv","m":"两次","e":"I brush my teeth twice a day."},{"w":"two","p":"num","m":"二","e":"I have two hands."},{"w":"type","p":"n/v","m":"类型；打字","e":"What type of music do you like?"},{"w":"under","p":"prep","m":"在……下面","e":"The cat is under the table."},{"w":"understand","p":"v","m":"理解","e":"I don't understand this question."},{"w":"unit","p":"n","m":"单元；单位","e":"We finished unit five today."},{"w":"university","p":"n","m":"大学","e":"She studies at a university in Shanghai."},{"w":"until","p":"prep/conj","m":"直到","e":"Wait here until I come back."},{"w":"up","p":"adv/prep","m":"向上","e":"Stand up, please."},{"w":"use","p":"v/n","m":"使用","e":"May I use your phone?"},{"w":"useful","p":"adj","m":"有用的","e":"This is a useful tool."},{"w":"usual","p":"adj","m":"通常的","e":"I had my usual breakfast."},{"w":"value","p":"n/v","m":"价值","e":"The ring has great value."},{"w":"various","p":"adj","m":"各种各样的","e":"The store sells various goods."},{"w":"very","p":"adv","m":"非常","e":"The movie is very interesting."},{"w":"victory","p":"n","m":"胜利","e":"The team celebrated their victory."},{"w":"view","p":"n/v","m":"景色；观点","e":"The view from the hill is beautiful."},{"w":"village","p":"n","m":"村庄","e":"They live in a small village."},{"w":"visit","p":"v/n","m":"参观，拜访","e":"We visited the museum yesterday."},{"w":"voice","p":"n","m":"声音，嗓音","e":"She has a sweet voice."},{"w":"wait","p":"v","m":"等待","e":"Please wait for me."},{"w":"wake","p":"v","m":"醒来","e":"I wake up at six every day."},{"w":"walk","p":"v/n","m":"走路","e":"We walk to school every day."},{"w":"wall","p":"n","m":"墙","e":"The wall is painted white."},{"w":"want","p":"v","m":"想要","e":"I want a cup of coffee."},{"w":"war","p":"n","m":"战争","e":"The war lasted four years."},{"w":"warm","p":"adj","m":"温暖的","e":"The weather is warm today."},{"w":"wash","p":"v","m":"洗","e":"Wash your hands before eating."},{"w":"watch","p":"v/n","m":"观看；手表","e":"I watch TV after dinner."},{"w":"water","p":"n/v","m":"水；浇水","e":"Please water the plants."},{"w":"way","p":"n","m":"路；方法","e":"This is the way to the station."},{"w":"weak","p":"adj","m":"虚弱的","e":"He felt weak after the illness."},{"w":"wealth","p":"n","m":"财富","e":"Health is better than wealth."},{"w":"wear","p":"v","m":"穿，戴","e":"She wears glasses."},{"w":"weather","p":"n","m":"天气","e":"The weather is nice today."},{"w":"week","p":"n","m":"星期","e":"I go to the gym twice a week."},{"w":"weekend","p":"n","m":"周末","e":"What do you do on the weekend?"},{"w":"weigh","p":"v","m":"称重；重","e":"How much do you weigh?"},{"w":"welcome","p":"v/adj","m":"欢迎","e":"Welcome to our school."},{"w":"west","p":"n/adj","m":"西方","e":"The sun sets in the west."},{"w":"wet","p":"adj","m":"湿的","e":"My clothes are wet."},{"w":"what","p":"pron","m":"什么","e":"What is your name?"},{"w":"wheel","p":"n","m":"轮子","e":"The car has four wheels."},{"w":"when","p":"adv/conj","m":"什么时候","e":"When did you arrive?"},{"w":"where","p":"adv","m":"哪里","e":"Where do you live?"},{"w":"whether","p":"conj","m":"是否","e":"I don't know whether he will come."},{"w":"which","p":"pron","m":"哪一个","e":"Which one do you like?"},{"w":"while","p":"conj","m":"当……的时候","e":"Please be quiet while I am talking."},{"w":"white","p":"adj/n","m":"白色","e":"She wore a white dress."},{"w":"whole","p":"adj","m":"整个的","e":"I read the whole book in one day."},{"w":"wide","p":"adj","m":"宽的","e":"The river is very wide."},{"w":"wife","p":"n","m":"妻子","e":"His wife is a teacher."},{"w":"wild","p":"adj","m":"野生的","e":"Wild animals live in the forest."},{"w":"will","p":"v","m":"将要","e":"I will call you tomorrow."},{"w":"win","p":"v","m":"赢","e":"Our team won the game."},{"w":"wind","p":"n","m":"风","e":"The wind is blowing from the sea."},{"w":"window","p":"n","m":"窗户","e":"Please open the window."},{"w":"winter","p":"n","m":"冬天","e":"It snows a lot in winter."},{"w":"wise","p":"adj","m":"明智的","e":"It is wise to save money."},{"w":"wish","p":"v/n","m":"希望，祝愿","e":"I wish you good luck."},{"w":"with","p":"prep","m":"和……一起","e":"I went to the park with my friends."},{"w":"without","p":"prep","m":"没有","e":"I can't live without music."},{"w":"woman","p":"n","m":"女人","e":"The woman is waiting for the bus."},{"w":"wonder","p":"v/n","m":"想知道；奇迹","e":"I wonder why he left."},{"w":"wonderful","p":"adj","m":"精彩的","e":"We had a wonderful time."},{"w":"wood","p":"n","m":"木头","e":"The table is made of wood."},{"w":"word","p":"n","m":"单词","e":"How many English words do you know?"},{"w":"work","p":"v/n","m":"工作","e":"I work from nine to five."},{"w":"world","p":"n","m":"世界","e":"English is spoken all over the world."},{"w":"worry","p":"v/n","m":"担心","e":"Don't worry about the exam."},{"w":"worth","p":"adj","m":"值得的","e":"The movie is worth watching."},{"w":"write","p":"v","m":"写","e":"Please write your name here."},{"w":"wrong","p":"adj","m":"错误的","e":"Your answer is wrong."},{"w":"year","p":"n","m":"年","e":"I will graduate next year."},{"w":"yellow","p":"adj/n","m":"黄色","e":"The leaves turn yellow in autumn."},{"w":"yes","p":"adv","m":"是","e":"Yes, I agree with you."},{"w":"yesterday","p":"adv/n","m":"昨天","e":"I saw her yesterday."},{"w":"yet","p":"adv","m":"还，仍然","e":"I haven't finished yet."},{"w":"young","p":"adj","m":"年轻的","e":"She is young but very smart."},{"w":"youth","p":"n","m":"青春；青年","e":"He spent his youth in the countryside."}],"passages":[{"id":"routine","level":"L1","title":"My Morning Routine","text":"I get up at six thirty every morning. First, I wash my face and brush my teeth. Then I have breakfast with my family. I usually eat an egg and drink a glass of milk. After breakfast, I put on my school uniform and take my bag. I walk to school with my best friend. It takes about fifteen minutes. We talk and laugh on the way. The first class starts at eight o'clock. I like the morning because I feel fresh and happy.","questions":[{"q":"What time does the writer get up?","options":["At six o'clock","At six thirty","At seven o'clock"],"answer":1},{"q":"What does the writer usually eat for breakfast?","options":["Rice and fish","An egg and milk","Bread and coffee"],"answer":1},{"q":"How does the writer go to school?","options":["By bus","By bike","On foot"],"answer":2},{"q":"How long does it take to walk to school?","options":["About five minutes","About fifteen minutes","About half an hour"],"answer":1}]},{"id":"garden","level":"L1","title":"A Small Garden","text":"My grandmother has a small garden behind her house. She grows vegetables and flowers there. In spring, the garden is full of color. Red roses and yellow tulips bloom along the wall. In summer, we pick tomatoes and cucumbers for dinner. They taste much better than the ones from the store. Every morning, grandmother waters the plants and talks to them. She says plants grow better when you are kind to them. The garden is not big, but it makes everyone happy. I help her in the garden every weekend.","questions":[{"q":"Where is the garden?","options":["In front of the house","Behind the house","Beside the river"],"answer":1},{"q":"What do they pick in summer?","options":["Tomatoes and cucumbers","Apples and pears","Roses and tulips"],"answer":0},{"q":"What does grandmother do every morning?","options":["Picks flowers","Waters the plants","Cooks dinner"],"answer":1},{"q":"When does the writer help in the garden?","options":["Every morning","Every summer","Every weekend"],"answer":2}]},{"id":"movies","level":"L2","title":"Learning English by Watching Movies","text":"Many people think the best way to learn English is to study grammar books. But a growing number of learners have found a more enjoyable way: watching movies. When you watch a movie in English, you hear real conversations. People speak fast, use everyday words, and show emotions with their voices. This is very different from the slow, clear English in textbooks. At first, you may not understand everything. That is normal and okay. You can start with subtitles in your own language, then change to English subtitles, and finally watch without any subtitles. Each step trains your ears a little more. It is also important to choose movies you already know or enjoy. If you love the story, you will not give up. Watching movies will not replace grammar study, but it will make your English sound more natural.","questions":[{"q":"What does the article say about movie English?","options":["It is slow and clear","It is real and fast","It is like textbooks"],"answer":1},{"q":"What should you do at the beginning?","options":["Watch without subtitles","Use subtitles in your own language","Stop watching movies"],"answer":1},{"q":"Why should you choose movies you enjoy?","options":["Because they are shorter","Because you will not give up","Because they have subtitles"],"answer":1},{"q":"What is the main idea of the article?","options":["Movies can replace grammar study","Movies help make English sound natural","Movies are too difficult for learners"],"answer":1}]},{"id":"beach","level":"L2","title":"A Day at the Beach","text":"Last summer, my family went to the beach for a day. We left home early in the morning, when the air was still cool. After two hours in the car, we finally saw the blue sea. My little brother ran to the water as soon as we arrived. The sand was warm under our feet. My father set up a big umbrella, and my mother spread a blanket for our picnic. We swam, built sandcastles, and collected shells. At noon, we ate sandwiches and drank cold juice. In the afternoon, the tide came in, and the water covered our sandcastle. We laughed and built a new one higher up the beach. Before we left, we watched the sunset. The sky turned orange and pink. It was a simple day, but I still remember it clearly. Sometimes the best days are the ones without a plan.","questions":[{"q":"When did the family leave home?","options":["Early in the morning","At noon","In the afternoon"],"answer":0},{"q":"What did the little brother do as soon as they arrived?","options":["Built a sandcastle","Ran to the water","Ate sandwiches"],"answer":1},{"q":"What happened to the first sandcastle?","options":["The wind blew it down","The tide covered it","The brother broke it"],"answer":1},{"q":"What is the writer's feeling about the day?","options":["It was boring","It was a happy memory","It was a difficult day"],"answer":1}]},{"id":"sleep","level":"L3","title":"Why Do We Sleep?","text":"We spend about one third of our lives sleeping, yet scientists are still discovering why sleep is so important. One reason is memory. During deep sleep, the brain organizes what we learned during the day, moving important information into long-term memory. That is why students who sleep well often remember more than those who stay up all night. Another reason is health. Lack of sleep weakens the immune system, making us more likely to catch colds. It also affects our mood and judgment. People who sleep too little are often impatient and make poor decisions. In the long run, chronic sleep loss is linked to serious problems like heart disease. Experts suggest that adults need seven to nine hours of sleep each night. Unfortunately, many people see sleep as wasted time. They cut it short to work or play. But in fact, sleep is an investment. A good night's rest helps you work faster, think clearly, and live better the next day.","questions":[{"q":"What does the brain do during deep sleep?","options":["It stops working","It organizes what we learned","It forgets old information"],"answer":1},{"q":"What happens when people sleep too little?","options":["They become more patient","They catch colds more easily","Their memory improves"],"answer":1},{"q":"How much sleep do adults need?","options":["Five to six hours","Seven to nine hours","Nine to eleven hours"],"answer":1},{"q":"What does the writer think of sleep?","options":["Sleep is wasted time","Sleep is an investment","Sleep is only for children"],"answer":1}]},{"id":"internet","level":"L3","title":"How the Internet Changed Our Lives","text":"Thirty years ago, if you wanted to talk to a friend in another city, you had to write a letter or make an expensive phone call. Today, you can send a message in a second, for free. The internet has changed almost everything about daily life. We shop online without leaving home, and goods arrive at our door in days. We work with people on the other side of the world as if they were sitting next to us. We learn new skills through free videos and online courses. Information that once took days to find in a library is now available with one search. However, the internet also brings problems. People spend too much time looking at screens, and some forget how to talk face to face. False news spreads quickly, and it is not always easy to know what is true. The internet is a powerful tool, but like any tool, it depends on how we use it. If we use it with care and balance, it can open a world of possibilities.","questions":[{"q":"Thirty years ago, calling a friend in another city was...","options":["Cheap and easy","Expensive","Impossible"],"answer":1},{"q":"Which is NOT mentioned as a change the internet brought?","options":["Shopping online","Working with people far away","Growing food at home"],"answer":2},{"q":"What problem does the internet bring?","options":["People forget face-to-face talk","People read more books","Goods arrive too fast"],"answer":0},{"q":"What is the writer's attitude toward the internet?","options":["It should be banned","It is good if used with care","It has more problems than benefits"],"answer":1}]}],"sentences":[{"e":"Good morning! How are you today?","c":"早上好！你今天怎么样？"},{"e":"I am learning English every day.","c":"我每天都在学英语。"},{"e":"Practice makes perfect.","c":"熟能生巧。"},{"e":"Could you say that again, please?","c":"请你再说一遍好吗？"},{"e":"I would like a cup of coffee, please.","c":"请给我来一杯咖啡。"},{"e":"What do you usually do on weekends?","c":"你周末通常做什么？"},{"e":"I go to work by subway every day.","c":"我每天坐地铁上班。"},{"e":"It takes about twenty minutes to get there.","c":"到那里大约需要二十分钟。"},{"e":"The weather is really nice today.","c":"今天天气真好。"},{"e":"Don't be afraid of making mistakes.","c":"不要害怕犯错误。"},{"e":"I believe you can achieve your goal.","c":"我相信你能实现你的目标。"},{"e":"Could you help me with this problem?","c":"你能帮我解决这个问题吗？"},{"e":"I am really looking forward to the trip.","c":"我非常期待这次旅行。"},{"e":"She speaks English very fluently.","c":"她英语说得很流利。"},{"e":"Let's meet at the station at six.","c":"我们六点在车站见面吧。"},{"e":"I am sorry, I didn't catch that.","c":"抱歉，我没听清楚。"},{"e":"What is the best way to learn new words?","c":"学新单词最好的方法是什么？"},{"e":"Reading books is a good habit.","c":"读书是一个好习惯。"},{"e":"I spend an hour on English every day.","c":"我每天花一小时学英语。"},{"e":"The early bird catches the worm.","c":"早起的鸟儿有虫吃。"},{"e":"Could you speak a little more slowly?","c":"你能说慢一点吗？"},{"e":"I really appreciate your help.","c":"我非常感谢你的帮助。"},{"e":"What do you think about this plan?","c":"你觉得这个计划怎么样？"},{"e":"I have been learning English for two years.","c":"我已经学英语两年了。"},{"e":"Let's keep in touch!","c":"我们保持联系吧！"},{"e":"Where is the nearest subway station?","c":"最近的地铁站在哪里？"},{"e":"I usually get up at six thirty.","c":"我通常六点半起床。"},{"e":"You look great today!","c":"你今天看起来很棒！"},{"e":"I would love to join you for dinner.","c":"我很想和你一起吃晚饭。"},{"e":"Every coin has two sides.","c":"凡事都有两面性。"},{"e":"Could you tell me the way to the library?","c":"你能告诉我去图书馆的路吗？"},{"e":"I am trying my best to improve my speaking.","c":"我在尽最大努力提升口语。"},{"e":"How long does it take to learn a language?","c":"学一门语言需要多长时间？"},{"e":"It is never too late to learn.","c":"学习永远不嫌晚。"},{"e":"What kind of music do you like?","c":"你喜欢什么类型的音乐？"},{"e":"I am so proud of you!","c":"我为你感到骄傲！"},{"e":"Take your time, there is no hurry.","c":"慢慢来，不用着急。"},{"e":"The more you practice, the better you get.","c":"你练得越多，就做得越好。"},{"e":"I will call you as soon as I arrive.","c":"我一到就给你打电话。"},{"e":"Wish you all the best!","c":"祝你一切顺利！"}],"prompts":["Describe your day so far in five sentences.","What is your favorite place in your city? Why?","Write about a person you admire.","What did you eat today? Did you enjoy it?","Describe your dream job.","What is one thing you want to learn this month?","Write about a happy memory from your childhood.","What is the best advice you have ever received?","Describe your ideal weekend.","What makes you feel stressed? How do you deal with it?","Write a short story that starts with: 'The door opened slowly...'","What is your favorite season? Describe it.","Write about a skill you want to master.","What would you do with one million yuan?","Describe your best friend.","What is the most interesting thing you learned this week?","Write about a time you helped someone.","What does a perfect day look like to you?","Describe your room in detail.","What is something you are grateful for today?","Write about your plans for the next three months.","What is your favorite movie or book? Why do you like it?","Describe a place you want to visit and why.","What is one habit you want to change?","Write about your morning routine.","What does success mean to you?","Describe a person who influenced you.","What is the last conversation you had? Write it down.","Write about something you are proud of.","What would you say to your ten-year-old self?"]};
+</script>
+<script>
 (function () {
   "use strict";
 
+  /* ================= 数据 ================= */
+  var DATA = window.__DATA__ || {};
+  var VOCAB = DATA.vocab || [];
+  var PASSAGES = DATA.passages || [];
+  var SENTENCES = DATA.sentences || [];
+  var PROMPTS = DATA.prompts || [];
+
+  var VOCAB_INDEX = {};
+  VOCAB.forEach(function (w) { VOCAB_INDEX[w.w] = w; });
+
   /* ================= 配置 ================= */
-  var STORAGE_KEY = "enl-daily-v1";
+  var STORAGE_KEY = "enl-learning-v2";
   var THEME_KEY = "enl-theme";
+  var SETTINGS = { newPerDay: 15, shadowTarget: 5, journalTarget: 50 };
 
-  var TASKS = [
-    {
-      id: "anki", icon: "🧠", title: "Anki 记词", badge: "20 分钟",
-      desc: "新词 15–20 个 + 复习旧词",
-      why: "间隔重复是词汇记忆研究中最有效的技术"
-    },
-    {
-      id: "input", icon: "🎧", title: "可理解输入", badge: "30 分钟",
-      desc: "听或读，选能听懂 70–90% 的材料",
-      why: "可理解输入是语言习得的主引擎（Krashen）"
-    },
-    {
-      id: "shadow", icon: "🗣️", title: "影子跟读", badge: "10 分钟",
-      desc: "同步模仿音频的语音、语调、语速",
-      why: "同时练听辨、发音与语流（Shadowing）"
-    },
-    {
-      id: "output", icon: "✍️", title: "输出（说 / 写）", badge: "5 分钟",
-      desc: "录音自言自语，或写 100 词英文日记",
-      why: "输出假说：不开口就永远能懂不能说（Swain）"
-    }
-  ];
-
-  var WEEKLY_TASKS = [
-    {
-      id: "talk", icon: "💬", title: "真人交互", badge: "每周 1–2 次",
-      desc: "语伴 / 口语陪练，聊真实话题",
-      why: "交互中的协商意义最促进习得（Long）"
-    }
-  ];
-
-  /* ================= 工具函数 ================= */
+  /* ================= 工具 ================= */
   function keyOf(d) {
-    var y = d.getFullYear();
-    var m = String(d.getMonth() + 1).padStart(2, "0");
-    var day = String(d.getDate()).padStart(2, "0");
-    return y + "-" + m + "-" + day;
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
   }
   function todayKey() { return keyOf(new Date()); }
+  function addDays(dateStr, n) {
+    var p = dateStr.split("-").map(Number);
+    var d = new Date(p[0], p[1] - 1, p[2] + n);
+    return keyOf(d);
+  }
+  function wordCount(text) {
+    var m = (text || "").match(/[A-Za-z']+/g);
+    return m ? m.length : 0;
+  }
 
-  /* 连续打卡天数：今天已完成则从今天算，否则从昨天算（今天还没打卡不算断） */
   function calcStreak(days, now) {
     var d = new Date(now.getFullYear(), now.getMonth(), now.getDate());
     if (!days[keyOf(d)]) d.setDate(d.getDate() - 1);
@@ -340,19 +512,15 @@
     while (days[keyOf(d)]) { n++; d.setDate(d.getDate() - 1); }
     return n;
   }
-
-  /* 累计完成天数 */
   function calcTotal(days) {
     var n = 0;
     for (var k in days) if (days[k] && days[k].done) n++;
     return n;
   }
-
-  /* 本周（周一起）完成天数 */
   function calcWeek(days, now) {
     var d = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    var dow = (d.getDay() + 6) % 7; /* 周一=0 */
-    var start = new Date(d); start.setDate(d.getDate() - dow);
+    var dow = (d.getDay() + 6) % 7;
+    var start = new Date(d); start.setDate(start.getDate() - dow);
     var n = 0;
     for (var i = 0; i <= dow; i++) {
       var k = keyOf(new Date(start.getFullYear(), start.getMonth(), start.getDate() + i));
@@ -360,26 +528,44 @@
     }
     return n;
   }
-
-  /* 历史最佳连续 */
   function calcBest(days) {
     var arr = [];
     for (var k in days) if (days[k] && days[k].done) arr.push(k);
     arr.sort();
     var best = 0, run = 0, prev = null;
     for (var i = 0; i < arr.length; i++) {
-      var parts = arr[i].split("-").map(Number);
-      var d = new Date(parts[0], parts[1] - 1, parts[2]);
-      if (prev) {
-        var diff = Math.round((d - prev) / 86400000);
-        run = (diff === 1) ? run + 1 : 1;
-      } else {
-        run = 1;
-      }
+      var p = arr[i].split("-").map(Number);
+      var d = new Date(p[0], p[1] - 1, p[2]);
+      if (prev) run = (Math.round((d - prev) / 86400000) === 1) ? run + 1 : 1;
+      else run = 1;
       if (run > best) best = run;
       prev = d;
     }
     return best;
+  }
+
+  /* 简单词形还原：查词时尝试去掉常见后缀 */
+  function lookupWord(raw) {
+    if (VOCAB_INDEX[raw]) return VOCAB_INDEX[raw];
+    var w = raw.toLowerCase();
+    if (VOCAB_INDEX[w]) return VOCAB_INDEX[w];
+    var candidates = [];
+    if (w.length > 3) {
+      if (w.endsWith("ies")) candidates.push(w.slice(0, -3) + "y");
+      if (w.endsWith("es")) candidates.push(w.slice(0, -2));
+      if (w.endsWith("s")) candidates.push(w.slice(0, -1));
+      if (w.endsWith("ed")) candidates.push(w.slice(0, -2));
+      if (w.endsWith("ing")) {
+        candidates.push(w.slice(0, -3));
+        if (w.length > 4) candidates.push(w.slice(0, -4) + "e");
+      }
+      if (w.endsWith("ly")) candidates.push(w.slice(0, -2));
+      if (w.endsWith("er")) candidates.push(w.slice(0, -2));
+    }
+    for (var i = 0; i < candidates.length; i++) {
+      if (VOCAB_INDEX[candidates[i]]) return VOCAB_INDEX[candidates[i]];
+    }
+    return null;
   }
 
   /* ================= 存储 ================= */
@@ -387,146 +573,154 @@
     load: function () {
       try {
         var raw = localStorage.getItem(STORAGE_KEY);
-        return raw ? JSON.parse(raw) : { days: {} };
-      } catch (e) {
-        return { days: {} };
-      }
+        if (raw) {
+          var s = JSON.parse(raw);
+          if (s && s.v === 2) return s;
+        }
+      } catch (e) {}
+      return { v: 2, vocab: {}, vocabDaily: {}, reading: {}, shadow: {}, journal: {}, days: {}, settings: {} };
     },
-    save: function (state) {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
-      catch (e) { /* 隐私模式等场景：仅内存保存 */ }
+    save: function () {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
     }
   };
-
   var state = store.load();
-  if (!state.days || typeof state.days !== "object") state.days = {};
+  if (state.settings) SETTINGS.newPerDay = state.settings.newPerDay || SETTINGS.newPerDay;
+  if (state.settings) SETTINGS.shadowTarget = state.settings.shadowTarget || SETTINGS.shadowTarget;
+  if (state.settings) SETTINGS.journalTarget = state.settings.journalTarget || SETTINGS.journalTarget;
 
   var themeStore = (function () {
-    try { return localStorage.getItem(THEME_KEY) || "auto"; }
-    catch (e) { return "auto"; }
+    try { return localStorage.getItem(THEME_KEY) || "auto"; } catch (e) { return "auto"; }
   })();
 
   /* ================= DOM ================= */
+  function $(id) { return document.getElementById(id); }
   var el = {
-    date: document.getElementById("todayDate"),
-    list: document.getElementById("taskList"),
-    bar: document.getElementById("progressBar"),
-    track: document.getElementById("progressTrack"),
-    text: document.getElementById("progressText"),
-    finish: document.getElementById("finishBtn"),
-    msg: document.getElementById("finishMsg"),
-    streak: document.getElementById("statStreak"),
-    total: document.getElementById("statTotal"),
-    week: document.getElementById("statWeek"),
-    best: document.getElementById("statBest"),
-    heatmap: document.getElementById("heatmap"),
-    theme: document.getElementById("themeToggle"),
-    reset: document.getElementById("resetBtn"),
-    toast: document.getElementById("toast")
+    headerDate: $("headerDate"), todayDate: $("todayDate"),
+    track: $("progressTrack"), bar: $("progressBar"), text: $("progressText"),
+    moduleList: $("moduleList"),
+    streak: $("statStreak"), total: $("statTotal"), week: $("statWeek"), best: $("statBest"),
+    heatmap: $("heatmap"),
+    theme: $("themeToggle"), reset: $("resetBtn"), toast: $("toast"),
+    // vocab
+    vocabNew: $("vocabNew"), vocabReview: $("vocabReview"), vocabTotal: $("vocabTotal"), vocabMastered: $("vocabMastered"),
+    vocabHint: $("vocabHint"), flashcard: $("flashcard"),
+    fcWord: $("fcWord"), fcPos: $("fcPos"), fcWord2: $("fcWord2"), fcMeaning: $("fcMeaning"), fcExample: $("fcExample"),
+    fcButtons: $("fcButtons"), fcDone: $("fcDone"), fcMore: $("fcMore"),
+    rateBad: $("rateBad"), rateMid: $("rateMid"), rateGood: $("rateGood"),
+    // reading
+    readingList: $("readingList"), readingView: $("readingView"), readingQuiz: $("readingQuiz"),
+    rdTitle: $("rdTitle"), rdLevel: $("rdLevel"), rdText: $("rdText"),
+    rdBack: $("rdBack"), rdStartQuiz: $("rdStartQuiz"),
+    qzTitle: $("qzTitle"), qzBack: $("qzBack"), qzQuestions: $("qzQuestions"), qzSubmit: $("qzSubmit"),
+    // shadow
+    shadowProgress: $("shadowProgress"), ttsWarning: $("ttsWarning"), sentenceList: $("sentenceList"),
+    // writing
+    journalPrompt: $("journalPrompt"), journalNewPrompt: $("journalNewPrompt"),
+    journalInput: $("journalInput"), journalCount: $("journalCount"), journalStatus: $("journalStatus"),
+    journalHistory: $("journalHistory"),
+    // modal
+    wordModal: $("wordModal"), wmWord: $("wmWord"), wmMeaning: $("wmMeaning"), wmExample: $("wmExample"), wmClose: $("wmClose")
   };
 
-  /* ================= 渲染 ================= */
-  function render() {
-    var today = todayKey();
-    var rec = state.days[today] || { tasks: {}, done: false };
-    var now = new Date();
+  /* ================= 视图切换 ================= */
+  var currentView = "today";
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+  tabs.forEach(function (tab) {
+    tab.addEventListener("click", function () { switchView(tab.getAttribute("data-view")); });
+  });
+  function switchView(name) {
+    currentView = name;
+    document.querySelectorAll(".view").forEach(function (v) { v.hidden = v.id !== "view-" + name; });
+    tabs.forEach(function (t) { t.classList.toggle("active", t.getAttribute("data-view") === name); });
+    if (name === "today") renderToday();
+    else if (name === "vocab") renderVocab();
+    else if (name === "reading") renderReadingList();
+    else if (name === "shadow") renderShadow();
+    else if (name === "writing") renderWriting();
+    window.scrollTo(0, 0);
+  }
 
-    /* 日期 */
-    el.date.textContent = now.toLocaleDateString("zh-CN", {
-      year: "numeric", month: "long", day: "numeric", weekday: "long"
-    });
+  /* ================= 今日 ================= */
+  var MODULES = [
+    { key: "vocab", icon: "📚", title: "背单词", desc: "间隔重复 · 每天 " + SETTINGS.newPerDay + " 个新词 + 到期复习", view: "vocab" },
+    { key: "reading", icon: "📖", title: "阅读", desc: "分级短文 · 点击生词查释义 · 读完答题", view: "reading" },
+    { key: "shadow", icon: "🎙️", title: "跟读", desc: "听原音 + 跟读录音 + 自评 · " + SETTINGS.shadowTarget + " 句", view: "shadow" },
+    { key: "journal", icon: "✍️", title: "写作", desc: "英文日记 · " + SETTINGS.journalTarget + " 词以上", view: "writing" }
+  ];
 
-    /* 任务列表 */
-    var items = TASKS.concat(WEEKLY_TASKS);
-    el.list.innerHTML = "";
-    items.forEach(function (t) {
-      var li = document.createElement("li");
-      li.className = "task" + (WEEKLY_TASKS.indexOf(t) >= 0 ? " weekly" : "") +
-                     (rec.tasks[t.id] ? " done" : "");
+  function todayRecord() {
+    var t = todayKey();
+    if (!state.days[t]) state.days[t] = { vocab: false, reading: false, shadow: false, journal: false, done: false };
+    return state.days[t];
+  }
+  function isVocabDone() {
+    var t = todayKey();
+    var daily = state.vocabDaily[t] || { n: 0 };
+    var allLearned = Object.keys(state.vocab).length >= VOCAB.length;
+    return daily.n >= SETTINGS.newPerDay || allLearned;
+  }
+  function isReadingDone() { return !!todayRecord().reading; }
+  function isShadowDone() { return !!todayRecord().shadow; }
+  function isJournalDone() { return !!todayRecord().journal; }
+  function moduleDone(key) {
+    if (key === "vocab") return isVocabDone();
+    if (key === "reading") return isReadingDone();
+    if (key === "shadow") return isShadowDone();
+    if (key === "journal") return isJournalDone();
+    return false;
+  }
+  function updateDayRecord() {
+    var rec = todayRecord();
+    rec.vocab = isVocabDone();
+    rec.reading = isReadingDone();
+    rec.shadow = isShadowDone();
+    rec.journal = isJournalDone();
+    rec.done = rec.vocab && rec.reading && rec.shadow && rec.journal;
+    store.save();
+  }
 
-      var cb = document.createElement("input");
-      cb.type = "checkbox";
-      cb.id = "task-" + t.id;
-      cb.checked = !!rec.tasks[t.id];
-      cb.setAttribute("aria-label", t.title + "：" + t.desc);
+  function renderToday() {
+    el.headerDate.textContent = new Date().toLocaleDateString("zh-CN", { year: "numeric", month: "long", day: "numeric" });
+    el.todayDate.textContent = new Date().toLocaleDateString("zh-CN", { weekday: "long" });
+    var rec = todayRecord();
 
-      var icon = document.createElement("span");
-      icon.className = "task-icon";
-      icon.setAttribute("aria-hidden", "true");
-      icon.textContent = t.icon;
-
-      var body = document.createElement("div");
-      body.className = "task-body";
-      var title = document.createElement("div");
-      title.className = "task-title";
-      title.innerHTML = "<label for=\"task-" + t.id + "\">" + t.title + "</label>";
-      var badge = document.createElement("span");
-      badge.className = "badge";
-      badge.textContent = t.badge;
-      title.appendChild(badge);
-      var desc = document.createElement("div");
-      desc.className = "task-desc";
-      desc.textContent = t.desc;
-      var why = document.createElement("div");
-      why.className = "task-why";
-      why.textContent = "为什么：" + t.why;
-      body.appendChild(title);
-      body.appendChild(desc);
-      body.appendChild(why);
-
-      li.appendChild(cb);
-      li.appendChild(icon);
-      li.appendChild(body);
-      li.addEventListener("click", function (e) {
-        if (e.target.tagName === "LABEL" || e.target === cb) return; /* 原生控件处理 */
-        cb.click();
-      });
-      cb.addEventListener("change", function () {
-        rec.tasks[t.id] = cb.checked;
-        if (!cb.checked) rec.done = false; /* 取消任意一项即取消当日完成 */
-        state.days[todayKey()] = rec;
-        store.save(state);
-        render();
-      });
-      el.list.appendChild(li);
-    });
-
-    /* 进度 */
-    var coreDone = TASKS.filter(function (t) { return rec.tasks[t.id]; }).length;
-    var pct = Math.round(coreDone / TASKS.length * 100);
+    var doneCount = MODULES.filter(function (m) { return moduleDone(m.key); }).length;
+    var pct = Math.round(doneCount / MODULES.length * 100);
     el.bar.style.width = pct + "%";
-    el.track.setAttribute("aria-valuenow", String(coreDone));
-    el.text.textContent = coreDone + " / " + TASKS.length + " 项核心任务已完成" +
-      (coreDone === TASKS.length ? "，可以打卡了！" : "，继续加油 💪");
+    el.track.setAttribute("aria-valuenow", String(doneCount));
+    el.text.textContent = doneCount + " / " + MODULES.length + " 项完成" +
+      (doneCount === MODULES.length ? "，今日学习完成！🎉" : "，继续加油 💪");
 
-    /* 完成按钮 */
-    var canFinish = coreDone === TASKS.length;
-    el.finish.disabled = !canFinish;
-    if (rec.done) {
-      el.finish.textContent = "✅ 今日已完成 · 点击查看";
-      el.msg.textContent = "🎉 太棒了！今天的学习已记录。";
-    } else {
-      el.finish.textContent = canFinish ? "✅ 标记今日学习完成" : "✅ 标记今日学习完成";
-      el.msg.textContent = "";
-    }
+    el.moduleList.innerHTML = "";
+    MODULES.forEach(function (m) {
+      var done = moduleDone(m.key);
+      var li = document.createElement("div");
+      li.className = "module-item" + (done ? " done" : "");
+      li.setAttribute("role", "button");
+      li.setAttribute("tabindex", "0");
+      li.innerHTML =
+        '<span class="mi-icon" aria-hidden="true">' + m.icon + '</span>' +
+        '<div class="mi-body"><div class="mi-title">' + m.title + '</div><div class="mi-desc">' + m.desc + '</div></div>' +
+        '<span class="mi-status" aria-hidden="true">' + (done ? "✅" : "➡️") + '</span>';
+      li.addEventListener("click", function () { switchView(m.view); });
+      li.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); switchView(m.view); } });
+      el.moduleList.appendChild(li);
+    });
 
-    /* 统计 */
-    el.streak.textContent = calcStreak(state.days, now);
-    el.total.textContent = calcTotal(state.days);
-    el.week.textContent = calcWeek(state.days, now);
-    el.best.textContent = calcBest(state.days);
-
+    var now = new Date();
+    el.streak.textContent = String(calcStreak(state.days, now));
+    el.total.textContent = String(calcTotal(state.days));
+    el.week.textContent = String(calcWeek(state.days, now));
+    el.best.textContent = String(calcBest(state.days));
     renderHeatmap(now);
   }
 
   function renderHeatmap(now) {
-    /* 最近 7 周，从今天所在周的周一起，共 49 天 */
     var dow = (now.getDay() + 6) % 7;
     var monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - dow);
-    var start = new Date(monday);
-    start.setDate(start.getDate() - 42);
+    var start = new Date(monday); start.setDate(start.getDate() - 42);
     var todayK = todayKey();
-
     var html = "";
     for (var i = 0; i < 49; i++) {
       var d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
@@ -536,34 +730,472 @@
       if (k > todayK) cls += " future";
       else if (rec && rec.done) cls += " done";
       else if (k === todayK) cls += " today";
-      var label = d.toLocaleDateString("zh-CN", { month: "long", day: "numeric" }) +
-                  (rec && rec.done ? " · 已完成" : " · 未完成");
-      html += "<div class=\"" + cls + "\" role=\"img\" aria-label=\"" + label + "\" title=\"" + label + "\"></div>";
+      var label = d.toLocaleDateString("zh-CN", { month: "long", day: "numeric" }) + (rec && rec.done ? " · 已完成" : " · 未完成");
+      html += '<div class="' + cls + '" role="img" aria-label="' + label + '" title="' + label + '"></div>';
     }
     el.heatmap.innerHTML = html;
   }
 
-  /* ================= 交互 ================= */
-  el.finish.addEventListener("click", function () {
-    var k = todayKey();
-    var rec = state.days[k] || { tasks: {}, done: false };
-    if (el.finish.disabled) return;
-    rec.done = true;
-    state.days[k] = rec;
-    store.save(state);
-    render();
-    showToast("🎉 今日学习完成！连续打卡 " + calcStreak(state.days, new Date()) + " 天");
+  /* ================= 单词（间隔重复） ================= */
+  var cardQueue = [];   // 当前会话队列（复习 + 新词）
+  var cardIsNew = false;
+  var cardWord = null;
+
+  function dueReviews() {
+    var t = todayKey();
+    var out = [];
+    for (var w in state.vocab) {
+      var r = state.vocab[w];
+      if (r.due <= t) out.push(w);
+    }
+    out.sort(function (a, b) { return state.vocab[a].due < state.vocab[b].due ? -1 : 1; });
+    return out;
+  }
+  function nextNewWords() {
+    var t = todayKey();
+    var daily = state.vocabDaily[t] || { n: 0 };
+    var need = Math.max(0, SETTINGS.newPerDay - daily.n);
+    if (need === 0) return [];
+    var out = [];
+    for (var i = 0; i < VOCAB.length && out.length < need; i++) {
+      if (!state.vocab[VOCAB[i].w]) out.push(VOCAB[i].w);
+    }
+    return out;
+  }
+  function vocabProgress() {
+    var t = todayKey();
+    var daily = state.vocabDaily[t] || { n: 0, r: 0 };
+    return daily;
+  }
+  function masteredCount() {
+    var n = 0;
+    for (var w in state.vocab) if (state.vocab[w].interval >= 21) n++;
+    return n;
+  }
+
+  function buildCardQueue() {
+    cardQueue = dueReviews().concat(nextNewWords());
+    if (cardQueue.length === 0) {
+      // 全部完成：无复习、无新词
+      showCardDone();
+      return;
+    }
+    cardIsNew = !state.vocab[cardQueue[0]];
+    cardWord = cardQueue[0];
+    showCard(cardWord);
+  }
+
+  function showCard(word) {
+    var entry = VOCAB_INDEX[word];
+    if (!entry) { cardQueue.shift(); buildCardQueue(); return; }
+    cardIsNew = !state.vocab[word];
+    el.fcWord.textContent = entry.w;
+    el.fcPos.textContent = entry.p || "";
+    el.fcWord2.textContent = entry.w;
+    el.fcMeaning.textContent = entry.m || "";
+    el.fcExample.textContent = entry.e ? "“" + entry.e + "”" : "";
+    el.flashcard.classList.remove("flipped");
+    el.fcButtons.hidden = true;
+    el.fcDone.hidden = true;
+  }
+
+  function showCardDone() {
+    el.flashcard.classList.remove("flipped");
+    el.fcButtons.hidden = true;
+    el.fcDone.hidden = false;
+  }
+
+  function gradeCard(grade) {
+    var t = todayKey();
+    var w = cardWord;
+    if (!w) return;
+    var rec = state.vocab[w] || { stage: 0, interval: 0, ease: 2.5, due: t, lapses: 0 };
+    if (grade === 0) {            // 不认识
+      rec.interval = 1;
+      rec.ease = Math.max(1.3, (rec.ease || 2.5) - 0.2);
+      rec.stage = Math.max(rec.stage, 1);
+      rec.lapses = (rec.lapses || 0) + 1;
+      rec.due = addDays(t, 1);
+    } else if (grade === 1) {     // 模糊
+      rec.interval = Math.max(1, Math.ceil((rec.interval || 0) * 0.5));
+      rec.ease = Math.max(1.3, (rec.ease || 2.5) - 0.15);
+      rec.stage = 2;
+      rec.due = addDays(t, rec.interval);
+    } else {                      // 认识
+      rec.interval = rec.stage === 0 ? 1 : Math.max(1, Math.ceil((rec.interval || 0) * (rec.ease || 2.5)));
+      rec.ease = Math.min(3.0, (rec.ease || 2.5) + 0.1);
+      rec.stage = 2;
+      rec.due = addDays(t, rec.interval);
+    }
+    state.vocab[w] = rec;
+
+    var daily = state.vocabDaily[t] || { n: 0, r: 0 };
+    if (cardIsNew) daily.n++; else daily.r++;
+    state.vocabDaily[t] = daily;
+    updateDayRecord();
+
+    cardQueue.shift();
+    if (cardQueue.length === 0) { showCardDone(); renderVocabStats(); }
+    else {
+      cardIsNew = !state.vocab[cardQueue[0]];
+      cardWord = cardQueue[0];
+      showCard(cardWord);
+      renderVocabStats();
+    }
+  }
+
+  function renderVocabStats() {
+    var t = todayKey();
+    var daily = state.vocabDaily[t] || { n: 0, r: 0 };
+    el.vocabNew.textContent = String(daily.n);
+    el.vocabReview.textContent = String(dueReviews().length);
+    el.vocabTotal.textContent = String(Object.keys(state.vocab).length);
+    el.vocabMastered.textContent = String(masteredCount());
+
+    if (isVocabDone()) {
+      el.vocabHint.textContent = "🎉 今日单词任务已完成（新词 " + daily.n + "/" + SETTINGS.newPerDay + "，复习 " + daily.r + " 个）。明天继续！";
+    } else if (dueReviews().length > 0) {
+      el.vocabHint.textContent = "有 " + dueReviews().length + " 个单词到期需要复习，先复习再学新词。";
+    } else {
+      el.vocabHint.textContent = "复习队列已清空，开始学习新词（今日 " + daily.n + "/" + SETTINGS.newPerDay + "）。";
+    }
+  }
+
+  function renderVocab() {
+    renderVocabStats();
+    buildCardQueue();
+  }
+
+  el.flashcard.addEventListener("click", function () {
+    if (el.fcDone.hidden === false) return;
+    el.flashcard.classList.add("flipped");
+    el.fcButtons.hidden = false;
+  });
+  el.flashcard.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); el.flashcard.click(); }
+  });
+  el.rateBad.addEventListener("click", function () { gradeCard(0); });
+  el.rateMid.addEventListener("click", function () { gradeCard(1); });
+  el.rateGood.addEventListener("click", function () { gradeCard(2); });
+  el.fcMore.addEventListener("click", function () { renderVocab(); });
+
+  /* ================= 阅读 ================= */
+  var currentPassage = null;
+  var quizAnswers = {};
+
+  function renderReadingList() {
+    currentPassage = null;
+    el.readingList.hidden = false;
+    el.readingView.hidden = true;
+    el.readingQuiz.hidden = true;
+    el.readingList.innerHTML = "";
+    PASSAGES.forEach(function (p) {
+      var rec = state.reading[p.id];
+      var item = document.createElement("div");
+      item.className = "reading-item";
+      item.setAttribute("role", "button");
+      item.setAttribute("tabindex", "0");
+      item.innerHTML =
+        '<span class="ri-level">' + p.level + '</span>' +
+        '<div class="ri-body"><div class="ri-title">' + p.title + '</div>' +
+        '<div class="ri-meta">' + p.text.length + " 词 · " + (rec ? "已读，得分 " + rec.score + "/4" : "未读") + '</div></div>' +
+        '<span class="ri-status" aria-hidden="true">' + (rec ? "✅" : "📖") + '</span>';
+      item.addEventListener("click", function () { openPassage(p); });
+      item.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); openPassage(p); } });
+      el.readingList.appendChild(item);
+    });
+  }
+
+  function openPassage(p) {
+    currentPassage = p;
+    el.readingList.hidden = true;
+    el.readingView.hidden = false;
+    el.readingQuiz.hidden = true;
+    el.rdTitle.textContent = p.title;
+    el.rdLevel.textContent = "难度：" + p.level + " · " + p.text.length + " 词 · 点击单词可查释义";
+    el.rdText.innerHTML = "";
+    var words = p.text.split(/(\s+)/);
+    var para = document.createElement("p");
+    words.forEach(function (token) {
+      if (/^\s+$/.test(token) || token === "") { para.appendChild(document.createTextNode(token)); return; }
+      var clean = token.replace(/[^A-Za-z']/g, "");
+      if (clean && (lookupWord(clean))) {
+        var span = document.createElement("span");
+        span.className = "word";
+        span.textContent = token;
+        span.addEventListener("click", function () { showWordModal(clean); });
+        para.appendChild(span);
+      } else {
+        para.appendChild(document.createTextNode(token));
+      }
+    });
+    el.rdText.appendChild(para);
+  }
+
+  function showWordModal(word) {
+    var entry = lookupWord(word);
+    el.wmWord.textContent = entry ? entry.w : word;
+    if (entry) {
+      el.wmMeaning.textContent = (entry.p || "") + " " + (entry.m || "");
+      el.wmExample.textContent = entry.e ? "例句：" + entry.e : "";
+    } else {
+      el.wmMeaning.textContent = "词表未收录该词";
+      el.wmExample.textContent = "继续学习单词或稍后重试（词形可能是变体）。";
+    }
+    el.wordModal.hidden = false;
+  }
+  el.wmClose.addEventListener("click", function () { el.wordModal.hidden = true; });
+  el.wordModal.addEventListener("click", function (e) { if (e.target === el.wordModal) el.wordModal.hidden = true; });
+
+  el.rdBack.addEventListener("click", renderReadingList);
+  el.rdStartQuiz.addEventListener("click", function () {
+    if (!currentPassage) return;
+    quizAnswers = {};
+    el.readingView.hidden = true;
+    el.readingQuiz.hidden = false;
+    el.qzTitle.textContent = currentPassage.title + " · 理解题";
+    el.qzQuestions.innerHTML = "";
+    currentPassage.questions.forEach(function (q, qi) {
+      var box = document.createElement("div");
+      box.className = "qz-item";
+      var html = '<div class="qz-q">' + (qi + 1) + '. ' + q.q + '</div>';
+      q.options.forEach(function (opt, oi) {
+        html += '<label><input type="radio" name="qz' + qi + '" value="' + oi + '"> <span>' + opt + '</span></label>';
+      });
+      html += '<div class="qz-feedback" data-fb="' + qi + '"></div>';
+      box.innerHTML = html;
+      box.querySelectorAll("input").forEach(function (inp) {
+        inp.addEventListener("change", function () {
+          quizAnswers[qi] = Number(inp.value);
+        });
+      });
+      el.qzQuestions.appendChild(box);
+    });
+  });
+  el.qzBack.addEventListener("click", function () { if (currentPassage) openPassage(currentPassage); });
+  el.qzSubmit.addEventListener("click", function () {
+    if (!currentPassage) return;
+    var qs = currentPassage.questions;
+    if (Object.keys(quizAnswers).length < qs.length) {
+      showToast("还有题目没答完哦");
+      return;
+    }
+    var score = 0;
+    qs.forEach(function (q, qi) {
+      var correct = quizAnswers[qi] === q.answer;
+      if (correct) score++;
+      var fb = el.qzQuestions.querySelector('[data-fb="' + qi + '"]');
+      if (fb) {
+        fb.textContent = correct ? "✅ 正确" : "❌ 错误，正确答案：" + q.options[q.answer];
+        fb.className = "qz-feedback " + (correct ? "correct" : "wrong");
+      }
+    });
+    state.reading[currentPassage.id] = { done: true, score: score, date: todayKey() };
+    todayRecord().reading = true;
+    updateDayRecord();
+    showToast("得分 " + score + "/" + qs.length + (score >= 3 ? "，很棒！" : "，再读一遍巩固一下"));
+    store.save();
   });
 
-  el.reset.addEventListener("click", function () {
-    if (!window.confirm("确定要清空全部学习进度吗？此操作无法撤销。")) return;
-    state = { days: {} };
-    store.save(state);
-    render();
-    showToast("已重置全部进度，从今天重新开始吧！");
-  });
+  /* ================= 跟读 ================= */
+  var voicesReady = false;
+  function pickVoice() {
+    if (!("speechSynthesis" in window)) return null;
+    var voices = window.speechSynthesis.getVoices();
+    var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+    if (en.length === 0) return null;
+    var preferred = en.filter(function (v) { return /google|samantha|daniel|alex|aria|jenny|guy|zira/i.test(v.name); });
+    return (preferred[0] || en[0]);
+  }
+  function ttsSupported() {
+    return "speechSynthesis" in window && pickVoice() !== null;
+  }
+  function speak(text) {
+    if (!("speechSynthesis" in window)) return false;
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-US";
+    var v = pickVoice();
+    if (v) u.voice = v;
+    u.rate = 0.85;
+    window.speechSynthesis.speak(u);
+    return true;
+  }
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.onvoiceschanged = function () { voicesReady = true; };
+    pickVoice();
+  }
 
-  /* 主题 */
+  var shadowDoneToday = {};
+  var recorder = null, recStream = null, recChunks = [];
+  function shadowCountToday() {
+    var t = todayKey();
+    var s = state.shadow[t];
+    return s ? s.count : 0;
+  }
+
+  function renderShadow() {
+    el.shadowProgress.textContent = "今日已完成 " + shadowCountToday() + " / " + SETTINGS.shadowTarget + " 句";
+    var warn = [];
+    if (!("speechSynthesis" in window)) warn.push("此浏览器不支持语音合成，只能做无声跟读。");
+    else if (!ttsSupported()) warn.push("未找到英文语音包（在系统设置中安装英文语音后可朗读）。");
+    if (!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia) || !window.MediaRecorder) {
+      warn.push("此浏览器不支持录音，可先听原音默读跟读。");
+    }
+    if (warn.length) { el.ttsWarning.hidden = false; el.ttsWarning.textContent = "⚠️ " + warn.join(" "); }
+    else el.ttsWarning.hidden = true;
+
+    el.sentenceList.innerHTML = "";
+    var t = todayKey();
+    var doneIds = (state.shadow[t] && state.shadow[t].ids) || [];
+    SENTENCES.forEach(function (s, idx) {
+      var done = doneIds.indexOf(idx) >= 0;
+      var item = document.createElement("div");
+      item.className = "sentence-item" + (done ? " done" : "");
+      item.innerHTML =
+        '<div class="si-text"><div class="si-en">' + (idx + 1) + '. ' + s.e + '</div>' +
+        '<div class="si-cn">' + s.c + '</div></div>' +
+        '<div class="si-actions">' +
+        '<button class="mini-btn" data-act="play" type="button">▶ 听</button>' +
+        '<button class="mini-btn" data-act="rec" type="button">🎙️ 录</button>' +
+        '<button class="mini-btn" data-act="replay" type="button" hidden>🔊 回放</button>' +
+        '<span class="rate-row" data-rate hidden>' +
+        '<button class="mini-btn" data-grade="2" type="button">😍 好</button>' +
+        '<button class="mini-btn" data-grade="1" type="button">😐 一般</button>' +
+        '<button class="mini-btn" data-grade="0" type="button">😣 差</button></span>' +
+        '</div>';
+      var actions = item.querySelector(".si-actions");
+      var playBtn = item.querySelector('[data-act="play"]');
+      var recBtn = item.querySelector('[data-act="rec"]');
+      var replayBtn = item.querySelector('[data-act="replay"]');
+      var rateRow = item.querySelector('[data-rate]');
+
+      playBtn.addEventListener("click", function () {
+        var ok = speak(s.e);
+        if (!ok) showToast("当前浏览器无法朗读（建议使用 Chrome / Edge / Safari）");
+      });
+      recBtn.addEventListener("click", async function () {
+        if (recorder && recorder.state === "recording") {
+          recorder.stop();
+          recBtn.textContent = "🎙️ 录";
+          return;
+        }
+        try {
+          recStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          recChunks = [];
+          recorder = new MediaRecorder(recStream);
+          recorder.ondataavailable = function (e) { if (e.data.size) recChunks.push(e.data); };
+          recorder.onstop = function () {
+            var blob = new Blob(recChunks, { type: recorder.mimeType });
+            if (replayBtn._url) URL.revokeObjectURL(replayBtn._url);
+            replayBtn._url = URL.createObjectURL(blob);
+            replayBtn.hidden = false;
+            recStream.getTracks().forEach(function (tr) { tr.stop(); });
+            recStream = null;
+            showToast("录音完成，点 🔊 回放对比，然后自评");
+          };
+          recorder.start();
+          recBtn.textContent = "⏹ 停止";
+        } catch (err) {
+          showToast("无法录音（需要麦克风权限）");
+        }
+      });
+      replayBtn.addEventListener("click", function () {
+        if (replayBtn._url) {
+          var a = new Audio(replayBtn._url);
+          a.play();
+        }
+      });
+      rateRow.querySelectorAll("button").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var t2 = todayKey();
+          var s2 = state.shadow[t2] || { count: 0, ids: [] };
+          if (s2.ids.indexOf(idx) < 0) { s2.ids.push(idx); s2.count++; }
+          state.shadow[t2] = s2;
+          todayRecord().shadow = shadowCountToday() >= SETTINGS.shadowTarget;
+          updateDayRecord();
+          showToast(s2.count >= SETTINGS.shadowTarget ? "🎉 今日跟读任务完成！" : "已记录，" + (SETTINGS.shadowTarget - s2.count) + " 句完成目标");
+          renderShadow();
+        });
+      });
+      el.sentenceList.appendChild(item);
+    });
+  }
+
+  /* ================= 写作 ================= */
+  var editDate = null;   // null = 今天
+  function todayPrompt() {
+    var d = new Date();
+    var seed = d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
+    return PROMPTS[seed % PROMPTS.length];
+  }
+  function renderWriting() {
+    var t = todayKey();
+    if (editDate === null) editDate = t;
+    var text = state.journal[editDate] || "";
+    el.journalInput.value = text;
+    el.journalPrompt.textContent = "💡 今日话题：" + todayPrompt();
+    el.journalStatus.textContent = editDate === t ? "正在写今天的日记" : "正在编辑 " + editDate + " 的日记";
+    updateJournalCount(text);
+    renderJournalHistory();
+  }
+  function updateJournalCount(text) {
+    var n = wordCount(text);
+    el.journalCount.textContent = "字数：" + n + " / " + SETTINGS.journalTarget +
+      (n >= SETTINGS.journalTarget ? " ✅ 已达标" : "");
+    var t = todayKey();
+    if (editDate === t) {
+      todayRecord().journal = n >= SETTINGS.journalTarget;
+      updateDayRecord();
+    }
+  }
+  var journalTimer = null;
+  el.journalInput.addEventListener("input", function () {
+    var text = el.journalInput.value;
+    clearTimeout(journalTimer);
+    journalTimer = setTimeout(function () {
+      state.journal[editDate] = text;
+      store.save();
+    }, 400);
+    updateJournalCount(text);
+  });
+  el.journalNewPrompt.addEventListener("click", function () {
+    var list = PROMPTS.slice();
+    var cur = el.journalPrompt.textContent.replace("💡 今日话题：", "");
+    var others = list.filter(function (p) { return p !== cur; });
+    var next = others[Math.floor(Math.random() * others.length)];
+    el.journalPrompt.textContent = "💡 换个话题：" + next;
+  });
+  function renderJournalHistory() {
+    el.journalHistory.innerHTML = "";
+    var keys = Object.keys(state.journal).sort().reverse();
+    if (keys.length === 0) {
+      el.journalHistory.innerHTML = '<div class="jh-empty">还没有日记，写下第一篇吧 ✍️</div>';
+      return;
+    }
+    keys.forEach(function (k) {
+      var text = state.journal[k];
+      var item = document.createElement("div");
+      item.className = "jh-item";
+      item.setAttribute("role", "button");
+      item.setAttribute("tabindex", "0");
+      item.innerHTML =
+        '<span class="jh-date">' + k + '</span>' +
+        '<span class="jh-preview">' + (text.replace(/\s+/g, " ").slice(0, 40) || "(空)") + '</span>' +
+        '<span class="jh-count">' + wordCount(text) + ' 词</span>';
+      item.addEventListener("click", function () {
+        editDate = k;
+        renderWriting();
+        el.journalInput.focus();
+      });
+      item.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") { e.preventDefault(); editDate = k; renderWriting(); el.journalInput.focus(); }
+      });
+      el.journalHistory.appendChild(item);
+    });
+  }
+
+  /* ================= 主题 ================= */
   function applyTheme() {
     var root = document.documentElement;
     root.setAttribute("data-theme", themeStore);
@@ -579,9 +1211,11 @@
     try { localStorage.setItem(THEME_KEY, themeStore); } catch (e) {}
     applyTheme();
   });
-  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", applyTheme);
+  if (window.matchMedia) {
+    try { window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", applyTheme); } catch (e) {}
+  }
 
-  /* Toast */
+  /* ================= Toast ================= */
   var toastTimer = null;
   function showToast(msg) {
     el.toast.textContent = msg;
@@ -590,20 +1224,34 @@
     toastTimer = setTimeout(function () { el.toast.classList.remove("show"); }, 2600);
   }
 
-  /* 跨天自动刷新：页面开着过午夜时切到新的一天 */
+  /* ================= 重置 ================= */
+  el.reset.addEventListener("click", function () {
+    if (!window.confirm("确定要清空全部学习进度吗？此操作无法撤销。")) return;
+    state = { v: 2, vocab: {}, vocabDaily: {}, reading: {}, shadow: {}, journal: {}, days: {}, settings: {} };
+    store.save();
+    switchView("today");
+    showToast("已重置全部进度，从今天重新开始吧！");
+  });
+
+  /* ================= 跨天 ================= */
   setInterval(function () {
     if (document.hidden) return;
-    var last = el.date.dataset.day;
+    var last = el.headerDate.dataset.day;
     var now = todayKey();
-    if (!last) { el.date.dataset.day = now; return; }
-    if (last !== now) { el.date.dataset.day = now; render(); }
+    if (!last) { el.headerDate.dataset.day = now; return; }
+    if (last !== now) {
+      el.headerDate.dataset.day = now;
+      editDate = null;
+      switchView(currentView);
+    }
   }, 30000);
 
   /* ================= 启动 ================= */
-  el.date.dataset.day = todayKey();
+  el.headerDate.dataset.day = todayKey();
   applyTheme();
-  render();
+  switchView("today");
 })();
+
 </script>
 </body>
 </html>
