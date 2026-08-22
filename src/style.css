@@ -136,6 +136,17 @@ h2 { font-size: 1.02rem; margin-bottom: 10px; display: flex; align-items: center
 .stat-mini span { font-size: .7rem; color: var(--muted); }
 #vocabHint { margin-top: 10px; }
 .flashcard-card { text-align: center; }
+.mode-switch {
+  display: flex; gap: 6px; justify-content: center; margin-bottom: 14px;
+  background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 4px;
+}
+.mode-btn {
+  flex: 1; padding: 8px 6px; font-size: .82rem; font-weight: 600; cursor: pointer;
+  border: none; border-radius: 9px; background: transparent; color: var(--muted);
+  transition: background .2s, color .2s;
+}
+.mode-btn.active { background: var(--accent); color: #fff; box-shadow: var(--shadow); }
+.mode-btn:not(.active):hover { color: var(--accent-strong); }
 .flashcard {
   perspective: 1000px; cursor: pointer; user-select: none; margin: 6px auto 0; max-width: 460px;
 }
