@@ -171,14 +171,11 @@
   </nav>
 </div>
 
-<!-- 查词弹窗 -->
-<div id="wordModal" class="modal" hidden>
-  <div class="modal-box" role="dialog" aria-modal="true" aria-label="单词释义">
-    <div id="wmWord" class="wm-word"></div>
-    <div id="wmMeaning" class="wm-meaning"></div>
-    <div id="wmExample" class="wm-example"></div>
-    <button class="btn" id="wmClose" type="button">知道了</button>
-  </div>
+<!-- 单词释义气泡（点击单词在原位显示，点别处关闭） -->
+<div id="wordTip" class="word-tip" hidden role="tooltip">
+  <div id="wtWord" class="wt-word"></div>
+  <div id="wtMeaning" class="wt-meaning"></div>
+  <div id="wtExample" class="wt-example"></div>
 </div>
 
 <div id="toast" role="status" aria-live="polite"></div>

@@ -26,7 +26,9 @@ function elNode(tag, attrs) {
     getAttribute(k) { return this._attrs[k] !== undefined ? this._attrs[k] : (k === "class" ? this.className : undefined); },
     appendChild(c) { c.parentElement = this; this._children.push(c); },
     addEventListener(ev, fn) { (this.listeners[ev] = this.listeners[ev] || []).push(fn); },
-    click() { (this.listeners["click"] || []).forEach(f => f()); },
+    click() { (this.listeners["click"] || []).forEach(f => f({ stopPropagation() {}, target: this })); },
+    getBoundingClientRect() { return { left: 10, top: 100, width: 60, height: 20, bottom: 120, right: 70 }; },
+    offsetWidth: 260, offsetHeight: 120,
     focus() {},
     querySelector(sel) { return find(this, sel, false); },
     querySelectorAll(sel) { return find(this, sel, true); },
@@ -100,7 +102,7 @@ const STATIC_IDS = ["headerDate","todayDate","progressTrack","progressBar","prog
   "rdTitle","rdLevel","rdText","rdBack","rdStartQuiz","qzTitle","qzBack","qzQuestions","qzSubmit",
   "shadowProgress","ttsWarning","sentenceList","journalPrompt","journalNewPrompt",
   "journalInput","journalCount","journalStatus","journalHistory",
-  "wordModal","wmWord","wmMeaning","wmExample","wmClose",
+  "wordTip","wtWord","wtMeaning","wtExample",
   "view-today","view-vocab","view-reading","view-shadow","view-writing"];
 
 function makeEnv(initStore) {
@@ -108,6 +110,8 @@ function makeEnv(initStore) {
   const store = initStore || {};
   const document = {
     hidden: false,
+    _listeners: {},
+    addEventListener(ev, fn) { (this._listeners[ev] = this._listeners[ev] || []).push(fn); },
     documentElement: elNode("html", {}),
     createElement(tag) { return elNode((tag || "div").toLowerCase(), {}); },
     createTextNode(t) { return { type: "text", textContent: t }; },
@@ -144,11 +148,15 @@ function makeEnv(initStore) {
   };
   sandbox.window.matchMedia = () => ({ matches: false, addEventListener() {} });
   sandbox.window.scrollTo = function () {};
+  sandbox.window.innerWidth = 800;
+  sandbox.window.innerHeight = 600;
+  document.documentElement.clientWidth = 800;
+  document.documentElement.clientHeight = 600;
   sandbox.window.confirm = () => true;
   vm.createContext(sandbox);
   vm.runInContext(scripts[0], sandbox);
   vm.runInContext(scripts[1], sandbox);
-  return { els, store };
+  return { els, store, document };
 }
 
 /* ---------- 测试 ---------- */
@@ -185,8 +193,10 @@ els.readingList._children[0].click();
 assert("阅读视图打开", els.readingView.hidden === false);
 assert("短文有高亮词", els.rdText.querySelectorAll(".word").length > 0);
 els.rdText.querySelector(".word").click();
-assert("查词弹窗打开", els.wordModal.hidden === false);
-els.wmClose.click();
+assert("查词气泡打开", els.wordTip.hidden === false);
+assert("气泡显示释义", /\S/.test(els.wtMeaning.textContent));
+(env1.document._listeners["click"] || []).forEach(f => f());
+assert("点击别处气泡关闭", els.wordTip.hidden === true);
 els.rdStartQuiz.click();
 const DATA = JSON.parse(scripts[0].match(/window\.__DATA__ = ([\s\S]*);\s*$/)[1].replace(/;\s*$/, ""));
 const qs = DATA.passages[0].questions;

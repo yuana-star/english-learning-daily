@@ -145,8 +145,8 @@
     journalPrompt: $("journalPrompt"), journalNewPrompt: $("journalNewPrompt"),
     journalInput: $("journalInput"), journalCount: $("journalCount"), journalStatus: $("journalStatus"),
     journalHistory: $("journalHistory"),
-    // modal
-    wordModal: $("wordModal"), wmWord: $("wmWord"), wmMeaning: $("wmMeaning"), wmExample: $("wmExample"), wmClose: $("wmClose")
+    // 查词气泡
+    wordTip: $("wordTip"), wtWord: $("wtWord"), wtMeaning: $("wtMeaning"), wtExample: $("wtExample")
   };
 
   /* ================= 视图切换 ================= */
@@ -449,7 +449,7 @@
         var span = document.createElement("span");
         span.className = "word";
         span.textContent = token;
-        span.addEventListener("click", function () { showWordModal(clean); });
+        span.addEventListener("click", function (e) { showWordTip(e, clean); });
         para.appendChild(span);
       } else {
         para.appendChild(document.createTextNode(token));
@@ -458,20 +458,35 @@
     el.rdText.appendChild(para);
   }
 
-  function showWordModal(word) {
+  /* 查词气泡：点击单词在原位显示释义，点别处关闭 */
+  function showWordTip(ev, word) {
+    ev.stopPropagation();
     var entry = lookupWord(word);
-    el.wmWord.textContent = entry ? entry.w : word;
+    el.wtWord.textContent = entry ? entry.w : word;
     if (entry) {
-      el.wmMeaning.textContent = (entry.p || "") + " " + (entry.m || "");
-      el.wmExample.textContent = entry.e ? "例句：" + entry.e : "";
+      el.wtMeaning.textContent = (entry.p || "") + " " + (entry.m || "");
+      el.wtExample.textContent = entry.e ? "例句：" + entry.e : "";
     } else {
-      el.wmMeaning.textContent = "词表未收录该词";
-      el.wmExample.textContent = "继续学习单词或稍后重试（词形可能是变体）。";
+      el.wtMeaning.textContent = "词表未收录该词";
+      el.wtExample.textContent = "词形可能是变体，稍后再试。";
     }
-    el.wordModal.hidden = false;
+    el.wordTip.hidden = false;
+    var tip = el.wordTip;
+    /* 先显示以测量尺寸，再定位 */
+    var rect = ev.target.getBoundingClientRect();
+    var tw = tip.offsetWidth || 260;
+    var th = tip.offsetHeight || 120;
+    var vw = window.innerWidth || document.documentElement.clientWidth;
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+    var left = Math.min(Math.max(8, rect.left + rect.width / 2 - tw / 2), vw - tw - 8);
+    var top;
+    if (rect.bottom + th + 10 <= vh) top = rect.bottom + 8;
+    else top = Math.max(8, rect.top - th - 8);
+    tip.style.left = Math.round(left) + "px";
+    tip.style.top = Math.round(top) + "px";
   }
-  el.wmClose.addEventListener("click", function () { el.wordModal.hidden = true; });
-  el.wordModal.addEventListener("click", function (e) { if (e.target === el.wordModal) el.wordModal.hidden = true; });
+  /* 点击页面任意位置关闭气泡（点单词时已 stopPropagation，不会立即关闭） */
+  document.addEventListener("click", function () { el.wordTip.hidden = true; });
 
   el.rdBack.addEventListener("click", renderReadingList);
   el.rdStartQuiz.addEventListener("click", function () {

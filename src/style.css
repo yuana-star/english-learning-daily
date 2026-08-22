@@ -237,19 +237,17 @@ h2 { font-size: 1.02rem; margin-bottom: 10px; display: flex; align-items: center
 .jh-item .jh-count { font-size: .75rem; color: var(--muted); flex: none; }
 .jh-empty { color: var(--muted); font-size: .85rem; text-align: center; padding: 16px 0; }
 
-/* ===== Modal ===== */
-.modal {
-  position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center;
-  background: rgba(0,0,0,.45); padding: 20px;
+/* ===== 查词气泡 ===== */
+.word-tip {
+  position: fixed; z-index: 60; max-width: 280px; min-width: 200px;
+  background: var(--card); border: 1px solid var(--accent); border-radius: 12px;
+  box-shadow: 0 6px 24px rgba(0,0,0,.18); padding: 12px 14px; text-align: left;
+  animation: tip-in .15s ease;
 }
-.modal-box {
-  background: var(--card); border-radius: 16px; padding: 22px; max-width: 400px; width: 100%;
-  box-shadow: var(--shadow); text-align: center;
-}
-.wm-word { font-size: 1.8rem; font-weight: 700; }
-.wm-meaning { font-size: 1.1rem; color: var(--accent-strong); margin-top: 6px; }
-.wm-example { font-size: .9rem; font-style: italic; margin-top: 10px; color: var(--text); }
-.modal-box .btn { margin-top: 16px; width: 100%; }
+@keyframes tip-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.wt-word { font-size: 1.3rem; font-weight: 700; }
+.wt-meaning { font-size: 1rem; color: var(--accent-strong); margin-top: 4px; }
+.wt-example { font-size: .85rem; font-style: italic; margin-top: 6px; color: var(--text); }
 
 /* ===== Toast ===== */
 #toast {

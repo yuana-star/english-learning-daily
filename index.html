@@ -246,19 +246,17 @@ h2 { font-size: 1.02rem; margin-bottom: 10px; display: flex; align-items: center
 .jh-item .jh-count { font-size: .75rem; color: var(--muted); flex: none; }
 .jh-empty { color: var(--muted); font-size: .85rem; text-align: center; padding: 16px 0; }
 
-/* ===== Modal ===== */
-.modal {
-  position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center;
-  background: rgba(0,0,0,.45); padding: 20px;
+/* ===== 查词气泡 ===== */
+.word-tip {
+  position: fixed; z-index: 60; max-width: 280px; min-width: 200px;
+  background: var(--card); border: 1px solid var(--accent); border-radius: 12px;
+  box-shadow: 0 6px 24px rgba(0,0,0,.18); padding: 12px 14px; text-align: left;
+  animation: tip-in .15s ease;
 }
-.modal-box {
-  background: var(--card); border-radius: 16px; padding: 22px; max-width: 400px; width: 100%;
-  box-shadow: var(--shadow); text-align: center;
-}
-.wm-word { font-size: 1.8rem; font-weight: 700; }
-.wm-meaning { font-size: 1.1rem; color: var(--accent-strong); margin-top: 6px; }
-.wm-example { font-size: .9rem; font-style: italic; margin-top: 10px; color: var(--text); }
-.modal-box .btn { margin-top: 16px; width: 100%; }
+@keyframes tip-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.wt-word { font-size: 1.3rem; font-weight: 700; }
+.wt-meaning { font-size: 1rem; color: var(--accent-strong); margin-top: 4px; }
+.wt-example { font-size: .85rem; font-style: italic; margin-top: 6px; color: var(--text); }
 
 /* ===== Toast ===== */
 #toast {
@@ -456,14 +454,11 @@ h2 { font-size: 1.02rem; margin-bottom: 10px; display: flex; align-items: center
   </nav>
 </div>
 
-<!-- 查词弹窗 -->
-<div id="wordModal" class="modal" hidden>
-  <div class="modal-box" role="dialog" aria-modal="true" aria-label="单词释义">
-    <div id="wmWord" class="wm-word"></div>
-    <div id="wmMeaning" class="wm-meaning"></div>
-    <div id="wmExample" class="wm-example"></div>
-    <button class="btn" id="wmClose" type="button">知道了</button>
-  </div>
+<!-- 单词释义气泡（点击单词在原位显示，点别处关闭） -->
+<div id="wordTip" class="word-tip" hidden role="tooltip">
+  <div id="wtWord" class="wt-word"></div>
+  <div id="wtMeaning" class="wt-meaning"></div>
+  <div id="wtExample" class="wt-example"></div>
 </div>
 
 <div id="toast" role="status" aria-live="polite"></div>
@@ -619,8 +614,8 @@ window.__DATA__ = {"vocab":[{"w":"ability","p":"n","m":"能力","e":"She has the
     journalPrompt: $("journalPrompt"), journalNewPrompt: $("journalNewPrompt"),
     journalInput: $("journalInput"), journalCount: $("journalCount"), journalStatus: $("journalStatus"),
     journalHistory: $("journalHistory"),
-    // modal
-    wordModal: $("wordModal"), wmWord: $("wmWord"), wmMeaning: $("wmMeaning"), wmExample: $("wmExample"), wmClose: $("wmClose")
+    // 查词气泡
+    wordTip: $("wordTip"), wtWord: $("wtWord"), wtMeaning: $("wtMeaning"), wtExample: $("wtExample")
   };
 
   /* ================= 视图切换 ================= */
@@ -923,7 +918,7 @@ window.__DATA__ = {"vocab":[{"w":"ability","p":"n","m":"能力","e":"She has the
         var span = document.createElement("span");
         span.className = "word";
         span.textContent = token;
-        span.addEventListener("click", function () { showWordModal(clean); });
+        span.addEventListener("click", function (e) { showWordTip(e, clean); });
         para.appendChild(span);
       } else {
         para.appendChild(document.createTextNode(token));
@@ -932,20 +927,35 @@ window.__DATA__ = {"vocab":[{"w":"ability","p":"n","m":"能力","e":"She has the
     el.rdText.appendChild(para);
   }
 
-  function showWordModal(word) {
+  /* 查词气泡：点击单词在原位显示释义，点别处关闭 */
+  function showWordTip(ev, word) {
+    ev.stopPropagation();
     var entry = lookupWord(word);
-    el.wmWord.textContent = entry ? entry.w : word;
+    el.wtWord.textContent = entry ? entry.w : word;
     if (entry) {
-      el.wmMeaning.textContent = (entry.p || "") + " " + (entry.m || "");
-      el.wmExample.textContent = entry.e ? "例句：" + entry.e : "";
+      el.wtMeaning.textContent = (entry.p || "") + " " + (entry.m || "");
+      el.wtExample.textContent = entry.e ? "例句：" + entry.e : "";
     } else {
-      el.wmMeaning.textContent = "词表未收录该词";
-      el.wmExample.textContent = "继续学习单词或稍后重试（词形可能是变体）。";
+      el.wtMeaning.textContent = "词表未收录该词";
+      el.wtExample.textContent = "词形可能是变体，稍后再试。";
     }
-    el.wordModal.hidden = false;
+    el.wordTip.hidden = false;
+    var tip = el.wordTip;
+    /* 先显示以测量尺寸，再定位 */
+    var rect = ev.target.getBoundingClientRect();
+    var tw = tip.offsetWidth || 260;
+    var th = tip.offsetHeight || 120;
+    var vw = window.innerWidth || document.documentElement.clientWidth;
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+    var left = Math.min(Math.max(8, rect.left + rect.width / 2 - tw / 2), vw - tw - 8);
+    var top;
+    if (rect.bottom + th + 10 <= vh) top = rect.bottom + 8;
+    else top = Math.max(8, rect.top - th - 8);
+    tip.style.left = Math.round(left) + "px";
+    tip.style.top = Math.round(top) + "px";
   }
-  el.wmClose.addEventListener("click", function () { el.wordModal.hidden = true; });
-  el.wordModal.addEventListener("click", function (e) { if (e.target === el.wordModal) el.wordModal.hidden = true; });
+  /* 点击页面任意位置关闭气泡（点单词时已 stopPropagation，不会立即关闭） */
+  document.addEventListener("click", function () { el.wordTip.hidden = true; });
 
   el.rdBack.addEventListener("click", renderReadingList);
   el.rdStartQuiz.addEventListener("click", function () {
