@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="auto">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="研究驱动的每日英语学习打卡站：每天 65 分钟，学一项勾一项，进度自动保存在本地。">
+<title>每日英语 · 学习打卡站</title>
+<style>
+  :root {
+    --bg: #f6f8f4;
+    --card: #ffffff;
+    --text: #1f2a1e;
+    --muted: #6b7a68;
+    --accent: #2f8f4e;
+    --accent-soft: #e3f3e7;
+    --accent-strong: #1f6b38;
+    --warn: #b3541e;
+    --border: #dde5da;
+    --shadow: 0 1px 3px rgba(31, 42, 30, .08), 0 4px 14px rgba(31, 42, 30, .06);
+    --radius: 14px;
+    --done: #2f8f4e;
+    --today-ring: #b3541e;
+    --grid-gap: 6px;
+  }
+  [data-theme="dark"] {
+    --bg: #141a13;
+    --card: #1e271d;
+    --text: #e8efe6;
+    --muted: #93a58f;
+    --accent: #4fc374;
+    --accent-soft: #1d3324;
+    --accent-strong: #6fd98f;
+    --border: #2c3a2a;
+    --shadow: 0 1px 3px rgba(0,0,0,.4), 0 4px 14px rgba(0,0,0,.3);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+      "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    transition: background .3s, color .3s;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 16px; }
+
+  /* ===== Header ===== */
+  .site-header { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--border); }
+  .site-header .wrap { display: flex; align-items: center; justify-content: space-between; padding-top: 10px; padding-bottom: 10px; }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .logo { font-size: 1.8rem; line-height: 1; }
+  .brand h1 { font-size: 1.15rem; line-height: 1.2; }
+  .brand p { font-size: .78rem; color: var(--muted); }
+  .icon-btn {
+    background: var(--card); color: var(--text); border: 1px solid var(--border);
+    border-radius: 10px; width: 40px; height: 40px; font-size: 1.1rem; cursor: pointer;
+    box-shadow: var(--shadow); transition: transform .15s;
+  }
+  .icon-btn:hover { transform: translateY(-1px); }
+  .icon-btn:active { transform: scale(.95); }
+
+  /* ===== Cards & sections ===== */
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    box-shadow: var(--shadow); padding: 18px; margin-top: 16px;
+  }
+  h2 { font-size: 1.02rem; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+  .muted { color: var(--muted); font-size: .85rem; }
+
+  /* ===== Today card ===== */
+  .date-row { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px; }
+  #todayDate { color: var(--muted); font-size: .85rem; }
+  .progress-track { height: 10px; background: var(--border); border-radius: 99px; overflow: hidden; margin: 12px 0 4px; }
+  #progressBar { height: 100%; width: 0; background: linear-gradient(90deg, var(--accent), #6fd98f); border-radius: 99px; transition: width .35s ease; }
+  #progressText { font-size: .85rem; color: var(--muted); margin-bottom: 12px; }
+
+  .task-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .task {
+    display: flex; gap: 12px; align-items: flex-start;
+    border: 1px solid var(--border); border-radius: 12px; padding: 12px;
+    background: var(--bg); cursor: pointer; transition: border-color .2s, background .2s;
+  }
+  .task:hover { border-color: var(--accent); }
+  .task input[type="checkbox"] {
+    appearance: none; -webkit-appearance: none; flex: none;
+    width: 22px; height: 22px; margin-top: 2px; border-radius: 7px;
+    border: 2px solid var(--muted); cursor: pointer; position: relative;
+    transition: background .2s, border-color .2s;
+  }
+  .task input[type="checkbox"]:checked { background: var(--accent); border-color: var(--accent); }
+  .task input[type="checkbox"]:checked::after {
+    content: "✓"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    color: #fff; font-size: 14px; font-weight: 700;
+  }
+  .task input[type="checkbox"]:focus-visible { outline: 3px solid var(--accent-strong); outline-offset: 2px; }
+  .task-icon { font-size: 1.4rem; line-height: 1.3; }
+  .task-body { flex: 1; min-width: 0; }
+  .task-title { font-weight: 600; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .badge { font-size: .72rem; background: var(--accent-soft); color: var(--accent-strong); padding: 2px 8px; border-radius: 99px; font-weight: 500; }
+  .task-desc { font-size: .9rem; color: var(--text); }
+  .task-why { font-size: .8rem; color: var(--muted); margin-top: 2px; }
+  .task.done { border-color: var(--accent); background: var(--accent-soft); }
+  .task.done .task-title { text-decoration: line-through; text-decoration-color: var(--accent); }
+  .task.weekly { border-style: dashed; }
+
+  .finish-zone { margin-top: 16px; }
+  #finishBtn {
+    width: 100%; padding: 14px; font-size: 1rem; font-weight: 600;
+    background: linear-gradient(90deg, var(--accent), #2fa96a); color: #fff;
+    border: none; border-radius: 12px; cursor: pointer; box-shadow: var(--shadow);
+    transition: opacity .2s, transform .15s;
+  }
+  #finishBtn:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+  #finishBtn:not(:disabled):hover { transform: translateY(-1px); }
+  #finishMsg { margin-top: 10px; text-align: center; font-weight: 600; color: var(--accent-strong); min-height: 1.5em; }
+
+  /* ===== Stats ===== */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .stat {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    box-shadow: var(--shadow); padding: 14px 8px; text-align: center;
+  }
+  .stat b { display: block; font-size: 1.5rem; color: var(--accent-strong); line-height: 1.2; }
+  .stat span { font-size: .75rem; color: var(--muted); }
+
+  /* ===== Heatmap ===== */
+  .heatmap { display: grid; grid-template-columns: repeat(7, 1fr); gap: var(--grid-gap); margin-top: 4px; }
+  .hm-cell {
+    aspect-ratio: 1; border-radius: 4px; background: var(--border); position: relative;
+    transition: transform .15s;
+  }
+  .hm-cell:hover { transform: scale(1.18); z-index: 2; }
+  .hm-cell.done { background: var(--accent); }
+  .hm-cell.future { background: transparent; }
+  .hm-cell.today { outline: 2px solid var(--today-ring); outline-offset: 1px; }
+  .hm-labels { display: grid; grid-template-columns: repeat(7, 1fr); gap: var(--grid-gap); margin-top: 8px; }
+  .hm-labels span { font-size: .68rem; color: var(--muted); text-align: center; }
+  .heatmap-card .hint { margin-top: 10px; }
+
+  /* ===== Guide ===== */
+  .guide h3 { font-size: .95rem; margin: 14px 0 6px; display: flex; align-items: center; gap: 6px; }
+  .guide ul, .guide ol { padding-left: 20px; margin: 6px 0; }
+  .guide li { margin: 4px 0; font-size: .9rem; }
+  .guide table { width: 100%; border-collapse: collapse; font-size: .85rem; margin: 8px 0; }
+  .guide th, .guide td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+  .guide th { background: var(--accent-soft); color: var(--accent-strong); white-space: nowrap; }
+  .pitfall { color: var(--warn); }
+  .summary {
+    background: var(--accent-soft); border-left: 4px solid var(--accent);
+    padding: 12px 14px; border-radius: 8px; font-size: .92rem; margin-top: 14px;
+  }
+  .summary b { color: var(--accent-strong); }
+
+  /* ===== Toast ===== */
+  #toast {
+    position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(120px);
+    background: var(--accent-strong); color: #fff; padding: 12px 22px; border-radius: 99px;
+    font-size: .92rem; font-weight: 600; box-shadow: 0 6px 20px rgba(0,0,0,.25);
+    opacity: 0; transition: transform .35s cubic-bezier(.2,.9,.3,1.3), opacity .3s; z-index: 99;
+    max-width: 90vw; text-align: center;
+  }
+  #toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+  .ghost {
+    display: block; margin: 20px auto 0; padding: 8px 16px; font-size: .82rem;
+    background: transparent; color: var(--muted); border: 1px solid var(--border);
+    border-radius: 10px; cursor: pointer; transition: color .2s, border-color .2s;
+  }
+  .ghost:hover { color: var(--warn); border-color: var(--warn); }
+
+  footer { text-align: center; color: var(--muted); font-size: .75rem; padding: 24px 16px 32px; }
+  footer a { color: var(--muted); }
+
+  /* ===== Desktop layout ===== */
+  @media (min-width: 760px) {
+    .grid-2 { display: grid; grid-template-columns: 1.15fr .85fr; gap: 0 20px; align-items: start; }
+    .grid-2 .card { margin-top: 16px; }
+    .stats { grid-template-columns: repeat(4, 1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">🗣️</span>
+      <div>
+        <h1>每日英语 · 学习打卡站</h1>
+        <p>研究驱动 · 每天约 65 分钟 · 进度保存在本机</p>
+      </div>
+    </div>
+    <button class="icon-btn" id="themeToggle" type="button" aria-label="切换深色/浅色模式" title="切换深色/浅色模式">🌙</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- 今日任务 -->
+  <section class="card" aria-labelledby="todayTitle">
+    <div class="date-row">
+      <h2 id="todayTitle">📌 今天要做什么</h2>
+      <span id="todayDate" class="muted"></span>
+    </div>
+    <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0" id="progressTrack">
+      <div id="progressBar"></div>
+    </div>
+    <p id="progressText" class="muted">完成一项，勾一项；四项全完成即可打卡。</p>
+
+    <ul id="taskList" class="task-list" aria-label="今日任务清单"></ul>
+
+    <div class="finish-zone">
+      <button id="finishBtn" type="button" disabled>✅ 标记今日学习完成</button>
+      <p id="finishMsg" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- 统计 -->
+  <section class="stats" aria-label="学习统计">
+    <div class="stat"><b id="statStreak">0</b><span>连续天数</span></div>
+    <div class="stat"><b id="statTotal">0</b><span>累计学习</span></div>
+    <div class="stat"><b id="statWeek">0</b><span>本周完成</span></div>
+    <div class="stat"><b id="statBest">0</b><span>最佳连续</span></div>
+  </section>
+
+  <!-- 打卡日历 -->
+  <section class="card heatmap-card" aria-labelledby="hmTitle">
+    <h2 id="hmTitle">🗓️ 打卡日历（最近 7 周）</h2>
+    <div class="hm-labels" aria-hidden="true">
+      <span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span>
+    </div>
+    <div id="heatmap" class="heatmap"></div>
+    <p class="hint muted">绿色格子 = 当天完成全部任务。点击格子可查看日期与状态。</p>
+  </section>
+
+  <!-- 学习指南 -->
+  <section class="card guide" aria-labelledby="guideTitle">
+    <h2 id="guideTitle">📖 为什么这样做（调研依据）</h2>
+
+    <h3>🧠 每天四项任务对应四大研究结论</h3>
+    <ul>
+      <li><b>Anki 间隔重复记词</b>：间隔重复是词汇记忆实证效果最强的技术，比孤立背单词书有效得多（间隔重复研究、Anki 词汇研究）。</li>
+      <li><b>可理解输入</b>：语言靠"大量听得懂、读得懂的材料"习得（Krashen 输入假说），而不是靠背语法规则。</li>
+      <li><b>影子跟读</b>：同步模仿音频，同时练听辨、发音和语流，是口语训练研究中最常用的技术。</li>
+      <li><b>输出（说/写）</b>：输入不够——必须逼自己开口和动笔（Swain 输出假说），否则永远"能懂不能说"。</li>
+    </ul>
+    <p class="muted">每周 1–2 次真人交互（语伴/口语课）：互动中的"协商意义"最促进习得（Long 交互假说）。</p>
+
+    <h3>📊 关键数字（研究数据）</h3>
+    <table>
+      <tr><th>指标</th><th>数据</th><th>说明</th></tr>
+      <tr><td>阅读词汇量</td><td>8000–9000 词族</td><td>覆盖书面文本 98%（Nation 2006）</td></tr>
+      <tr><td>口语/听力词汇量</td><td>6000–7000 词族</td><td>覆盖口语语料 98%（van Zeeland &amp; Schmitt）</td></tr>
+      <tr><td>熟练所需时间</td><td>约 2200–4000 小时</td><td>FSI 数据；中文母语者通常取上限</td></tr>
+      <tr><td>高频起步词</td><td>NGSL 前 2000 词</td><td>Anki 牌组首选，先解决 80% 日常</td></tr>
+    </table>
+
+    <h3>🚫 避坑清单</h3>
+    <ol>
+      <li class="pitfall">只输入不输出 → 永远"能懂不能说"。</li>
+      <li class="pitfall">孤立背单词 → 脱离语境的词记不住、不会用。</li>
+      <li class="pitfall">材料太难 → 超过理解上限的输入不构成"可理解输入"。</li>
+      <li class="pitfall">追求"30 天速成" → 违反 2200 小时的基本事实，警惕割韭菜课程。</li>
+      <li class="pitfall">过度依赖翻译/语法分析 → 用母语中介处理英语，阻碍语感形成。</li>
+    </ol>
+
+    <div class="summary">
+      <b>一句话总结：</b>每天 20 分钟记词 + 30 分钟可理解输入 + 10 分钟影子跟读 + 5 分钟输出，
+      坚持 12 个月。方法没有秘密，秘密在"正确方法的持续时间"。
+    </div>
+  </section>
+
+  <button class="ghost" id="resetBtn" type="button">🗑️ 重置全部学习进度</button>
+</main>
+
+<footer>
+  <p>数据仅保存在你的浏览器本地（localStorage），不上传任何服务器。</p>
+  <p>内容基于公开学术研究整理，非医疗/教育机构建议。</p>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ================= 配置 ================= */
+  var STORAGE_KEY = "enl-daily-v1";
+  var THEME_KEY = "enl-theme";
+
+  var TASKS = [
+    {
+      id: "anki", icon: "🧠", title: "Anki 记词", badge: "20 分钟",
+      desc: "新词 15–20 个 + 复习旧词",
+      why: "间隔重复是词汇记忆研究中最有效的技术"
+    },
+    {
+      id: "input", icon: "🎧", title: "可理解输入", badge: "30 分钟",
+      desc: "听或读，选能听懂 70–90% 的材料",
+      why: "可理解输入是语言习得的主引擎（Krashen）"
+    },
+    {
+      id: "shadow", icon: "🗣️", title: "影子跟读", badge: "10 分钟",
+      desc: "同步模仿音频的语音、语调、语速",
+      why: "同时练听辨、发音与语流（Shadowing）"
+    },
+    {
+      id: "output", icon: "✍️", title: "输出（说 / 写）", badge: "5 分钟",
+      desc: "录音自言自语，或写 100 词英文日记",
+      why: "输出假说：不开口就永远能懂不能说（Swain）"
+    }
+  ];
+
+  var WEEKLY_TASKS = [
+    {
+      id: "talk", icon: "💬", title: "真人交互", badge: "每周 1–2 次",
+      desc: "语伴 / 口语陪练，聊真实话题",
+      why: "交互中的协商意义最促进习得（Long）"
+    }
+  ];
+
+  /* ================= 工具函数 ================= */
+  function keyOf(d) {
+    var y = d.getFullYear();
+    var m = String(d.getMonth() + 1).padStart(2, "0");
+    var day = String(d.getDate()).padStart(2, "0");
+    return y + "-" + m + "-" + day;
+  }
+  function todayKey() { return keyOf(new Date()); }
+
+  /* 连续打卡天数：今天已完成则从今天算，否则从昨天算（今天还没打卡不算断） */
+  function calcStreak(days, now) {
+    var d = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    if (!days[keyOf(d)]) d.setDate(d.getDate() - 1);
+    var n = 0;
+    while (days[keyOf(d)]) { n++; d.setDate(d.getDate() - 1); }
+    return n;
+  }
+
+  /* 累计完成天数 */
+  function calcTotal(days) {
+    var n = 0;
+    for (var k in days) if (days[k] && days[k].done) n++;
+    return n;
+  }
+
+  /* 本周（周一起）完成天数 */
+  function calcWeek(days, now) {
+    var d = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var dow = (d.getDay() + 6) % 7; /* 周一=0 */
+    var start = new Date(d); start.setDate(d.getDate() - dow);
+    var n = 0;
+    for (var i = 0; i <= dow; i++) {
+      var k = keyOf(new Date(start.getFullYear(), start.getMonth(), start.getDate() + i));
+      if (days[k] && days[k].done) n++;
+    }
+    return n;
+  }
+
+  /* 历史最佳连续 */
+  function calcBest(days) {
+    var arr = [];
+    for (var k in days) if (days[k] && days[k].done) arr.push(k);
+    arr.sort();
+    var best = 0, run = 0, prev = null;
+    for (var i = 0; i < arr.length; i++) {
+      var parts = arr[i].split("-").map(Number);
+      var d = new Date(parts[0], parts[1] - 1, parts[2]);
+      if (prev) {
+        var diff = Math.round((d - prev) / 86400000);
+        run = (diff === 1) ? run + 1 : 1;
+      } else {
+        run = 1;
+      }
+      if (run > best) best = run;
+      prev = d;
+    }
+    return best;
+  }
+
+  /* ================= 存储 ================= */
+  var store = {
+    load: function () {
+      try {
+        var raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : { days: {} };
+      } catch (e) {
+        return { days: {} };
+      }
+    },
+    save: function (state) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+      catch (e) { /* 隐私模式等场景：仅内存保存 */ }
+    }
+  };
+
+  var state = store.load();
+  if (!state.days || typeof state.days !== "object") state.days = {};
+
+  var themeStore = (function () {
+    try { return localStorage.getItem(THEME_KEY) || "auto"; }
+    catch (e) { return "auto"; }
+  })();
+
+  /* ================= DOM ================= */
+  var el = {
+    date: document.getElementById("todayDate"),
+    list: document.getElementById("taskList"),
+    bar: document.getElementById("progressBar"),
+    track: document.getElementById("progressTrack"),
+    text: document.getElementById("progressText"),
+    finish: document.getElementById("finishBtn"),
+    msg: document.getElementById("finishMsg"),
+    streak: document.getElementById("statStreak"),
+    total: document.getElementById("statTotal"),
+    week: document.getElementById("statWeek"),
+    best: document.getElementById("statBest"),
+    heatmap: document.getElementById("heatmap"),
+    theme: document.getElementById("themeToggle"),
+    reset: document.getElementById("resetBtn"),
+    toast: document.getElementById("toast")
+  };
+
+  /* ================= 渲染 ================= */
+  function render() {
+    var today = todayKey();
+    var rec = state.days[today] || { tasks: {}, done: false };
+    var now = new Date();
+
+    /* 日期 */
+    el.date.textContent = now.toLocaleDateString("zh-CN", {
+      year: "numeric", month: "long", day: "numeric", weekday: "long"
+    });
+
+    /* 任务列表 */
+    var items = TASKS.concat(WEEKLY_TASKS);
+    el.list.innerHTML = "";
+    items.forEach(function (t) {
+      var li = document.createElement("li");
+      li.className = "task" + (WEEKLY_TASKS.indexOf(t) >= 0 ? " weekly" : "") +
+                     (rec.tasks[t.id] ? " done" : "");
+
+      var cb = document.createElement("input");
+      cb.type = "checkbox";
+      cb.id = "task-" + t.id;
+      cb.checked = !!rec.tasks[t.id];
+      cb.setAttribute("aria-label", t.title + "：" + t.desc);
+
+      var icon = document.createElement("span");
+      icon.className = "task-icon";
+      icon.setAttribute("aria-hidden", "true");
+      icon.textContent = t.icon;
+
+      var body = document.createElement("div");
+      body.className = "task-body";
+      var title = document.createElement("div");
+      title.className = "task-title";
+      title.innerHTML = "<label for=\"task-" + t.id + "\">" + t.title + "</label>";
+      var badge = document.createElement("span");
+      badge.className = "badge";
+      badge.textContent = t.badge;
+      title.appendChild(badge);
+      var desc = document.createElement("div");
+      desc.className = "task-desc";
+      desc.textContent = t.desc;
+      var why = document.createElement("div");
+      why.className = "task-why";
+      why.textContent = "为什么：" + t.why;
+      body.appendChild(title);
+      body.appendChild(desc);
+      body.appendChild(why);
+
+      li.appendChild(cb);
+      li.appendChild(icon);
+      li.appendChild(body);
+      li.addEventListener("click", function (e) {
+        if (e.target.tagName === "LABEL" || e.target === cb) return; /* 原生控件处理 */
+        cb.click();
+      });
+      cb.addEventListener("change", function () {
+        rec.tasks[t.id] = cb.checked;
+        if (!cb.checked) rec.done = false; /* 取消任意一项即取消当日完成 */
+        state.days[todayKey()] = rec;
+        store.save(state);
+        render();
+      });
+      el.list.appendChild(li);
+    });
+
+    /* 进度 */
+    var coreDone = TASKS.filter(function (t) { return rec.tasks[t.id]; }).length;
+    var pct = Math.round(coreDone / TASKS.length * 100);
+    el.bar.style.width = pct + "%";
+    el.track.setAttribute("aria-valuenow", String(coreDone));
+    el.text.textContent = coreDone + " / " + TASKS.length + " 项核心任务已完成" +
+      (coreDone === TASKS.length ? "，可以打卡了！" : "，继续加油 💪");
+
+    /* 完成按钮 */
+    var canFinish = coreDone === TASKS.length;
+    el.finish.disabled = !canFinish;
+    if (rec.done) {
+      el.finish.textContent = "✅ 今日已完成 · 点击查看";
+      el.msg.textContent = "🎉 太棒了！今天的学习已记录。";
+    } else {
+      el.finish.textContent = canFinish ? "✅ 标记今日学习完成" : "✅ 标记今日学习完成";
+      el.msg.textContent = "";
+    }
+
+    /* 统计 */
+    el.streak.textContent = calcStreak(state.days, now);
+    el.total.textContent = calcTotal(state.days);
+    el.week.textContent = calcWeek(state.days, now);
+    el.best.textContent = calcBest(state.days);
+
+    renderHeatmap(now);
+  }
+
+  function renderHeatmap(now) {
+    /* 最近 7 周，从今天所在周的周一起，共 49 天 */
+    var dow = (now.getDay() + 6) % 7;
+    var monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - dow);
+    var start = new Date(monday);
+    start.setDate(start.getDate() - 42);
+    var todayK = todayKey();
+
+    var html = "";
+    for (var i = 0; i < 49; i++) {
+      var d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
+      var k = keyOf(d);
+      var rec = state.days[k];
+      var cls = "hm-cell";
+      if (k > todayK) cls += " future";
+      else if (rec && rec.done) cls += " done";
+      else if (k === todayK) cls += " today";
+      var label = d.toLocaleDateString("zh-CN", { month: "long", day: "numeric" }) +
+                  (rec && rec.done ? " · 已完成" : " · 未完成");
+      html += "<div class=\"" + cls + "\" role=\"img\" aria-label=\"" + label + "\" title=\"" + label + "\"></div>";
+    }
+    el.heatmap.innerHTML = html;
+  }
+
+  /* ================= 交互 ================= */
+  el.finish.addEventListener("click", function () {
+    var k = todayKey();
+    var rec = state.days[k] || { tasks: {}, done: false };
+    if (el.finish.disabled) return;
+    rec.done = true;
+    state.days[k] = rec;
+    store.save(state);
+    render();
+    showToast("🎉 今日学习完成！连续打卡 " + calcStreak(state.days, new Date()) + " 天");
+  });
+
+  el.reset.addEventListener("click", function () {
+    if (!window.confirm("确定要清空全部学习进度吗？此操作无法撤销。")) return;
+    state = { days: {} };
+    store.save(state);
+    render();
+    showToast("已重置全部进度，从今天重新开始吧！");
+  });
+
+  /* 主题 */
+  function applyTheme() {
+    var root = document.documentElement;
+    root.setAttribute("data-theme", themeStore);
+    var isDark = themeStore === "dark" ||
+      (themeStore === "auto" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    el.theme.textContent = isDark ? "☀️" : "🌙";
+    el.theme.setAttribute("aria-label", isDark ? "切换到浅色模式" : "切换到深色模式");
+  }
+  el.theme.addEventListener("click", function () {
+    var isDark = document.documentElement.getAttribute("data-theme") === "dark" ||
+      (themeStore === "auto" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    themeStore = isDark ? "light" : "dark";
+    try { localStorage.setItem(THEME_KEY, themeStore); } catch (e) {}
+    applyTheme();
+  });
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", applyTheme);
+
+  /* Toast */
+  var toastTimer = null;
+  function showToast(msg) {
+    el.toast.textContent = msg;
+    el.toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.toast.classList.remove("show"); }, 2600);
+  }
+
+  /* 跨天自动刷新：页面开着过午夜时切到新的一天 */
+  setInterval(function () {
+    if (document.hidden) return;
+    var last = el.date.dataset.day;
+    var now = todayKey();
+    if (!last) { el.date.dataset.day = now; return; }
+    if (last !== now) { el.date.dataset.day = now; render(); }
+  }, 30000);
+
+  /* ================= 启动 ================= */
+  el.date.dataset.day = todayKey();
+  applyTheme();
+  render();
+})();
+</script>
+</body>
+</html>
