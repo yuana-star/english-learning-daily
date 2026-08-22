@@ -14,7 +14,7 @@
   /* ================= 配置 ================= */
   var STORAGE_KEY = "enl-learning-v2";
   var THEME_KEY = "enl-theme";
-  var SETTINGS = { newPerDay: 15, shadowTarget: 5, journalTarget: 50 };
+  var SETTINGS = { newPerDay: 15, shadowTarget: 5, journalTarget: 50, cardMode: "learn" };
 
   /* ================= 工具 ================= */
   function keyOf(d) {
@@ -114,6 +114,7 @@
   if (state.settings) SETTINGS.newPerDay = state.settings.newPerDay || SETTINGS.newPerDay;
   if (state.settings) SETTINGS.shadowTarget = state.settings.shadowTarget || SETTINGS.shadowTarget;
   if (state.settings) SETTINGS.journalTarget = state.settings.journalTarget || SETTINGS.journalTarget;
+  if (state.settings && state.settings.cardMode) SETTINGS.cardMode = state.settings.cardMode;
 
   var themeStore = (function () {
     try { return localStorage.getItem(THEME_KEY) || "auto"; } catch (e) { return "auto"; }
@@ -131,7 +132,7 @@
     // vocab
     vocabNew: $("vocabNew"), vocabReview: $("vocabReview"), vocabTotal: $("vocabTotal"), vocabMastered: $("vocabMastered"),
     vocabHint: $("vocabHint"), flashcard: $("flashcard"),
-    fcWord: $("fcWord"), fcPos: $("fcPos"), fcWord2: $("fcWord2"), fcMeaning: $("fcMeaning"), fcExample: $("fcExample"),
+    fcWord: $("fcWord"), fcFrontMeaning: $("fcFrontMeaning"), fcPos: $("fcPos"), fcWord2: $("fcWord2"), fcMeaning: $("fcMeaning"), fcExample: $("fcExample"),
     fcButtons: $("fcButtons"), fcDone: $("fcDone"), fcMore: $("fcMore"),
     rateBad: $("rateBad"), rateMid: $("rateMid"), rateGood: $("rateGood"),
     // reading
@@ -315,10 +316,16 @@
     var entry = VOCAB_INDEX[word];
     if (!entry) { cardQueue.shift(); buildCardQueue(); return; }
     cardIsNew = !state.vocab[word];
-    el.fcWord.textContent = entry.w;
+    var mode = SETTINGS.cardMode || "learn";
+    var zh = entry.m || "";
+    var en = entry.w;
+    /* 正面：学习模式中英对照；英→中只显英文；中→英只显中文 */
+    el.fcWord.textContent = (mode === "zh2en") ? zh : en;
+    el.fcFrontMeaning.textContent = (mode === "learn") ? zh : "";
     el.fcPos.textContent = entry.p || "";
-    el.fcWord2.textContent = entry.w;
-    el.fcMeaning.textContent = entry.m || "";
+    /* 背面：统一为英文 + 中文 + 例句 */
+    el.fcWord2.textContent = en;
+    el.fcMeaning.textContent = zh;
     el.fcExample.textContent = entry.e ? "“" + entry.e + "”" : "";
     el.flashcard.classList.remove("flipped");
     el.fcButtons.hidden = true;
@@ -389,8 +396,26 @@
 
   function renderVocab() {
     renderVocabStats();
+    /* 高亮当前卡片模式按钮 */
+    document.querySelectorAll(".mode-btn").forEach(function (b) {
+      b.classList.toggle("active", b.getAttribute("data-mode") === SETTINGS.cardMode);
+    });
     buildCardQueue();
   }
+
+  /* 卡片显示模式切换（学习 / 英→中 / 中→英），模式存进设置 */
+  document.querySelectorAll(".mode-btn").forEach(function (b) {
+    b.addEventListener("click", function () {
+      SETTINGS.cardMode = b.getAttribute("data-mode");
+      state.settings = state.settings || {};
+      state.settings.cardMode = SETTINGS.cardMode;
+      store.save();
+      document.querySelectorAll(".mode-btn").forEach(function (x) {
+        x.classList.toggle("active", x === b);
+      });
+      if (cardWord && VOCAB_INDEX[cardWord]) showCard(cardWord);
+    });
+  });
 
   el.flashcard.addEventListener("click", function () {
     if (el.fcDone.hidden === false) return;
