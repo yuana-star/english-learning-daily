@@ -81,10 +81,16 @@
         <p id="vocabHint" class="muted"></p>
       </div>
       <div class="card flashcard-card" aria-live="polite">
+        <div class="mode-switch" role="group" aria-label="卡片显示模式">
+          <button class="mode-btn active" data-mode="learn" type="button">📖 学习</button>
+          <button class="mode-btn" data-mode="en2zh" type="button">🔤 英→中</button>
+          <button class="mode-btn" data-mode="zh2en" type="button">🀄 中→英</button>
+        </div>
         <div id="flashcard" class="flashcard" role="button" tabindex="0" aria-label="点击翻面">
           <div class="fc-inner">
             <div class="fc-front">
               <div id="fcWord" class="fc-word"></div>
+              <div id="fcFrontMeaning" class="fc-meaning"></div>
               <div id="fcPos" class="fc-pos"></div>
             </div>
             <div class="fc-back">
